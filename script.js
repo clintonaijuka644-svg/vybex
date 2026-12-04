@@ -698,7 +698,7 @@ addListener(profilePhotoInput, "change", () => {
    20. SAVE PROFILE
 ===================================================== */
 
-addListener(saveProfileButton, "click", () => {
+addListener(saveProfileButton, "click", async () => {
 
     const name = profileNameInput?.value.trim() || "";
 
@@ -710,50 +710,84 @@ addListener(saveProfileButton, "click", () => {
     const bio = profileBioInput?.value.trim() || "";
 
     if (!name || !username) {
-
         alert("Please enter your name and username.");
         return;
-
     }
 
-    if (profileNameDisplay) {
-        profileNameDisplay.textContent = name;
+    try {
+
+        // Check whether the person is signed in
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        // Save profile details to Supabase for members
+        if (user) {
+
+            const { error: saveError } = await supabaseClient
+                .from("vybex_profiles")
+                .upsert({
+                    id: user.id,
+                    display_name: name,
+                    username: username,
+                    bio: bio,
+                    updated_at: new Date().toISOString()
+                }, { onConflict: "id" });
+
+            if (saveError) throw saveError;
+
+        }
+
+        // Update the profile displayed in VYBEX
+        if (profileNameDisplay) {
+            profileNameDisplay.textContent = name;
+        }
+
+        if (profileHandleDisplay) {
+            profileHandleDisplay.textContent = "@" + username;
+        }
+
+        if (profileBioDisplay) {
+            profileBioDisplay.textContent = bio;
+            profileBioDisplay.style.whiteSpace = "pre-line";
+        }
+
+        const profileData = {
+            name,
+            username,
+            bio,
+            photo: selectedProfilePhoto
+        };
+
+        if (selectedProfilePhoto) {
+            updateVybexProfilePhoto(selectedProfilePhoto);
+        }
+
+        // Keep local saving for guests and this device
+        localStorage.setItem(
+            "vybexProfile",
+            JSON.stringify(profileData)
+        );
+
+        deactivateScreen(editProfileScreen);
+
+        if (user) {
+            alert("Your VYBEX profile has been saved to your account!");
+        } else {
+            alert("Your profile has been saved on this device. Sign in to sync it across devices.");
+        }
+
+    } catch (error) {
+
+        console.error("VYBEX profile save error:", error);
+
+        alert("Profile could not be saved: " + error.message);
+
     }
-
-    if (profileHandleDisplay) {
-        profileHandleDisplay.textContent = "@" + username;
-    }
-
-    if (profileBioDisplay) {
-
-        profileBioDisplay.textContent = bio;
-        profileBioDisplay.style.whiteSpace = "pre-line";
-
-    }
-
-    const profileData = {
-        name,
-        username,
-        bio,
-        photo: selectedProfilePhoto
-    };
-
-    if (selectedProfilePhoto) {
-        updateVybexProfilePhoto(selectedProfilePhoto);
-    }
-
-    localStorage.setItem(
-        "vybexProfile",
-        JSON.stringify(profileData)
-    );
-
-    deactivateScreen(editProfileScreen);
-
-    alert("Your VYBEX profile has been updated!");
 
 });
-
-
+                   
 /* =====================================================
    21. LOAD SAVED PROFILE
 ===================================================== */
