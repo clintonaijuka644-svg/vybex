@@ -2465,3 +2465,60 @@ button {
 .vybex-account-button:active {
     transform: scale(0.97);
 }
+/* =====================================
+   VYBEX MEMBER IDENTITY DESIGN
+===================================== */
+
+#vybex-user-status {
+    width: 85%;
+    max-width: 320px;
+    margin: 18px auto;
+    padding: 20px 15px;
+    box-sizing: border-box;
+    text-align: center;
+    background: linear-gradient(
+        145deg,
+        rgba(8, 123, 255, 0.16),
+        rgba(135, 59, 255, 0.18)
+    );
+    border: 1px solid rgba(0, 217, 255, 0.45);
+    border-radius: 18px;
+    box-shadow: 0 0 22px rgba(0, 123, 255, 0.15);
+}
+
+#vybex-member-name {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+}
+
+#vybex-user-status small {
+    display: block;
+    color: #00D9FF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#vybex-signout-button {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(8, 11, 24, 0.8);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+}
+
+#vybex-signout-button:active {
+    transform: scale(0.97);
+    background: #087BFF;
+}
