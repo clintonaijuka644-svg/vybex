@@ -1,0 +1,2467 @@
+
+/* =====================================
+   VYBEX SOCIAL ENTERTAINMENT
+   HOME SCREEN - VERSION 1.0
+===================================== */
+
+:root {
+    --background: #080B18;
+    --surface: #101529;
+    --blue: #087BFF;
+    --cyan: #00D9FF;
+    --purple: #873BFF;
+    --pink: #E642FF;
+    --white: #FFFFFF;
+    --muted: #A6AEC5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    color: inherit;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+    width: 100%;
+    height: 100dvh;
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(70, 25, 160, 0.13),
+            transparent 45%
+        ),
+        var(--background);
+    position: relative;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.top-header {
+    height: 76px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: rgba(8,11,24,0.97);
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    color: white;
+    border-radius: 13px;
+    background: linear-gradient(
+        135deg,
+        var(--cyan),
+        var(--blue),
+        var(--purple),
+        var(--pink)
+    );
+    box-shadow: 0 0 18px rgba(81,75,255,0.35);
+}
+
+.brand-text h1 {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.brand-text span {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.header-actions button {
+    position: relative;
+    background: transparent;
+    font-size: 27px;
+}
+
+.notification-dot {
+    position: absolute;
+    top: -3px;
+    right: -6px;
+    background: #F02676;
+    border-radius: 50%;
+    font-size: 10px;
+    padding: 3px 5px;
+}
+
+/* FEED TABS */
+
+.feed-tabs {
+    height: 53px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 7px;
+    background: #0B1020;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.feed-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.feed-tab {
+    position: relative;
+    height: 100%;
+    padding: 0 11px;
+    white-space: nowrap;
+    background: transparent;
+    color: #929AB0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.feed-tab.active {
+    color: white;
+}
+
+.feed-tab.active::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    width: 55%;
+    bottom: 0;
+    left: 22.5%;
+    border-radius: 5px;
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--pink)
+    );
+    box-shadow: 0 0 10px var(--purple);
+}
+
+/* VIDEO FEED */
+
+.video-feed {
+    flex: 1;
+    min-height: 0;
+    height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.video-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+    background: #11172B;
+}
+
+
+.video-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #080B18;
+    z-index: 0;
+}
+
+.feed-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,190,255,0.15),
+            transparent 60%
+        );
+}
+
+.video-placeholder span {
+    font-size: 56px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    background: linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--blue),
+        var(--pink)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px rgba(100,70,255,0.5));
+}
+
+.video-placeholder p {
+    color: #D0D8F5;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* VIDEO LABELS */
+
+.video-top-labels {
+    position: absolute;
+    top: 14px;
+    left: 13px;
+    right: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.trending-label,
+.challenge-label {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    backdrop-filter: blur(12px);
+}
+
+.trending-label {
+    background: rgba(115,42,255,0.75);
+}
+
+.challenge-label {
+    background: rgba(5,8,23,0.65);
+}
+
+/* RIGHT SIDE ACTIONS */
+
+.video-actions {
+    position: absolute;
+    right: 12px;
+    bottom: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.video-actions button {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.creator-avatar {
+    width: 46px;
+    height: 46px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        var(--purple),
+        var(--pink)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 22px;
+}
+
+.follow-plus {
+    margin-top: -9px;
+    background: #F02676;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.action-icon {
+    font-size: 29px;
+    line-height: 1.2;
+}
+
+.like-btn .action-icon {
+    color: white;
+    font-size: 32px;
+}
+
+.action-btn small {
+    font-size: 10px;
+    margin-top: 4px;
+    color: white;
+}
+
+.music-disc {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #141A30,
+        #3C1679
+    ) !important;
+    border: 2px solid rgba(255,255,255,0.3) !important;
+    font-size: 24px;
+    box-shadow: 0 0 15px rgba(116,54,255,0.5);
+}
+
+/* VIDEO DETAILS */
+
+.video-details {
+    position: absolute;
+    bottom: 15px;
+    left: 14px;
+    right: 78px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+}
+
+.creator-name {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.verified {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--blue);
+    font-size: 10px;
+}
+
+.video-caption {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.video-caption span {
+    display: block;
+    color: #E1E4F4;
+}
+
+.music-info {
+    font-size: 11px;
+    margin-top: 9px;
+    color: #E0E4F5;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    height: 73px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: #090D1C;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    z-index: 20;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav-item {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    color: #8992AA;
+}
+
+.nav-item span {
+    font-size: 24px;
+}
+
+.nav-item small {
+    font-size: 10px;
+}
+
+.nav-item.active {
+    color: var(--cyan);
+}
+
+.nav-item.active span {
+    filter: drop-shadow(0 0 8px var(--blue));
+}
+
+.create-button {
+    width: 49px;
+    height: 49px;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        var(--cyan),
+        var(--blue),
+        var(--purple),
+        var(--pink)
+    );
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 300;
+    box-shadow: 0 0 20px rgba(76,65,255,0.5);
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 360px) {
+
+    .brand-text h1 {
+        font-size: 20px;
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .video-actions {
+        right: 8px;
+        gap: 14px;
+    }
+
+    .video-details {
+        left: 10px;
+    }
+
+    .feed-tab {
+        padding: 0 8px;
+        font-size: 11px;
+    }
+}
+
+/* =================================
+   VYBEX COMMENTS PANEL
+================================= */
+
+.comments-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1000;
+    display: none;
+    align-items: flex-end;
+}
+
+.comments-overlay.show {
+    display: flex;
+}
+
+.comments-panel {
+    width: 100%;
+    height: 65%;
+    background: #101529;
+    border-radius: 22px 22px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: white;
+}
+
+.comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    border-bottom: 1px solid #26304A;
+}
+
+.comments-header h3 {
+    font-size: 17px;
+}
+
+.comments-header h3 span {
+    color: #8995B5;
+    font-size: 13px;
+    margin-left: 5px;
+}
+
+#close-comments {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.comments-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.comment {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.comment-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #087BFF, #873BFF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.comment-content strong {
+    font-size: 13px;
+    color: #00D9FF;
+}
+
+.comment-content p {
+    font-size: 14px;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.comment-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 14px;
+    border-top: 1px solid #26304A;
+    background: #101529;
+}
+
+#comment-input {
+    flex: 1;
+    min-width: 0;
+    background: #1B2440;
+    border: 1px solid #303C5D;
+    border-radius: 25px;
+    padding: 12px 16px;
+    color: white;
+    outline: none;
+}
+
+#comment-input::placeholder {
+    color: #8995B5;
+}
+
+#post-comment {
+    background: linear-gradient(135deg, #087BFF, #873BFF);
+    color: white;
+    border: none;
+    border-radius: 22px;
+    padding: 0 18px;
+    font-weight: bold;
+}
+
+/* VYBEX FOLLOW BUTTON */
+
+.creator-follow {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.creator-follow:active {
+    transform: scale(0.9);
+}
+
+.follow-plus {
+    transition: all 0.2s ease;
+}
+
+.creator-follow.following .follow-plus {
+    background: #00D9FF;
+    color: #080B18;
+    transform: rotate(360deg);
+}
+
+.creator-follow.following .creator-avatar {
+    border: 2px solid #00D9FF;
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.5);
+}
+
+/* REMOVE FOLLOW BUTTON BOX */
+
+.creator-follow.following .follow-plus {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    color: #00D9FF;
+}
+
+.creator-follow.following .creator-avatar {
+    box-shadow: none;
+}
+
+/* =================================
+   VYBEX EXPLORE SCREEN
+================================= */
+
+.explore-screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background: #080B18;
+    padding: 20px 16px 100px;
+    color: white;
+}
+
+.explore-screen.active {
+    display: block;
+}
+
+.explore-header h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.explore-header h2 span {
+    color: #00D9FF;
+}
+
+.explore-header p {
+    color: #929DBB;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.explore-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #101529;
+    border: 1px solid #26304A;
+    border-radius: 14px;
+    padding: 13px;
+    margin: 22px 0;
+}
+
+.explore-search span {
+    font-size: 23px;
+    color: #00D9FF;
+}
+
+.explore-search input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 13px;
+}
+
+.explore-section {
+    margin-bottom: 27px;
+}
+
+.explore-section h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.trending-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.trending-topics button {
+    background: #141E38;
+    color: #00D9FF;
+    border: 1px solid #263B63;
+    border-radius: 20px;
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+.creator-discovery {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.discovery-creator {
+    min-width: 125px;
+    background: #101529;
+    border: 1px solid #26304A;
+    border-radius: 15px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.discovery-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #087BFF, #873BFF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.discovery-creator strong {
+    font-size: 12px;
+}
+
+.discovery-creator small {
+    font-size: 10px;
+    color: #929DBB;
+}
+
+.discovery-creator button {
+    width: 100%;
+    background: linear-gradient(135deg, #087BFF, #873BFF);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 8px;
+}
+
+.explore-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.explore-video {
+    height: 145px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #14264B, #35175E);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00D9FF;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+
+/* =================================
+   VYBEX CREATION STUDIO MENU
+================================= */
+
+.create-screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background: #080B18;
+    padding: 20px 17px 110px;
+    color: white;
+}
+
+.create-screen.active {
+    display: block;
+}
+
+.creation-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.creation-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #293657;
+    background: #101529;
+    color: white;
+    font-size: 27px;
+}
+
+.creation-header h2 {
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.creation-header h2 span {
+    color: #00D9FF;
+}
+
+.creation-header p {
+    color: #929DBB;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.creation-feature {
+    position: relative;
+    overflow: hidden;
+    margin-top: 30px;
+    padding: 27px 20px;
+    min-height: 210px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #102653, #251347, #11172D);
+    border: 1px solid #293D6B;
+}
+
+.creation-glow {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: #087BFF;
+    filter: blur(75px);
+    opacity: 0.35;
+    right: -40px;
+    top: -40px;
+}
+
+.studio-label {
+    position: relative;
+    color: #00D9FF;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.creation-feature h1 {
+    position: relative;
+    font-size: 27px;
+    line-height: 1.2;
+    margin-top: 20px;
+}
+
+.creation-feature p {
+    position: relative;
+    color: #B7C2DF;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.creation-options {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 27px;
+}
+
+.creation-option {
+    width: 100%;
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px;
+    border-radius: 17px;
+    border: 1px solid #263657;
+    background: #101529;
+    color: white;
+    text-align: left;
+}
+
+.creation-option:active {
+    transform: scale(0.98);
+    background: #192442;
+}
+
+.creation-option-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 25px;
+    background: linear-gradient(135deg, #087BFF, #873BFF);
+}
+
+.creation-option strong {
+    display: block;
+    font-size: 14px;
+}
+
+.creation-option small {
+    display: block;
+    color: #929DBB;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.option-arrow {
+    margin-left: auto;
+    font-size: 26px;
+    color: #00D9FF;
+}
+
+.creation-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #657394;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.creation-footer span {
+    color: #00D9FF;
+}
+
+/* =================================
+   VYBEX CAMERA STUDIO
+================================= */
+
+.camera-studio {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: #080B18;
+    color: white;
+    padding: 15px;
+    flex-direction: column;
+}
+
+.camera-studio.active {
+    display: flex;
+}
+
+.studio-topbar {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.studio-topbar h2 {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.studio-topbar h2 span {
+    color: #00D9FF;
+}
+
+.studio-topbar button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #293657;
+    background: #101529;
+    color: white;
+    font-size: 25px;
+}
+
+.camera-preview {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #14264B, #241343);
+}
+
+#camera-stream {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: transparent;
+    z-index: 2;
+}
+.camera-preview {
+    position: relative;
+    overflow: hidden;
+    background: #080B18;
+}
+
+.camera-placeholder {
+    z-index: 1;
+}
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: radial-gradient(circle, #182C53, #080B18);
+}
+
+.camera-placeholder span {
+    font-size: 55px;
+    color: #00D9FF;
+}
+
+.camera-placeholder strong {
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+.camera-placeholder small {
+    font-size: 11px;
+    color: #929DBB;
+}
+
+.camera-guide {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: white;
+    pointer-events: none;
+}
+
+.camera-controls {
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.camera-controls button {
+    border: none;
+    color: white;
+}
+
+#switch-camera,
+#camera-gallery {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #18233D;
+    font-size: 23px;
+}
+
+#record-button {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: transparent;
+    border: 4px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#record-button span {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #FF2878;
+}
+
+.camera-caption {
+    text-align: center;
+    padding-bottom: 12px;
+}
+
+.camera-caption span {
+    color: #00D9FF;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.camera-caption p {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #929DBB;
+}
+
+/* =================================
+   VYBEX INBOX DESIGN
+================================= */
+
+.inbox-screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 22px 16px 110px;
+    background: #080B18;
+    color: white;
+}
+
+.inbox-screen.active {
+    display: block;
+}
+
+.inbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.inbox-header h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.inbox-header h2 span {
+    color: #00D9FF;
+}
+
+.inbox-header p {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #929DBB;
+}
+
+.inbox-compose {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    border: 1px solid #263B63;
+    background: #101529;
+    color: #00D9FF;
+    font-size: 25px;
+}
+
+.inbox-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    margin: 23px 0 18px;
+    background: #101529;
+    border: 1px solid #26304A;
+    border-radius: 14px;
+}
+
+.inbox-search span {
+    color: #00D9FF;
+    font-size: 22px;
+}
+
+.inbox-search input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 13px;
+}
+
+.inbox-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.inbox-tab {
+    padding: 9px 17px;
+    border-radius: 20px;
+    border: 1px solid #263657;
+    background: #101529;
+    color: #A6B2CE;
+    font-size: 12px;
+}
+
+.inbox-tab.active {
+    background: linear-gradient(135deg, #087BFF, #873BFF);
+    border-color: transparent;
+    color: white;
+}
+
+.conversation-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.conversation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 3px;
+    border-bottom: 1px solid #19233A;
+    cursor: pointer;
+}
+
+.conversation-avatar {
+    width: 51px;
+    height: 51px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.avatar-blue {
+    background: linear-gradient(135deg, #087BFF, #173A79);
+}
+
+.avatar-purple {
+    background: linear-gradient(135deg, #873BFF, #401B72);
+}
+
+.avatar-cyan {
+    background: linear-gradient(135deg, #00AFCB, #07566C);
+}
+
+.conversation-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.conversation-info strong {
+    font-size: 13px;
+}
+
+.conversation-info p {
+    margin-top: 6px;
+    color: #929DBB;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.conversation-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+}
+
+.conversation-meta small {
+    color: #8290AF;
+    font-size: 10px;
+}
+
+.unread-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00D9FF;
+}
+
+.inbox-empty {
+    display: none;
+    text-align: center;
+    padding: 40px 10px;
+    color: #929DBB;
+    font-size: 13px;
+}
+.profile-screen {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    overflow-y: auto;
+    background: #080B18;
+}
+
+.profile-screen.active {
+    display: block;
+} 
+.edit-profile-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    background: #080B18;
+    color: white;
+    overflow-y: auto;
+}
+
+.edit-profile-screen.active {
+    display: block;
+} 
+/* =================================
+   VYBEX PROFILE DESIGN
+================================= */
+
+.profile-screen {
+    padding: 18px;
+    color: #fff;
+    box-sizing: border-box;
+}
+
+.profile-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.profile-topbar h2 {
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.profile-topbar h2 span {
+    color: #00D9FF;
+}
+
+.profile-topbar button {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #263354;
+    border-radius: 12px;
+    background: #101529;
+    color: white;
+    font-size: 20px;
+}
+
+.profile-main {
+    text-align: center;
+    padding: 10px 0 25px;
+}
+
+.profile-avatar {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #087BFF, #873BFF, #E642FF);
+    border: 3px solid #00D9FF;
+    display: grid;
+    place-items: center;
+    position: relative;
+    font-size: 36px;
+    font-weight: bold;
+    background-size: cover;
+    background-position: center;
+}
+
+.profile-online {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    right: 5px;
+    bottom: 5px;
+    background: #00E5A0;
+    border: 3px solid #080B18;
+    border-radius: 50%;
+}
+
+.profile-username {
+    font-size: 22px;
+    margin: 8px 0 3px;
+}
+
+.profile-handle {
+    color: #00D9FF;
+    font-size: 13px;
+}
+
+.profile-bio {
+    color: #B5BED6;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 15px auto;
+    max-width: 280px;
+}
+
+.edit-profile {
+    padding: 11px 35px;
+    border: 1px solid #087BFF;
+    border-radius: 25px;
+    color: white;
+    background: linear-gradient(90deg, #087BFF, #873BFF);
+    font-weight: bold;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #101529;
+    border: 1px solid #202B49;
+    border-radius: 16px;
+    padding: 18px 5px;
+    margin: 15px 0 25px;
+    text-align: center;
+}
+
+.profile-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-stats strong {
+    font-size: 17px;
+    color: #fff;
+}
+
+.profile-stats small {
+    color: #8E9AB8;
+    font-size: 10px;
+}
+
+.profile-content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.profile-content-header h3 {
+    font-size: 16px;
+}
+
+.profile-content-header span {
+    color: #00D9FF;
+    font-size: 22px;
+}
+
+.profile-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.profile-video-placeholder {
+    min-height: 135px;
+    border-radius: 13px;
+    background: #101529;
+    border: 1px solid #263354;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #AAB4D0;
+}
+
+.profile-video-placeholder span {
+    font-size: 27px;
+    color: #00D9FF;
+}
+
+.profile-video-placeholder small {
+    font-size: 11px;
+}
+
+.profile-footer {
+    text-align: center;
+    padding: 35px 0 20px;
+    color: #00D9FF;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.profile-footer small {
+    color: #7885A5;
+    font-size: 9px;
+} 
+/* VYBEX PROFILE PHOTO VIEWER */
+
+.photo-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 800;
+    background: #080B18;
+    color: white;
+    padding: 18px;
+    box-sizing: border-box;
+    flex-direction: column;
+}
+
+.photo-viewer.active {
+    display: flex;
+}
+
+.photo-viewer-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.photo-viewer-header button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 12px;
+    background: #101529;
+    color: white;
+    font-size: 28px;
+}
+
+.photo-viewer-header h3 {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.large-photo-container {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1;
+    margin: auto;
+}
+
+.large-profile-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    background: #101529;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #263354;
+}
+
+.photo-edit-icon {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    width: 52px;
+    height: 52px;
+    border: 2px solid #00D9FF;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #087BFF, #873BFF);
+    color: white;
+    font-size: 24px;
+}
+
+.photo-viewer-caption {
+    text-align: center;
+    color: #AAB4D0;
+    font-size: 13px;
+    margin-bottom: 25px;
+} 
+/* VYBEX PHOTO EDITOR CONTROLS */
+
+.photo-editor-controls {
+    width: 100%;
+    max-width: 420px;
+    margin: 15px auto 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.photo-editor-controls label {
+    color: #00D9FF;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#photo-zoom {
+    width: 100%;
+    accent-color: #00D9FF;
+}
+
+#save-photo-edit {
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #087BFF, #873BFF);
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+} 
+
+/* =====================================
+   VYBEX AI VIDEO STUDIO
+===================================== */
+
+.ai-studio-screen {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 16;
+    overflow-y: auto;
+    background: #080B18;
+    color: #fff;
+    padding: 18px;
+    box-sizing: border-box;
+}
+
+.ai-studio-screen.active {
+    display: block;
+}
+
+.ai-studio-screen.active {
+    display: block;
+}
+
+.ai-studio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.ai-studio-header h2 {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.ai-studio-header h2 span {
+    color: #00D9FF;
+}
+
+.ai-studio-header p {
+    font-size: 11px;
+    color: #8996B5;
+    margin-top: 5px;
+}
+
+.ai-studio-header > button {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    border: 1px solid #263354;
+    background: #101529;
+    color: white;
+    font-size: 20px;
+}
+
+.ai-studio-welcome {
+    padding: 25px 20px;
+    min-height: 190px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(circle at 85% 20%, #873BFF66, transparent 40%),
+        linear-gradient(130deg, #102D65, #17163F 60%, #080B18);
+    border: 1px solid #263354;
+}
+
+.ai-studio-welcome > span {
+    color: #00D9FF;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.ai-studio-welcome h1 {
+    font-size: 32px;
+    line-height: 1.05;
+    letter-spacing: 2px;
+    margin: 15px 0 10px;
+}
+
+.ai-studio-welcome h1 span {
+    color: #00D9FF;
+}
+
+.ai-studio-welcome p {
+    color: #C1CBE2;
+    font-size: 11px;
+    line-height: 1.6;
+    max-width: 270px;
+}
+
+.ai-studio-section {
+    margin-top: 28px;
+}
+
+.ai-studio-section > h3,
+.ai-section-heading h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.ai-create-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ai-create-card {
+    min-height: 125px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    gap: 8px;
+    border: 1px solid #263354;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #141D38, #0D1224);
+    color: white;
+}
+
+.ai-create-card > span {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #087BFF22;
+    color: #00D9FF;
+    font-size: 22px;
+}
+
+.ai-create-card strong {
+    font-size: 12px;
+}
+
+.ai-create-card small {
+    color: #8996B5;
+    font-size: 10px;
+}
+
+.ai-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ai-section-heading button {
+    border: none;
+    background: none;
+    color: #00D9FF;
+    font-size: 11px;
+}
+
+.ai-project-empty {
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    background: #101529;
+    border: 1px dashed #344466;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.ai-project-empty > span {
+    font-size: 30px;
+    color: #00D9FF;
+}
+
+.ai-project-empty strong {
+    font-size: 12px;
+}
+
+.ai-project-empty small {
+    color: #8996B5;
+    font-size: 10px;
+}
+
+.ai-tool-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.ai-tool-list button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    border-radius: 13px;
+    border: 1px solid #263354;
+    background: #101529;
+    color: #00D9FF;
+    font-size: 18px;
+}
+
+.ai-tool-list button span {
+    flex: 1;
+    text-align: left;
+    color: white;
+    font-size: 12px;
+}
+
+.ai-tool-list button b {
+    color: #8996B5;
+}
+/* STORY PLAYER — HIDDEN BY DEFAULT */
+.story-player {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 500;
+    overflow-y: auto;
+    background: #080B18;
+    color: #fff;
+    box-sizing: border-box;
+}
+
+/* SHOW ONLY WHEN A STORY IS OPENED */
+.story-player.active {
+    display: block;
+} 
+
+/* =========================================
+   VYBEX CREATIVE STUDIO
+========================================= */
+
+.ai-studio-screen {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    overflow-y: auto;
+    padding: 16px;
+    padding-bottom: 100px;
+    background: #080B18;
+    color: #fff;
+}
+
+.ai-studio-screen.active {
+    display: block;
+}
+
+/* HEADER */
+
+.creative-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.creative-header h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.creative-header h2 span {
+    color: #00D9FF;
+}
+
+.creative-header small {
+    color: #929bb5;
+    font-size: 11px;
+}
+
+.creative-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.creative-header-actions button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #253456;
+    border-radius: 12px;
+    color: #00D9FF;
+    background: #101529;
+    font-size: 18px;
+}
+
+/* PROJECT BAR */
+
+.studio-project-bar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    border: 1px solid #202c48;
+    border-radius: 12px;
+    background: #101529;
+    margin-bottom: 16px;
+}
+
+.studio-project-bar > span:first-child {
+    color: #8190b2;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.studio-project-bar input {
+    min-width: 0;
+    flex: 1;
+    border: none;
+    outline: none;
+    color: white;
+    background: transparent;
+    font-size: 12px;
+}
+
+.studio-status {
+    color: #00D9FF;
+    font-size: 9px;
+}
+
+/* PREVIEW */
+
+.studio-preview-area {
+    width: 100%;
+}
+
+.studio-preview {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 9 / 14;
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid #27385d;
+    border-radius: 17px;
+    background: radial-gradient(circle, #17264a, #080B18 75%);
+}
+
+#studio-preview-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+.studio-preview-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.preview-symbol {
+    color: #00D9FF;
+    font-size: 48px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 25px #087BFF;
+}
+
+.studio-preview-placeholder h3 {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.studio-preview-placeholder p {
+    color: #929bb5;
+    font-size: 11px;
+}
+
+.studio-preview-overlay {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 9px;
+    pointer-events: none;
+}
+
+.studio-playback-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 12px 0 20px;
+}
+
+.studio-playback-controls button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #087BFF;
+    border-radius: 50%;
+    color: white;
+    background: #101b38;
+}
+
+.studio-playback-controls span {
+    color: #8290b0;
+    font-size: 9px;
+}
+
+/* MODE SWITCH */
+
+.studio-mode-switch {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.studio-mode {
+    flex: 1;
+    padding: 13px 5px;
+    border: 1px solid #253456;
+    border-radius: 12px;
+    color: #aeb9d5;
+    background: #101529;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.studio-mode.active {
+    color: white;
+    border-color: #087BFF;
+    background: linear-gradient(120deg, #0757c9, #302078);
+    box-shadow: 0 0 15px #087bff35;
+}
+
+/* TOOL PANELS */
+
+.studio-tools-panel,
+.studio-edit-section,
+.studio-timeline-section {
+    margin-bottom: 22px;
+}
+
+.studio-tools-panel h3,
+.studio-edit-section h3,
+.studio-timeline-section h3 {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: #dce7ff;
+}
+
+.studio-tool-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.studio-tool-grid button {
+    min-height: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #202f50;
+    border-radius: 12px;
+    color: #00D9FF;
+    background: #101529;
+    font-size: 20px;
+}
+
+.studio-tool-grid button span {
+    color: #c5cee3;
+    font-size: 9px;
+}
+
+/* EDITING TOOLBAR */
+
+.studio-edit-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.studio-edit-toolbar button {
+    min-height: 57px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #202f50;
+    border-radius: 11px;
+    color: #00D9FF;
+    background: #101529;
+    font-size: 18px;
+}
+
+.studio-edit-toolbar button span {
+    color: #c5cee3;
+    font-size: 10px;
+}
+
+/* TIMELINE */
+
+.studio-timeline-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.studio-timeline-heading small {
+    color: #8190b2;
+    font-size: 9px;
+}
+
+.studio-timeline-track {
+    margin-bottom: 9px;
+}
+
+.timeline-track-label {
+    color: #8190b2;
+    font-size: 9px;
+    margin-bottom: 5px;
+}
+
+.timeline-track-content {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    overflow: hidden;
+    border: 1px dashed #344363;
+    border-radius: 9px;
+    background: #101529;
+    color: #8190b2;
+    font-size: 10px;
+}
+
+/* BOTTOM ACTIONS */
+
+.studio-bottom-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.studio-bottom-actions button {
+    flex: 1;
+    min-height: 43px;
+    border: 1px solid #087BFF;
+    border-radius: 11px;
+    color: white;
+    background: #101529;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#studio-export {
+    background: linear-gradient(110deg, #0757c9, #873BFF);
+    border: none;
+}
+
+/* BUTTON INTERACTIONS */
+
+.studio-tool-grid button:active,
+.studio-edit-toolbar button:active,
+.studio-mode:active {
+    transform: scale(0.96);
+}
+#studio-camera-tools {
+    display: block;
+}
+
+#studio-ai-tools {
+    display: none;
+} 
+/* VYBEX STUDIO SAVE RECORDING BUTTON */
+
+#studio-save-recording {
+    display: none;
+    width: 100%;
+    margin-top: 14px;
+    padding: 15px;
+    border: 1px solid #00D9FF;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #087BFF, #873BFF);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#studio-save-recording:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 22px rgba(0, 217, 255, 0.4);
+} 
+/* VYBEX RECORDING STATUS */
+
+.studio-recording-status {
+    margin-top: 14px;
+    padding: 13px;
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    border-radius: 10px;
+    background: #101529;
+    color: #00D9FF;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.6px;
+} 
+.studio-recording-status.recording-active {
+    color: #FF4D6D;
+    border-color: #FF4D6D;
+    background: rgba(255, 77, 109, 0.1);
+    animation: recordingPulse 1s infinite alternate;
+}
+
+@keyframes recordingPulse {
+    from { box-shadow: 0 0 3px rgba(255, 77, 109, 0.2); }
+    to { box-shadow: 0 0 15px rgba(255, 77, 109, 0.5); }
+} 
+/* CREATIVE STUDIO RECORDING CONTROLS */
+
+#studio-start-recording,
+#studio-stop-recording {
+    min-height: 48px;
+    border-radius: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    transition: 0.2s ease;
+}
+
+#studio-start-recording {
+    background: linear-gradient(135deg, #9E173C, #FF315B);
+    color: white;
+    border: 1px solid #FF6685;
+}
+
+#studio-stop-recording {
+    background: #20283B;
+    color: #00D9FF;
+    border: 1px solid #087BFF;
+}
+
+#studio-start-recording:active,
+#studio-stop-recording:active {
+    transform: scale(0.96);
+}
+
+#studio-start-recording:disabled,
+#studio-stop-recording:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.7);
+} 
+/* VYBEX TIMELINE IMPORT BUTTON */
+
+.studio-timeline-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.studio-import-button {
+    padding: 9px 13px;
+    border: 1px solid #00D9FF;
+    border-radius: 9px;
+    background: rgba(8, 123, 255, 0.15);
+    color: #00D9FF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+}
+
+.studio-import-button:active {
+    background: #087BFF;
+    color: white;
+    transform: scale(0.96);
+} 
+/* VYBEX VIDEO TIMELINE CLIPS */
+
+#studio-video-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 75px;
+    padding: 10px;
+    overflow-x: auto;
+    background: #080B18;
+    border: 1px solid rgba(0, 217, 255, 0.15);
+    border-radius: 10px;
+}
+
+.studio-timeline-clip {
+    flex: 0 0 145px;
+    min-height: 55px;
+    padding: 10px;
+    overflow: hidden;
+    border: 1px solid #087BFF;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #102D60, #34205E);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.studio-timeline-clip:active {
+    border-color: #00D9FF;
+    transform: scale(0.97);
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.3);
+} 
+
+/* =====================================
+   VYBEX OPTIONAL ACCOUNT SCREEN
+===================================== */
+
+.auth-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 11, 24, 0.97);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 28px 22px;
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    border-radius: 20px;
+    background: #101529;
+    box-shadow: 0 0 35px rgba(8, 123, 255, 0.15);
+    text-align: center;
+}
+
+.auth-container h1 {
+    margin: 0;
+    color: #00D9FF;
+    font-size: 32px;
+    letter-spacing: 4px;
+}
+
+.auth-container p {
+    color: #aab5d0;
+    font-size: 12px;
+}
+
+.auth-container h2 {
+    margin: 28px 0 20px;
+    color: #fff;
+    font-size: 21px;
+}
+
+.auth-container input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0;
+    padding: 14px;
+    border: 1px solid #293653;
+    border-radius: 10px;
+    outline: none;
+    background: #080B18;
+    color: #fff;
+    font-size: 14px;
+}
+
+.auth-container input:focus {
+    border-color: #00D9FF;
+}
+
+.auth-container button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #087BFF, #873BFF);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#auth-switch-button {
+    background: transparent;
+    color: #00D9FF;
+}
+
+#auth-close-button {
+    background: #202943;
+    color: #fff;
+}
+
+#auth-message {
+    min-height: 18px;
+    margin: 12px 0;
+    color: #00D9FF;
+}
+
+/* VYBEX PROFILE ACCOUNT BUTTON */
+
+.vybex-account-button {
+    display: block;
+    width: 85%;
+    max-width: 300px;
+    margin: 15px auto;
+    padding: 13px 18px;
+    border: 1px solid #00D9FF;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #087BFF, #873BFF);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.18);
+}
+
+.vybex-account-button:active {
+    transform: scale(0.97);
+}

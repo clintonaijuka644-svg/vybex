@@ -1,0 +1,1690 @@
+
+/* =====================================
+   VYBEX SUPABASE CONNECTION
+===================================== */
+
+const VYBEX_SUPABASE_URL =
+    "https://dtiwbbnulvguhmqddwfz.supabase.co";
+
+const VYBEX_SUPABASE_KEY =
+    "sb_publishable_uALElt8GneyuNfuj3u6Smw_KwrBGTGh";
+
+const supabaseClient = window.supabase.createClient(
+    VYBEX_SUPABASE_URL,
+    VYBEX_SUPABASE_KEY
+);
+
+console.log("VYBEX Supabase connection initialized.");
+
+/* =====================================================
+   VYBEX SOCIAL ENTERTAINMENT
+   MAIN INTERACTIVE ENGINE
+   CLEAN VERSION 2.0
+===================================================== */
+
+
+/* =====================================================
+   1. ELEMENT SELECTORS AND HELPERS
+===================================================== */
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => document.querySelectorAll(selector);
+
+function addListener(element, event, callback) {
+    if (element) {
+        element.addEventListener(event, callback);
+    }
+}
+
+function activateScreen(screen) {
+    if (screen) screen.classList.add("active");
+}
+
+function deactivateScreen(screen) {
+    if (screen) screen.classList.remove("active");
+}
+
+
+/* =====================================================
+   2. MAIN SCREEN ELEMENTS
+===================================================== */
+
+const navItems = $$(".nav-item");
+
+const homeFeed = $(".video-feed");
+const topHeader = $(".top-header");
+const feedTabs = $(".feed-tabs");
+
+// IMPORTANT: Select the individual tab buttons separately.
+const feedTabButtons = $$(".feed-tabs .feed-tab, .feed-tabs button");
+
+const exploreScreen = $("#explore-screen");
+const aiStudioScreen = $("#ai-studio-screen");
+const inboxScreen = $("#inbox-screen");
+const profileScreen = $("#profile-screen");
+const createScreen = $("#create-screen");
+const cameraStudio = $("#camera-studio");
+
+
+/* =====================================================
+   3. SCREEN NAVIGATION
+===================================================== */
+
+function showPage(page) {
+
+    // Hide home elements
+    if (homeFeed) homeFeed.style.display = "none";
+    if (topHeader) topHeader.style.display = "none";
+    if (feedTabs) feedTabs.style.display = "none";
+
+    // Hide all other screens
+    deactivateScreen(exploreScreen);
+    deactivateScreen(aiStudioScreen);
+    deactivateScreen(inboxScreen);
+    deactivateScreen(profileScreen);
+    deactivateScreen(createScreen);
+    deactivateScreen(cameraStudio);
+
+    // Update navigation buttons
+    navItems.forEach(item => {
+        item.classList.toggle("active", item.dataset.page === page);
+    });
+
+    // Display selected screen
+    if (page === "home") {
+
+        if (homeFeed) homeFeed.style.display = "";
+        if (topHeader) topHeader.style.display = "";
+        if (feedTabs) feedTabs.style.display = "";
+
+    }
+
+    else if (page === "explore") {
+        activateScreen(exploreScreen);
+    }
+
+    else if (page === "ai-studio") {
+        activateScreen(aiStudioScreen);
+    }
+
+    else if (page === "inbox") {
+        activateScreen(inboxScreen);
+    }
+
+    else if (page === "profile") {
+        activateScreen(profileScreen);
+    }
+
+}
+
+
+// Bottom navigation
+navItems.forEach(item => {
+
+    addListener(item, "click", () => {
+
+        showPage(item.dataset.page);
+
+    });
+
+});
+
+
+/* =====================================================
+   4. FEED TABS
+===================================================== */
+
+feedTabButtons.forEach(tab => {
+
+    addListener(tab, "click", () => {
+
+        feedTabButtons.forEach(button => {
+            button.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+
+        const selectedFeed = tab.dataset.feed;
+
+        console.log("Selected feed:", selectedFeed);
+
+    });
+
+});
+
+
+/* =====================================================
+   5. CREATE MENU
+===================================================== */
+
+const createButton = $(".create-button");
+
+addListener(createButton, "click", () => {
+
+    navItems.forEach(nav => nav.classList.remove("active"));
+
+    if (homeFeed) homeFeed.style.display = "none";
+    if (topHeader) topHeader.style.display = "none";
+    if (feedTabs) feedTabs.style.display = "none";
+
+    deactivateScreen(exploreScreen);
+    deactivateScreen(aiStudioScreen);
+    deactivateScreen(inboxScreen);
+    deactivateScreen(profileScreen);
+    deactivateScreen(cameraStudio);
+
+    activateScreen(createScreen);
+
+});
+
+
+/* =====================================================
+   6. LIKE SYSTEM
+===================================================== */
+
+$$(".like-btn").forEach(button => {
+
+    const countElement = button.querySelector("small");
+
+    let likes = 245700;
+    let liked = false;
+
+    addListener(button, "click", () => {
+
+        liked = !liked;
+
+        likes += liked ? 1 : -1;
+
+        button.classList.toggle("liked", liked);
+
+        const icon = button.querySelector(".action-icon");
+
+        if (icon) {
+            icon.style.color = liked ? "#FF2878" : "#FFFFFF";
+            icon.style.transform = liked ? "scale(1.3)" : "scale(1)";
+        }
+
+        if (countElement) {
+            countElement.textContent =
+                (likes / 1000).toFixed(1) + "K";
+        }
+
+    });
+
+});
+
+
+/* =====================================================
+   7. FOLLOW SYSTEM
+===================================================== */
+
+$$(".creator-follow").forEach(button => {
+
+    addListener(button, "click", () => {
+
+        const plus = button.querySelector(".follow-plus");
+
+        const following = button.classList.toggle("following");
+
+        if (plus) {
+            plus.textContent = following ? "✓" : "+";
+        }
+
+    });
+
+});
+
+
+/* =====================================================
+   8. SEARCH BUTTON
+===================================================== */
+
+addListener($("#search-btn"), "click", () => {
+
+    const search = prompt(
+        "What would you like to discover on VYBEX?"
+    );
+
+    if (search && search.trim()) {
+        alert("Searching VYBEX for: " + search.trim());
+    }
+
+});
+
+
+/* =====================================================
+   9. NOTIFICATIONS
+===================================================== */
+
+addListener($("#notification-btn"), "click", () => {
+
+    alert("You're all caught up with VYBEX notifications!");
+
+});
+
+
+/* =====================================================
+   10. COMMENTS SYSTEM
+===================================================== */
+
+const commentsOverlay = $("#comments-overlay");
+const closeComments = $("#close-comments");
+const commentInput = $("#comment-input");
+const postComment = $("#post-comment");
+const commentsList = $("#comments-list");
+
+addListener($(".comment-btn"), "click", () => {
+
+    activateScreen(commentsOverlay);
+
+    if (commentsOverlay) {
+        commentsOverlay.classList.add("show");
+    }
+
+});
+
+addListener(closeComments, "click", () => {
+
+    if (commentsOverlay) {
+        commentsOverlay.classList.remove("show");
+        deactivateScreen(commentsOverlay);
+    }
+
+});
+
+addListener(commentsOverlay, "click", event => {
+
+    if (event.target === commentsOverlay) {
+        commentsOverlay.classList.remove("show");
+        deactivateScreen(commentsOverlay);
+    }
+
+});
+
+function submitComment() {
+
+    if (!commentInput || !commentsList) return;
+
+    const message = commentInput.value.trim();
+
+    if (!message) return;
+
+    const comment = document.createElement("div");
+
+    comment.className = "comment";
+
+    comment.innerHTML = `
+        <div class="comment-avatar">Y</div>
+        <div class="comment-content">
+            <strong>@You</strong>
+            <p></p>
+        </div>
+    `;
+
+    comment.querySelector("p").textContent = message;
+
+    commentsList.appendChild(comment);
+
+    commentInput.value = "";
+
+    commentsList.scrollTop = commentsList.scrollHeight;
+
+}
+
+addListener(postComment, "click", submitComment);
+
+addListener(commentInput, "keydown", event => {
+
+    if (event.key === "Enter") {
+        submitComment();
+    }
+
+});
+
+
+/* =====================================================
+   11. SHARE SYSTEM
+===================================================== */
+
+addListener($(".share-btn"), "click", async () => {
+
+    const shareData = {
+        title: "VYBEX",
+        text: "Discover the vibe. Share the world!",
+        url: window.location.href
+    };
+
+    if (navigator.share) {
+
+        try {
+            await navigator.share(shareData);
+        } catch (error) {
+            console.log("Share cancelled or unavailable.");
+        }
+
+    }
+
+    else if (navigator.clipboard) {
+
+        try {
+            await navigator.clipboard.writeText(shareData.url);
+            alert("VYBEX link copied!");
+
+        } catch (error) {
+            alert("Sharing is not available in this browser.");
+        }
+
+    }
+
+    else {
+        alert("Sharing is not available in this browser.");
+    }
+
+});
+
+
+/* =====================================================
+   12. MUSIC BUTTON
+===================================================== */
+
+addListener($(".music-disc"), "click", () => {
+
+    alert("VYBEX Original Sound");
+
+});
+
+
+/* =====================================================
+   13. CAMERA ENGINE
+===================================================== */
+
+const cameraVideo = $("#camera-stream");
+const cameraPlaceholder = $("#camera-placeholder");
+
+let cameraStream = null;
+let currentCamera = "environment";
+
+async function startVybexCamera() {
+
+    try {
+
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia) {
+
+            alert("Camera requires HTTPS or localhost.");
+            return;
+
+        }
+
+        // Stop previous camera stream
+        if (cameraStream) {
+
+            cameraStream.getTracks().forEach(track => {
+                track.stop();
+            });
+
+        }
+
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+
+            video: {
+                facingMode: {
+                    ideal: currentCamera
+                }
+            },
+
+            audio: true
+
+        });
+
+        if (!cameraVideo) return;
+
+        cameraVideo.srcObject = cameraStream;
+        cameraVideo.style.display = "block";
+
+        if (cameraPlaceholder) {
+            cameraPlaceholder.style.display = "none";
+        }
+
+        await cameraVideo.play();
+
+    }
+
+    catch (error) {
+
+        console.error("Camera error:", error);
+
+        alert(
+            "Camera error: " + error.name +
+            "\nDetails: " + error.message
+        );
+
+    }
+
+}
+
+
+function stopVybexCamera() {
+
+    if (cameraStream) {
+
+        cameraStream.getTracks().forEach(track => {
+            track.stop();
+        });
+
+        cameraStream = null;
+
+    }
+
+    if (cameraVideo) {
+        cameraVideo.srcObject = null;
+        cameraVideo.style.display = "none";
+    }
+
+    if (cameraPlaceholder) {
+        cameraPlaceholder.style.display = "flex";
+    }
+
+}
+
+
+/* =====================================================
+   14. CREATE STUDIO INTERACTIONS
+===================================================== */
+
+document.addEventListener("click", event => {
+
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    // Open camera
+    if (target.closest('[data-create="camera"]')) {
+
+        deactivateScreen(createScreen);
+        activateScreen(cameraStudio);
+
+        startVybexCamera();
+
+    }
+
+    // Return from camera
+    else if (target.closest("#camera-back")) {
+
+        stopVybexCamera();
+
+        deactivateScreen(cameraStudio);
+        activateScreen(createScreen);
+
+    }
+
+    // Close creation menu
+    else if (target.closest("#close-creation")) {
+
+        stopVybexCamera();
+
+        deactivateScreen(createScreen);
+        showPage("home");
+
+    }
+
+    // Video editor
+    else if (target.closest('[data-create="editor"]')) {
+
+        alert("VYBEX Video Editor is coming next!");
+
+    }
+
+    // Upload
+    else if (target.closest('[data-create="upload"]')) {
+
+        alert("VYBEX Upload Studio is coming soon!");
+
+    }
+
+});
+
+
+/* =====================================================
+   15. CAMERA SWITCHING
+===================================================== */
+
+addListener($("#switch-camera"), "click", async () => {
+
+    currentCamera =
+        currentCamera === "environment"
+            ? "user"
+            : "environment";
+
+    await startVybexCamera();
+
+});
+
+
+/* =====================================================
+   16. PROFILE ELEMENTS
+===================================================== */
+
+const editProfileScreen = $("#edit-profile-screen");
+
+const editProfileButton = $("#edit-profile");
+const editProfileBack = $("#edit-profile-back");
+const saveProfileButton = $("#save-profile");
+
+const profileNameInput = $("#profile-name-input");
+const profileUsernameInput = $("#profile-username-input");
+const profileBioInput = $("#profile-bio-input");
+
+const profilePhotoInput = $("#profile-photo-input");
+const editAvatarPreview = $("#edit-avatar-preview");
+
+const profileNameDisplay = $(".profile-username");
+const profileHandleDisplay = $(".profile-handle");
+const profileBioDisplay = $(".profile-bio");
+const profileAvatarDisplay = $(".profile-avatar");
+
+let selectedProfilePhoto = "";
+
+
+/* =====================================================
+   17. PROFILE PHOTO SYNCHRONISATION
+===================================================== */
+
+function updateVybexProfilePhoto(photo) {
+
+    if (!photo) return;
+
+    // Main profile picture
+    if (profileAvatarDisplay) {
+
+        profileAvatarDisplay.style.backgroundImage =
+            `url("${photo}")`;
+
+        profileAvatarDisplay.style.backgroundSize = "cover";
+        profileAvatarDisplay.style.backgroundPosition = "center";
+
+        const letter = profileAvatarDisplay.querySelector("span");
+
+        if (letter) {
+            letter.style.display = "none";
+        }
+
+    }
+
+    // Creator avatars
+    $$(".creator-avatar").forEach(avatar => {
+
+        avatar.style.backgroundImage = `url("${photo}")`;
+        avatar.style.backgroundSize = "cover";
+        avatar.style.backgroundPosition = "center";
+        avatar.style.backgroundRepeat = "no-repeat";
+
+        avatar.textContent = "";
+
+    });
+
+}
+
+
+/* =====================================================
+   18. OPEN PROFILE EDITOR
+===================================================== */
+
+function openProfileEditor() {
+
+    if (!profileNameInput ||
+        !profileUsernameInput ||
+        !profileBioInput) return;
+
+    profileNameInput.value =
+        profileNameDisplay?.textContent.trim() || "";
+
+    profileUsernameInput.value =
+        profileHandleDisplay?.textContent.replace("@", "").trim() || "";
+
+    profileBioInput.value =
+        profileBioDisplay?.innerText.trim() || "";
+
+    activateScreen(editProfileScreen);
+
+}
+
+addListener(editProfileButton, "click", openProfileEditor);
+
+addListener(editProfileBack, "click", () => {
+
+    deactivateScreen(editProfileScreen);
+
+});
+
+
+/* =====================================================
+   19. PROFILE PHOTO SELECTION
+===================================================== */
+
+addListener(profilePhotoInput, "change", () => {
+
+    const file = profilePhotoInput.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+
+        selectedProfilePhoto = reader.result;
+
+        if (editAvatarPreview) {
+
+            editAvatarPreview.style.backgroundImage =
+                `url("${selectedProfilePhoto}")`;
+
+            editAvatarPreview.textContent = "";
+
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* =====================================================
+   20. SAVE PROFILE
+===================================================== */
+
+addListener(saveProfileButton, "click", () => {
+
+    const name = profileNameInput?.value.trim() || "";
+
+    const username = profileUsernameInput?.value
+        .trim()
+        .replace(/^@/, "")
+        .replace(/\s+/g, "") || "";
+
+    const bio = profileBioInput?.value.trim() || "";
+
+    if (!name || !username) {
+
+        alert("Please enter your name and username.");
+        return;
+
+    }
+
+    if (profileNameDisplay) {
+        profileNameDisplay.textContent = name;
+    }
+
+    if (profileHandleDisplay) {
+        profileHandleDisplay.textContent = "@" + username;
+    }
+
+    if (profileBioDisplay) {
+
+        profileBioDisplay.textContent = bio;
+        profileBioDisplay.style.whiteSpace = "pre-line";
+
+    }
+
+    const profileData = {
+        name,
+        username,
+        bio,
+        photo: selectedProfilePhoto
+    };
+
+    if (selectedProfilePhoto) {
+        updateVybexProfilePhoto(selectedProfilePhoto);
+    }
+
+    localStorage.setItem(
+        "vybexProfile",
+        JSON.stringify(profileData)
+    );
+
+    deactivateScreen(editProfileScreen);
+
+    alert("Your VYBEX profile has been updated!");
+
+});
+
+
+/* =====================================================
+   21. LOAD SAVED PROFILE
+===================================================== */
+
+function loadVybexProfile() {
+
+    const savedProfile = localStorage.getItem("vybexProfile");
+
+    if (!savedProfile) return;
+
+    try {
+
+        const profileData = JSON.parse(savedProfile);
+
+        if (profileNameDisplay) {
+            profileNameDisplay.textContent = profileData.name || "";
+        }
+
+        if (profileHandleDisplay) {
+            profileHandleDisplay.textContent =
+                "@" + (profileData.username || "");
+        }
+
+        if (profileBioDisplay) {
+
+            profileBioDisplay.textContent = profileData.bio || "";
+            profileBioDisplay.style.whiteSpace = "pre-line";
+
+        }
+
+        if (profileData.photo) {
+
+            selectedProfilePhoto = profileData.photo;
+
+            updateVybexProfilePhoto(profileData.photo);
+
+            if (editAvatarPreview) {
+
+                editAvatarPreview.style.backgroundImage =
+                    `url("${profileData.photo}")`;
+
+                editAvatarPreview.textContent = "";
+
+            }
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error("Profile loading error:", error);
+
+    }
+
+}
+
+loadVybexProfile();
+
+
+/* =====================================================
+   22. OPEN CREATOR PROFILE
+===================================================== */
+
+addListener($("#open-creator-profile"), "click", () => {
+
+    showPage("profile");
+
+});
+
+
+/* =====================================================
+   23. PROFILE PHOTO VIEWER
+===================================================== */
+
+const photoViewer = $("#photo-viewer");
+
+const openPhotoViewer = $("#open-photo-viewer");
+const closePhotoViewer = $("#close-photo-viewer");
+
+const largeProfilePhoto = $("#large-profile-photo");
+const largePhotoEdit = $("#large-photo-edit");
+const largePhotoInput = $("#large-photo-input");
+
+function openVybexPhotoViewer() {
+
+    let photo = "";
+
+    const savedPhoto = localStorage.getItem("vybexProfile");
+
+    if (savedPhoto) {
+
+        try {
+            photo = JSON.parse(savedPhoto).photo || "";
+        }
+
+        catch (error) {
+            console.error("Photo loading error:", error);
+        }
+
+    }
+
+    if (largeProfilePhoto) {
+
+        largeProfilePhoto.style.backgroundImage =
+            photo ? `url("${photo}")` : "none";
+
+        largeProfilePhoto.textContent = photo ? "" : "C";
+
+    }
+
+    activateScreen(photoViewer);
+
+}
+
+addListener(openPhotoViewer, "click", openVybexPhotoViewer);
+
+addListener(closePhotoViewer, "click", () => {
+
+    deactivateScreen(photoViewer);
+
+});
+
+
+
+/* =====================================================
+   24. CHANGE PROFILE PICTURE FROM VIEWER
+===================================================== */
+
+addListener(largePhotoEdit, "click", () => {
+
+    largePhotoInput?.click();
+
+});
+
+addListener(largePhotoInput, "change", () => {
+
+    const file = largePhotoInput.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+
+        selectedProfilePhoto = reader.result;
+
+        updateVybexProfilePhoto(selectedProfilePhoto);
+
+        if (largeProfilePhoto) {
+
+            largeProfilePhoto.style.backgroundImage =
+                `url("${selectedProfilePhoto}")`;
+
+            largeProfilePhoto.textContent = "";
+
+            largeProfilePhoto.style.backgroundSize = "contain";
+
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* =====================================================
+   25. SAVE EDITED PROFILE PHOTO
+===================================================== */
+
+function saveZoomedProfilePhoto() {
+
+    if (!selectedProfilePhoto) return;
+
+    const image = new Image();
+
+    image.onload = function () {
+
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+
+        context.drawImage(
+            image,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        const croppedPhoto = canvas.toDataURL("image/jpeg", 0.9);
+
+        const savedProfile = JSON.parse(
+            localStorage.getItem("vybexProfile") || "{}"
+        );
+
+        savedProfile.photo = croppedPhoto;
+
+        localStorage.setItem(
+            "vybexProfile",
+            JSON.stringify(savedProfile)
+        );
+
+        selectedProfilePhoto = croppedPhoto;
+
+        updateVybexProfilePhoto(croppedPhoto);
+
+        deactivateScreen(photoViewer);
+
+        if (photoZoom) photoZoom.value = 1;
+
+        currentPhotoZoom = 1;
+
+        if (largeProfilePhoto) {
+            largeProfilePhoto.style.backgroundSize = "contain";
+        }
+
+        alert("Profile photo saved!");
+
+    };
+
+    image.onerror = function () {
+        alert("Unable to process this profile picture.");
+    };
+
+    image.src = selectedProfilePhoto;
+
+}
+
+
+const savePhotoEdit = document.querySelector("#save-photo-edit");
+
+if (savePhotoEdit) {
+    savePhotoEdit.addEventListener("click", () => {
+
+        if (!selectedProfilePhoto) {
+            alert("Please select a profile picture first.");
+            return;
+        }
+
+        saveZoomedProfilePhoto();
+
+    });
+}
+
+
+/* =====================================================
+   VYBEX ENGINE INITIALIZATION
+===================================================== */
+
+console.log("--------------------------------");
+console.log("VYBEX SOCIAL ENGINE INITIALIZED");
+console.log("Navigation: Ready");
+console.log("Feed interactions: Ready");
+console.log("Camera engine: Ready");
+console.log("Profile system: Ready");
+console.log("StoryVerse: Temporarily disabled");
+console.log("--------------------------------");
+
+
+/* =====================================================
+   VYBEX ENGINE INITIALIZATION
+===================================================== */
+
+console.log("--------------------------------");
+console.log("VYBEX SOCIAL ENGINE INITIALIZED");
+console.log("Navigation: Ready");
+console.log("Feed interactions: Ready");
+console.log("Camera engine: Ready");
+console.log("Profile system: Ready");
+console.log("StoryVerse: Temporarily disabled");
+console.log("--------------------------------");
+/* =====================================
+   VYBEX CREATIVE STUDIO MODE CONTROLLER
+===================================== */
+
+window.addEventListener("load", function () {
+
+    const cameraButton = document.querySelector(
+        '.studio-mode[data-mode="camera"]'
+    );
+
+    const aiButton = document.querySelector(
+        '.studio-mode[data-mode="ai"]'
+    );
+
+    const cameraTools = document.getElementById(
+        "studio-camera-tools"
+    );
+
+    const aiTools = document.getElementById(
+        "studio-ai-tools"
+    );
+
+    if (!cameraButton || !aiButton || !cameraTools || !aiTools) {
+        console.error("VYBEX Studio: Required elements not found.");
+        return;
+    }
+
+    function activateStudioMode(mode) {
+
+        const showCamera = mode === "camera";
+
+        cameraTools.style.setProperty(
+            "display",
+            showCamera ? "block" : "none",
+            "important"
+        );
+
+        aiTools.style.setProperty(
+            "display",
+            showCamera ? "none" : "block",
+            "important"
+        );
+
+        cameraButton.classList.toggle("active", showCamera);
+        aiButton.classList.toggle("active", !showCamera);
+
+        console.log("Studio mode:", mode);
+    }
+
+    cameraButton.addEventListener("click", function () {
+        activateStudioMode("camera");
+    });
+
+    aiButton.addEventListener("click", function () {
+        activateStudioMode("ai");
+    });
+
+    activateStudioMode("camera");
+
+});
+alert("VYBEX STUDIO SCRIPT LOADED");
+/* =========================================
+   VYBEX CREATIVE STUDIO CAMERA ENGINE
+========================================= */
+
+let studioCameraStream = null;
+let studioCurrentCamera = "environment";
+
+const studioPreviewVideo = document.getElementById(
+    "studio-preview-video"
+);
+
+const studioPreviewPlaceholder = document.getElementById(
+    "studio-preview-placeholder"
+);
+
+const studioRecordButton = document.querySelector(
+    '[data-studio-tool="record"]'
+);
+
+const studioFlipButton = document.querySelector(
+    '[data-studio-tool="flip"]'
+);
+
+
+/* START STUDIO CAMERA */
+
+async function startStudioCamera() {
+
+    try {
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+            alert("Camera requires HTTPS or localhost.");
+            return;
+        }
+
+        stopStudioCamera();
+
+        studioCameraStream =
+            await navigator.mediaDevices.getUserMedia({
+
+                video: {
+                    facingMode: {
+                        ideal: studioCurrentCamera
+                    }
+                },
+
+                audio: true
+
+            });
+
+        studioPreviewVideo.srcObject = studioCameraStream;
+
+        studioPreviewVideo.style.display = "block";
+
+        studioPreviewPlaceholder.style.display = "none";
+
+        await studioPreviewVideo.play();
+
+        studioRecordButton.querySelector("span").textContent =
+            "Camera On";
+
+        console.log("Creative Studio camera connected.");
+
+    }
+
+    catch (error) {
+
+        console.error("Studio camera error:", error);
+
+        alert("Unable to start studio camera: " + error.message);
+
+    }
+
+}
+
+
+/* STOP STUDIO CAMERA */
+
+function stopStudioCamera() {
+
+    if (studioCameraStream) {
+
+        studioCameraStream.getTracks().forEach(track => {
+            track.stop();
+        });
+
+        studioCameraStream = null;
+
+    }
+
+    if (studioPreviewVideo) {
+        studioPreviewVideo.srcObject = null;
+        studioPreviewVideo.style.display = "none";
+    }
+
+    if (studioPreviewPlaceholder) {
+        studioPreviewPlaceholder.style.display = "flex";
+    }
+
+}
+
+
+/* START CAMERA BUTTON */
+
+studioRecordButton?.addEventListener("click", () => {
+
+    if (studioCameraStream) {
+
+        stopStudioCamera();
+
+        studioRecordButton.querySelector("span").textContent =
+            "Start Camera";
+
+    } else {
+
+        startStudioCamera();
+
+    }
+
+});
+
+
+/* SWITCH FRONT AND BACK CAMERA */
+
+studioFlipButton?.addEventListener("click", async () => {
+
+    studioCurrentCamera =
+        studioCurrentCamera === "environment"
+            ? "user"
+            : "environment";
+
+    if (studioCameraStream) {
+        await startStudioCamera();
+    }
+
+});
+
+console.log("Creative Studio camera engine loaded.");
+/* =========================================
+   VYBEX CREATIVE STUDIO VIDEO RECORDING
+========================================= */
+
+let studioMediaRecorder = null;
+let studioRecordedChunks = [];
+let studioRecordedVideoURL = null;
+let studioRecordingTimer = null;
+let studioRecordingSeconds = 0;
+
+function updateStudioRecordingTimer() {
+    studioRecordingSeconds++;
+
+    const minutes = String(
+        Math.floor(studioRecordingSeconds / 60)
+    ).padStart(2, "0");
+
+    const seconds = String(
+        studioRecordingSeconds % 60
+    ).padStart(2, "0");
+
+    studioRecordingStatus.textContent =
+        "● RECORDING " + minutes + ":" + seconds;
+}
+const studioStartRecording = document.getElementById(
+    "studio-start-recording"
+);
+
+const studioStopRecording = document.getElementById(
+    "studio-stop-recording"
+);
+
+const studioRecordingStatus = document.getElementById(
+    "studio-recording-status"
+);
+
+
+/* START RECORDING */
+
+studioStartRecording?.addEventListener("click", () => {
+
+    if (!studioCameraStream) {
+        alert("Start the studio camera first.");
+        return;
+    }
+
+    if (!window.MediaRecorder) {
+        alert("Video recording is not supported in this browser.");
+        return;
+    }
+
+    try {
+
+        studioRecordedChunks = [];
+
+        let options = {};
+
+        if (MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")) {
+            options.mimeType = "video/webm;codecs=vp8,opus";
+        } else if (MediaRecorder.isTypeSupported("video/webm")) {
+            options.mimeType = "video/webm";
+        }
+
+        studioMediaRecorder = new MediaRecorder(
+            studioCameraStream,
+            options
+        );
+
+        studioMediaRecorder.ondataavailable = event => {
+            if (event.data && event.data.size > 0) {
+                studioRecordedChunks.push(event.data);
+            }
+        };
+
+        studioMediaRecorder.onstop = () => {
+
+            const videoBlob = new Blob(
+                studioRecordedChunks,
+                { type: studioMediaRecorder.mimeType || "video/webm" }
+            );
+
+            if (studioRecordedVideoURL) {
+                URL.revokeObjectURL(studioRecordedVideoURL);
+            }
+
+            studioRecordedVideoURL = URL.createObjectURL(videoBlob);
+
+            studioPreviewVideo.srcObject = null;
+            studioPreviewVideo.src = studioRecordedVideoURL;
+            studioPreviewVideo.controls = true;
+            studioPreviewVideo.style.display = "block";
+            studioPreviewVideo.play().catch(() => {});
+
+            studioRecordingStatus.textContent = "Recording ready to save";
+            studioRecordingStatus.classList.remove("recording-active");
+            clearInterval(studioRecordingTimer);
+studioRecordingTimer = null;
+studioSaveRecording.style.display = "block";
+            studioStartRecording.disabled = false;
+            studioStopRecording.disabled = true;
+
+        };
+
+        studioMediaRecorder.start();
+
+        studioRecordingStatus.textContent = "● RECORDING...";
+studioRecordingStatus.classList.add("recording-active");
+studioRecordingSeconds = 0;
+
+clearInterval(studioRecordingTimer);
+
+studioRecordingTimer = setInterval(
+    updateStudioRecordingTimer,
+    1000
+);
+        studioStartRecording.disabled = true;
+        studioStopRecording.disabled = false;
+
+    } catch (error) {
+
+        console.error("Recording error:", error);
+        alert("Unable to start recording: " + error.message);
+
+    }
+
+});
+
+
+/* STOP RECORDING */
+
+studioStopRecording?.addEventListener("click", () => {
+
+    if (
+        studioMediaRecorder &&
+        studioMediaRecorder.state === "recording"
+    ) {
+        studioMediaRecorder.stop();
+    }
+
+});
+
+
+/* SAVE RECORDED VIDEO */
+
+const studioSaveRecording = document.createElement("button");
+
+studioSaveRecording.id = "studio-save-recording";
+studioSaveRecording.textContent = "⬇ SAVE RECORDING";
+studioSaveRecording.style.display = "none";
+
+studioRecordingStatus?.insertAdjacentElement(
+    "afterend",
+    studioSaveRecording
+);
+
+studioSaveRecording.addEventListener("click", () => {
+
+    if (!studioRecordedVideoURL) {
+        alert("Record a video first.");
+        return;
+    }
+
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = studioRecordedVideoURL;
+    downloadLink.download = "VYBEX-Studio-Recording.webm";
+
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+
+});
+
+console.log("VYBEX Studio recording system loaded.");
+   
+/* =========================================
+   VYBEX TIMELINE VIDEO IMPORT ENGINE
+========================================= */
+
+const studioVideoInput =
+    document.getElementById("studio-import-video");
+
+const studioVideoTrack =
+    document.getElementById("studio-video-track");
+
+let studioImportedVideos = [];
+
+studioVideoInput?.addEventListener("change", function () {
+
+    const files = Array.from(this.files || []);
+
+    files.forEach(file => {
+
+        if (!file.type.startsWith("video/")) return;
+
+        const videoURL = URL.createObjectURL(file);
+
+        studioImportedVideos.push({
+            name: file.name,
+            url: videoURL,
+            file: file
+        });
+
+        const clip = document.createElement("button");
+
+        clip.className = "studio-timeline-clip";
+        clip.textContent = "▶ " + file.name;
+        clip.title = "Preview " + file.name;
+
+        clip.addEventListener("click", () => {
+
+            if (!studioPreviewVideo) return;
+
+            studioPreviewVideo.pause();
+            studioPreviewVideo.srcObject = null;
+            studioPreviewVideo.removeAttribute("src");
+            studioPreviewVideo.load();
+
+            studioPreviewVideo.muted = false;
+            studioPreviewVideo.volume = 1;
+            studioPreviewVideo.controls = true;
+            studioPreviewVideo.style.display = "block";
+
+            if (studioPreviewPlaceholder) {
+                studioPreviewPlaceholder.style.display = "none";
+            }
+
+            studioPreviewVideo.src = videoURL;
+            studioPreviewVideo.load();
+
+            studioPreviewVideo.play().catch(error => {
+                console.error("Preview playback failed:", error);
+                
+            });
+            
+studioPreviewVideo.onloadedmetadata = () => {
+    console.log("VIDEO READY");
+    console.log("Duration:", studioPreviewVideo.duration);
+    console.log("Video size:",
+        studioPreviewVideo.videoWidth,
+        studioPreviewVideo.videoHeight
+    );
+};
+
+studioPreviewVideo.onerror = () => {
+    console.log("VIDEO ERROR:", studioPreviewVideo.error);
+};
+        });
+
+        studioVideoTrack.appendChild(clip);
+
+    });
+
+    this.value = "";
+
+    console.log("Imported videos:", studioImportedVideos.length);
+
+});
+
+console.log("VYBEX Timeline Import Engine Ready.");
+
+/* VYBEX VIDEO FORMAT DIAGNOSTIC */
+
+console.log("MP4 support:",
+    studioPreviewVideo.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')
+);
+
+console.log("WebM support:",
+    studioPreviewVideo.canPlayType('video/webm; codecs="vp8, vorbis"')
+);
+
+console.log("Media source support:",
+    typeof URL.createObjectURL
+);
+
+/* =====================================
+   VYBEX OPTIONAL ACCOUNT INTERFACE
+===================================== */
+
+const vybexAuthScreen =
+    document.getElementById("vybex-auth-screen");
+
+const registerForm =
+    document.getElementById("vybex-register-form");
+
+const loginForm =
+    document.getElementById("vybex-login-form");
+
+const authTitle =
+    document.getElementById("auth-title");
+
+const authMessage =
+    document.getElementById("auth-message");
+
+const authSwitchButton =
+    document.getElementById("auth-switch-button");
+
+const authCloseButton =
+    document.getElementById("auth-close-button");
+
+
+function openVybexAuth() {
+    if (vybexAuthScreen) {
+        vybexAuthScreen.style.display = "flex";
+    }
+}
+
+function closeVybexAuth() {
+    if (vybexAuthScreen) {
+        vybexAuthScreen.style.display = "none";
+    }
+
+    if (authMessage) {
+        authMessage.textContent = "";
+    }
+}
+
+function showVybexLogin() {
+    registerForm.style.display = "none";
+    loginForm.style.display = "block";
+
+    authTitle.textContent = "Welcome Back";
+    authSwitchButton.textContent = "New here? Create an account";
+}
+
+function showVybexRegister() {
+    loginForm.style.display = "none";
+    registerForm.style.display = "block";
+
+    authTitle.textContent = "Create your account";
+    authSwitchButton.textContent = "Already registered? Sign in";
+}
+
+authSwitchButton?.addEventListener("click", () => {
+    if (registerForm.style.display !== "none") {
+        showVybexLogin();
+    } else {
+        showVybexRegister();
+    }
+});
+
+authCloseButton?.addEventListener("click", closeVybexAuth);
+
+console.log("VYBEX Optional Account Interface Ready.");
+
+/* =====================================
+   VYBEX ACCOUNT REGISTRATION
+===================================== */
+
+registerForm?.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById("register-username").value.trim();
+
+    const email =
+        document.getElementById("register-email").value.trim();
+
+    const password =
+        document.getElementById("register-password").value;
+
+    authMessage.textContent = "Creating your account...";
+
+    try {
+
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    username: username
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        authMessage.textContent =
+            "Account created! Check your email if confirmation is required.";
+
+        registerForm.reset();
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        authMessage.textContent = error.message;
+
+    }
+
+});
+
+console.log("VYBEX Registration Engine Ready.");
+
+/* =====================================
+   VYBEX ACCOUNT LOGIN
+===================================== */
+
+loginForm?.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("login-email").value.trim();
+
+    const password =
+        document.getElementById("login-password").value;
+
+    authMessage.textContent = "Signing in...";
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+        if (error) throw error;
+
+        authMessage.textContent = "Welcome back to VYBEX!";
+
+        loginForm.reset();
+
+        closeVybexAuth();
+
+        console.log("VYBEX user signed in:", data.user.id);
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        authMessage.textContent = error.message;
+
+    }
+
+});
+
+console.log("VYBEX Login Engine Ready.");
+
+/* =====================================
+   VYBEX PROFILE ACCOUNT BUTTON
+===================================== */
+
+const openVybexAccountButton =
+    document.getElementById("open-vybex-account");
+
+openVybexAccountButton?.addEventListener("click", () => {
+    showVybexRegister();
+    openVybexAuth();
+});
+
+console.log("VYBEX Profile Account Button Ready.");

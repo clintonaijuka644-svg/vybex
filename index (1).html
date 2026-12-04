@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080B18">
+    <title>VYBEX - Feel the Vibe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- VYBEX OPTIONAL ACCOUNT ACCESS -->
+<section id="vybex-auth-screen" class="auth-screen" style="display:none;">
+
+    <div class="auth-container">
+
+        <h1>VYBEX</h1>
+        <p>FEEL THE VIBE. SHARE THE WORLD.</p>
+
+        <h2 id="auth-title">Create your account</h2>
+
+        <form id="vybex-register-form">
+
+            <input type="text" id="register-username"
+                   placeholder="Username" required minlength="3">
+
+            <input type="email" id="register-email"
+                   placeholder="Email address" required>
+
+            <input type="password" id="register-password"
+                   placeholder="Password (minimum 8 characters)"
+                   required minlength="8">
+
+            <button type="submit">CREATE ACCOUNT</button>
+
+        </form>
+
+        <form id="vybex-login-form" style="display:none;">
+
+            <input type="email" id="login-email"
+                   placeholder="Email address" required>
+
+            <input type="password" id="login-password"
+                   placeholder="Password" required>
+
+            <button type="submit">SIGN IN</button>
+
+        </form>
+
+        <p id="auth-message"></p>
+
+        <button type="button" id="auth-switch-button">
+            Already registered? Sign in
+        </button>
+
+        <button type="button" id="auth-close-button">
+            CONTINUE AS GUEST
+        </button>
+
+    </div>
+
+</section>
+
+<div class="app">
+
+
+        <!-- HEADER -->
+        <header class="top-header">
+            <div class="brand">
+                <div class="brand-icon">V</div>
+                <div class="brand-text">
+                    <h1>VYBEX</h1>
+                    <span>Feel the Vibe. Share the World.</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="search-btn" aria-label="Search">⌕</button>
+                <button id="notification-btn" aria-label="Notifications">
+                    ♧ <span class="notification-dot">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- FEED TABS -->
+        <nav class="feed-tabs">
+            <button class="feed-tab active" data-feed="for-you">
+                For You
+            </button>
+            <button class="feed-tab" data-feed="following">
+                Following
+            </button>
+            <button class="feed-tab" data-feed="trending">
+                Trending
+            </button>
+            <button class="feed-tab" data-feed="vibes">
+                ✦ Vibes
+            </button>
+        </nav>
+
+        <!-- VIDEO FEED -->
+        <main class="video-feed">
+
+            <article class="video-card">
+
+                <div class="video-background">
+    <video
+    class="feed-video"
+    src="./assets/video1.mp4"
+    controls
+    playsinline
+    preload="auto"
+></video>
+</div>
+
+                <div class="video-top-labels">
+                    <span class="trending-label">🔥 Trending</span>
+                    <span class="challenge-label">#GoodVibes</span>
+                </div>
+
+                <!-- RIGHT ACTIONS -->
+                <div class="video-actions">
+
+                <div class="creator-actions">
+    <button class="creator-profile-link" id="open-creator-profile"
+            aria-label="View creator profile">
+        <span class="creator-avatar">V</span>
+    </button>
+
+    <button class="creator-follow" aria-label="Follow creator">
+        <span class="follow-plus">+</span>
+    </button>
+</div>
+                    <button class="action-btn like-btn">
+                        <span class="action-icon">♥</span>
+                        <small>245.7K</small>
+                    </button>
+
+                    <button class="action-btn comment-btn">
+                        <span class="action-icon">●</span>
+                        <small>8.9K</small>
+                    </button>
+
+                    <button class="action-btn share-btn">
+                        <span class="action-icon">➤</span>
+                        <small>32.4K</small>
+                    </button>
+
+                    <button class="music-disc" aria-label="Audio">
+                        ♪
+                    </button>
+
+                </div>
+
+                <!-- VIDEO DETAILS -->
+                <div class="video-details">
+                    <div class="creator-name">
+                        @VybexCreator <span class="verified">✓</span>
+                    </div>
+
+                    <p class="video-caption">
+                        Welcome to VYBEX! 💜✨
+                        Discover something amazing every day.
+                        <span>#VYBEX #GoodVibes #Trending</span>
+                    </p>
+
+                    <div class="music-info">
+                        ♪ Original Sound - VYBEX
+                    </div>
+                </div>
+
+            </article>
+
+        </main>
+
+<!-- VYBEX EXPLORE SCREEN -->
+<section class="explore-screen" id="explore-screen">
+
+    <div class="explore-header">
+        <h2>Explore <span>VYBEX</span></h2>
+        <p>Discover your next favourite vibe.</p>
+    </div>
+
+    <div class="explore-search">
+        <span>⌕</span>
+        <input
+            type="search"
+            id="explore-search-input"
+            placeholder="Search creators, videos and topics..."
+        >
+    </div>
+
+    <div class="explore-section">
+        <h3>🔥 Trending Topics</h3>
+
+        <div class="trending-topics">
+            <button>#GoodVibes</button>
+            <button>#Music</button>
+            <button>#Comedy</button>
+            <button>#Dance</button>
+            <button>#Technology</button>
+            <button>#Fashion</button>
+        </div>
+    </div>
+
+    <div class="explore-section">
+        <h3>✨ Discover Creators</h3>
+
+        <div class="creator-discovery">
+            <div class="discovery-creator">
+                <div class="discovery-avatar">A</div>
+                <strong>@AlexVibes</strong>
+                <small>Music creator</small>
+                <button>Follow</button>
+            </div>
+
+            <div class="discovery-creator">
+                <div class="discovery-avatar">M</div>
+                <strong>@MiaWorld</strong>
+                <small>Lifestyle creator</small>
+                <button>Follow</button>
+            </div>
+
+            <div class="discovery-creator">
+                <div class="discovery-avatar">J</div>
+                <strong>@JayCreates</strong>
+                <small>Entertainment</small>
+                <button>Follow</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="explore-section">
+        <h3>🌍 Discover Videos</h3>
+
+        <div class="explore-video-grid">
+            <div class="explore-video">VYBEX 01</div>
+            <div class="explore-video">VYBEX 02</div>
+            <div class="explore-video">VYBEX 03</div>
+            <div class="explore-video">VYBEX 04</div>
+        </div>
+    </div>
+
+</section>
+
+
+
+<!-- VYBEX STORY PLAYER -->
+<section class="story-player" id="story-player">
+
+    <header class="story-player-header">
+        <button id="story-player-back">‹</button>
+        <div>
+            <strong>STORYVERSE</strong>
+            <small>INTERACTIVE EXPERIENCE</small>
+        </div>
+        <button id="story-player-more">•••</button>
+    </header>
+
+    <div class="story-progress">
+        <div class="story-progress-fill" id="story-progress-fill"></div>
+    </div>
+
+    <div class="story-video-container">
+
+        <div class="story-scene" id="story-scene">
+            <span class="scene-label">VYBEX ORIGINAL</span>
+
+            <div class="scene-text">
+                <h1 id="episode-title">THE LAST SIGNAL</h1>
+                <p id="episode-description">
+                    A mysterious message arrives in the middle of the night.
+                    Your next decision could change everything.
+                </p>
+            </div>
+        </div>
+
+        <button class="story-play-button" id="story-play-button">▶</button>
+
+    </div>
+
+    <div class="story-player-info">
+        <div>
+            <small id="episode-number">EPISODE 01</small>
+            <h2 id="episode-heading">The Unknown Message</h2>
+        </div>
+        <p id="episode-summary">
+            You receive a message from an unknown sender.
+            It contains a location and a warning.
+        </p>
+    </div>
+
+    <div class="story-choice-area" id="story-choice-area">
+        <h3>WHAT WILL YOU DO?</h3>
+
+        <button class="story-choice" data-choice="A">
+            <span>A</span>
+            <strong>Follow the mysterious location</strong>
+            <small>Discover who sent the message</small>
+        </button>
+
+        <button class="story-choice" data-choice="B">
+            <span>B</span>
+            <strong>Ignore the message</strong>
+            <small>Wait and see what happens next</small>
+        </button>
+    </div>
+
+    <div class="story-player-footer">
+        <span>✦ YOUR CHOICES SHAPE THE STORY</span>
+    </div>
+
+</section>
+<!-- END STORY PLAYER -->
+
+<!-- END STORYVERSE -->
+
+
+<!-- VYBEX CREATIVE STUDIO -->
+<section class="ai-studio-screen" id="ai-studio-screen">
+
+    <!-- TOP HEADER -->
+    <header class="creative-header">
+        <div>
+            <h2>VYBEX <span>CREATIVE STUDIO</span></h2>
+            <small>Your imagination. Your production.</small>
+        </div>
+        <div class="creative-header-actions">
+            <button id="studio-settings">⚙</button>
+            <button id="studio-save">↧</button>
+        </div>
+    </header>
+
+    <!-- PROJECT TITLE -->
+    <div class="studio-project-bar">
+        <span>PROJECT</span>
+        <input type="text" id="studio-project-name"
+               placeholder="Untitled production">
+        <span class="studio-status">● READY</span>
+    </div>
+
+    <!-- MAIN PREVIEW -->
+    <div class="studio-preview-area">
+
+        <div class="studio-preview" id="studio-preview">
+
+            <video
+    id="studio-preview-video"
+    playsinline
+    webkit-playsinline
+    controls
+    preload="metadata"
+    muted
+    style="display:none; width:100%; height:100%; object-fit:contain;">
+</video>
+            <div class="studio-preview-placeholder"
+                 id="studio-preview-placeholder">
+                <div class="preview-symbol">✦</div>
+                <h3>YOUR CREATIVE SPACE</h3>
+                <p>Your production preview will appear here.</p>
+            </div>
+
+            <div class="studio-preview-overlay">
+                <span>VYBEX PREVIEW</span>
+                <span id="studio-preview-time">00:00</span>
+            </div>
+
+        </div>
+
+        <div class="studio-playback-controls">
+            <button id="studio-play">▶</button>
+            <button id="studio-stop">■</button>
+            <span>PREVIEW CONTROLS</span>
+        </div>
+
+    </div>
+
+    <!-- CAMERA AND AI OPTIONS -->
+    <div class="studio-mode-switch">
+        <button class="studio-mode active" data-mode="camera">
+            📷 CAMERA
+        </button>
+        <button class="studio-mode" data-mode="ai">
+            ✦ AI CREATE
+        </button>
+    </div>
+
+    <!-- CAMERA TOOLS -->
+    <div class="studio-tools-panel" id="studio-camera-tools">
+
+        <h3>CAMERA PRODUCTION</h3>
+
+     <div class="studio-tool-grid">
+
+    <button data-studio-tool="record" id="studio-start-camera">
+        📷 <span>Start Camera</span>
+    </button>
+
+    <button data-studio-tool="flip" id="studio-flip-camera">
+        ↻ <span>Switch Camera</span>
+    </button>
+
+    <button id="studio-start-recording">
+        🔴 <span>Start Recording</span>
+    </button>
+
+    <button id="studio-stop-recording">
+        ■ <span>Stop Recording</span>
+    </button>
+
+</div>
+<div class="studio-recording-status" id="studio-recording-status">
+    Ready to record
+</div>
+    </div>
+
+    <!-- AI TOOLS -->
+    <div class="studio-tools-panel" id="studio-ai-tools"
+         style="display:none;">
+
+        <h3>AI PRODUCTION</h3>
+
+        <div class="studio-tool-grid">
+
+            <button data-studio-tool="text-video">✧
+                <span>Text to Video</span>
+            </button>
+
+            <button data-studio-tool="script-video">▤
+                <span>Script to Video</span>
+            </button>
+
+            <button data-studio-tool="character">◉
+                <span>Characters</span>
+            </button>
+
+            <button data-studio-tool="scene">▧
+                <span>Scene Builder</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- EDITING TOOLS -->
+    <div class="studio-edit-section">
+
+        <h3>PRODUCTION TOOLS</h3>
+
+        <div class="studio-edit-toolbar">
+
+            <button data-studio-tool="music">♫
+                <span>Music</span>
+            </button>
+
+            <button data-studio-tool="voice-studio">🎙
+                <span>Voice</span>
+            </button>
+
+            <button data-studio-tool="text">T
+                <span>Text</span>
+            </button>
+
+            <button data-studio-tool="effects">✧
+                <span>Effects</span>
+            </button>
+
+            <button data-studio-tool="speed">◷
+                <span>Speed</span>
+            </button>
+
+            <button data-studio-tool="trim">✂
+                <span>Trim</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="studio-timeline-section">
+
+     <div class="studio-timeline-heading">
+    <h3>EDITING TIMELINE</h3>
+
+    <label for="studio-import-video" class="studio-import-button">
+        ＋ IMPORT VIDEO
+    </label>
+
+    <input
+        type="file"
+        id="studio-import-video"
+        accept="video/*"
+        multiple
+        hidden
+    >
+</div>
+
+        <div class="studio-timeline-track">
+            <div class="timeline-track-label">VIDEO</div>
+            <div class="timeline-track-content"
+                 id="studio-video-track">
+                <span>Video clips appear here</span>
+            </div>
+        </div>
+
+        <div class="studio-timeline-track">
+            <div class="timeline-track-label">AUDIO</div>
+            <div class="timeline-track-content"
+                 id="studio-audio-track">
+                <span>Audio tracks appear here</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM ACTIONS -->
+    <div class="studio-bottom-actions">
+        <button id="studio-draft">SAVE DRAFT</button>
+        <button id="studio-export">EXPORT VIDEO</button>
+    </div>
+
+</section>
+<!-- END VYBEX CREATIVE STUDIO -->
+
+
+
+<!-- VYBEX CREATION MENU -->
+<section class="create-screen" id="create-screen">
+
+    <div class="creation-header">
+        <button class="creation-close" id="close-creation">×</button>
+        <div>
+            <h2>VYBEX <span>STUDIO</span></h2>
+            <p>Bring your imagination to life.</p>
+        </div>
+    </div>
+
+    <div class="creation-feature">
+        <div class="creation-glow"></div>
+        <span class="studio-label">YOUR CREATIVE SPACE</span>
+        <h1>Create something<br>extraordinary.</h1>
+        <p>Capture moments. Build stories. Share your world.</p>
+    </div>
+
+    <div class="creation-options">
+
+        <button class="creation-option camera-option"
+            data-create="camera">
+            <span class="creation-option-icon">◉</span>
+            <span>
+                <strong>Camera</strong>
+                <small>Record a new video</small>
+            </span>
+            <span class="option-arrow">›</span>
+        </button>
+
+        <button class="creation-option editor-option"
+            data-create="editor">
+            <span class="creation-option-icon">✂</span>
+            <span>
+                <strong>Video Editor</strong>
+                <small>Edit and create videos</small>
+            </span>
+            <span class="option-arrow">›</span>
+        </button>
+
+        <button class="creation-option upload-option"
+            data-create="upload">
+            <span class="creation-option-icon">↑</span>
+            <span>
+                <strong>Upload</strong>
+                <small>Choose videos from your device</small>
+            </span>
+            <span class="option-arrow">›</span>
+        </button>
+
+    </div>
+
+    <div class="creation-footer">
+        <span>✦</span> MADE FOR CREATORS
+    </div>
+
+</section>
+
+
+<!-- VYBEX CAMERA STUDIO -->
+<section class="camera-studio" id="camera-studio">
+
+    <div class="studio-topbar">
+        <button id="camera-back">‹</button>
+        <h2>VYBEX <span>CAMERA</span></h2>
+        <button id="camera-flash">⚡</button>
+    </div>
+
+    <div class="camera-preview" id="camera-preview">
+
+        <video id="camera-stream"
+            autoplay
+            playsinline></video>
+
+        <div class="camera-placeholder" id="camera-placeholder">
+            <span>◉</span>
+            <strong>VYBEX CAMERA</strong>
+            <small>Your creative view starts here</small>
+        </div>
+
+        <div class="camera-guide">
+            <span>● READY</span>
+            <span>9:16</span>
+        </div>
+
+    </div>
+
+    <div class="camera-controls">
+
+        <button id="switch-camera">↻</button>
+
+        <button id="record-button">
+            <span></span>
+        </button>
+
+        <button id="camera-gallery">▣</button>
+
+    </div>
+
+    <div class="camera-caption">
+        <span>VYBEX CAPTURE</span>
+        <p>Capture your world. Share your vibe.</p>
+    </div>
+
+</section>
+
+
+<!-- VYBEX COMMENTS PANEL -->
+<div class="comments-overlay" id="comments-overlay">
+
+    <div class="comments-panel">
+
+        <div class="comments-header">
+            <h3>Comments <span>8.9K</span></h3>
+            <button id="close-comments">×</button>
+        </div>
+
+        <div class="comments-list" id="comments-list">
+
+            <div class="comment">
+                <div class="comment-avatar">A</div>
+                <div class="comment-content">
+                    <strong>@Alex</strong>
+                    <p>This vibe is amazing! 🔥</p>
+                </div>
+            </div>
+
+            <div class="comment">
+                <div class="comment-avatar">M</div>
+                <div class="comment-content">
+                    <strong>@Mia</strong>
+                    <p>Welcome to VYBEX 💜</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="comment-input-area">
+            <input
+                type="text"
+                id="comment-input"
+                placeholder="Add a comment..."
+                maxlength="300"
+            >
+            <button id="post-comment">Post</button>
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+
+            <button class="nav-item active" data-page="home">
+                <span>⌂</span>
+                <small>Home</small>
+            </button>
+
+            <button class="nav-item" data-page="explore">
+                <span>⌕</span>
+                <small>Explore</small>
+            </button>
+
+
+
+<button class="nav-item" data-page="ai-studio">
+    <span>✧</span>
+    <small>AI Studio</small>
+</button>
+
+            <button class="create-button" data-page="create">
+                +
+            </button>
+
+            <button class="nav-item" data-page="inbox">
+                <span>▢</span>
+                <small>Inbox</small>
+            </button>
+
+            <button class="nav-item" data-page="profile">
+                <span>♙</span>
+                <small>Profile</small>
+            </button>
+
+        </nav>
+
+<!-- VYBEX INBOX SCREEN -->
+<section class="inbox-screen" id="inbox-screen">
+
+    <div class="inbox-header">
+        <div>
+            <h2>Messages <span>✦</span></h2>
+            <p>Connect with your VYBEX world.</p>
+        </div>
+        <button class="inbox-compose" id="new-message">＋</button>
+    </div>
+
+    <div class="inbox-search">
+        <span>⌕</span>
+        <input type="search"
+            id="message-search"
+            placeholder="Search conversations...">
+    </div>
+
+    <div class="inbox-tabs">
+        <button class="inbox-tab active" data-inbox="all">All</button>
+        <button class="inbox-tab" data-inbox="unread">Unread</button>
+        <button class="inbox-tab" data-inbox="requests">Requests</button>
+    </div>
+
+    <div class="conversation-list">
+
+        <div class="conversation" data-unread="true">
+            <div class="conversation-avatar avatar-blue">A</div>
+            <div class="conversation-info">
+                <strong>@AlexVibes</strong>
+                <p>Hey! Have you seen my latest video?</p>
+            </div>
+            <div class="conversation-meta">
+                <small>9:42</small>
+                <span class="unread-dot"></span>
+            </div>
+        </div>
+
+        <div class="conversation" data-unread="true">
+            <div class="conversation-avatar avatar-purple">M</div>
+            <div class="conversation-info">
+                <strong>@MiaWorld</strong>
+                <p>That challenge was amazing 🔥</p>
+            </div>
+            <div class="conversation-meta">
+                <small>Yesterday</small>
+                <span class="unread-dot"></span>
+            </div>
+        </div>
+
+        <div class="conversation" data-unread="false">
+            <div class="conversation-avatar avatar-cyan">J</div>
+            <div class="conversation-info">
+                <strong>@JayCreates</strong>
+                <p>Shared a video with you</p>
+            </div>
+            <div class="conversation-meta">
+                <small>Mon</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="inbox-empty" id="inbox-empty">
+        No conversations found.
+    </div>
+
+</section>
+
+<!-- VYBEX PROFILE SCREEN -->
+<section class="profile-screen" id="profile-screen">
+
+    <div class="profile-topbar">
+        <h2>MY <span>PROFILE</span></h2>
+        <button id="profile-settings">⚙</button>
+    </div>
+
+    <div class="profile-main">
+
+   <div class="profile-avatar" id="open-photo-viewer">
+    <span>C</span>
+    <div class="profile-online"></div>
+</div>
+
+        <h2 class="profile-username">Clint</h2>
+        <p class="profile-handle">@VYBEXCreator</p>
+
+        <p class="profile-bio">
+            Creating moments. Sharing vibes. 🌍
+            <br>Welcome to my VYBEX world. ✨
+        </p>
+
+        <button class="edit-profile" id="edit-profile">
+            Edit Profile
+        </button>
+
+<button class="vybex-account-button" id="open-vybex-account">
+    SIGN IN / CREATE ACCOUNT
+</button>
+
+    </div>
+
+    <div class="profile-stats">
+
+        <div>
+            <strong>0</strong>
+            <small>Posts</small>
+        </div>
+
+        <div>
+            <strong>0</strong>
+            <small>Followers</small>
+        </div>
+
+        <div>
+            <strong>0</strong>
+            <small>Following</small>
+        </div>
+
+        <div>
+            <strong>0</strong>
+            <small>Likes</small>
+        </div>
+
+    </div>
+
+    <div class="profile-content">
+
+        <div class="profile-content-header">
+            <h3>My Videos</h3>
+            <span>▦</span>
+        </div>
+
+        <div class="profile-video-grid">
+
+            <div class="profile-video-placeholder">
+                <span>▶</span>
+                <small>No videos yet</small>
+            </div>
+
+            <div class="profile-video-placeholder">
+                <span>＋</span>
+                <small>Create video</small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="profile-footer">
+        <p>VYBEX CREATOR SPACE</p>
+        <small>FEEL THE VIBE. SHARE THE WORLD.</small>
+    </div>
+
+</section>
+
+<!-- VYBEX EDIT PROFILE -->
+<section class="edit-profile-screen" id="edit-profile-screen">
+
+    <div class="edit-profile-header">
+        <button id="edit-profile-back">‹</button>
+        <h2>EDIT PROFILE</h2>
+        <button id="save-profile">Save</button>
+    </div>
+
+    <div class="edit-avatar-area">
+        <div class="edit-avatar" id="edit-avatar-preview">C</div>
+        <label for="profile-photo-input">Change photo</label>
+        <input type="file" id="profile-photo-input"
+            accept="image/*" hidden>
+    </div>
+
+    <div class="profile-form">
+
+        <label for="profile-name-input">Display name</label>
+        <input id="profile-name-input"
+            type="text" placeholder="Your display name">
+
+        <label for="profile-username-input">Username</label>
+        <input id="profile-username-input"
+            type="text" placeholder="Your username">
+
+        <label for="profile-bio-input">Bio</label>
+        <textarea id="profile-bio-input"
+            rows="4" maxlength="150"
+            placeholder="Tell the world about yourself..."></textarea>
+
+        <small>Maximum 150 characters in your bio.</small>
+
+    </div>
+
+</section>
+<!-- PROFILE PHOTO VIEWER -->
+<section class="photo-viewer" id="photo-viewer">
+
+    <div class="photo-viewer-header">
+        <button id="close-photo-viewer">‹</button>
+        <h3>PROFILE PHOTO</h3>
+    </div>
+
+    <div class="large-photo-container">
+        <div class="large-profile-photo" id="large-profile-photo">
+        </div>
+
+        <button class="photo-edit-icon" id="large-photo-edit">
+            ✎
+        </button>
+    </div>
+
+    <p class="photo-viewer-caption">Your VYBEX identity</p>
+
+    <input type="file" id="large-photo-input"
+           accept="image/*" hidden>
+<div class="photo-editor-controls">
+    <label for="photo-zoom">ZOOM PHOTO</label>
+    <input type="range" id="photo-zoom"
+           min="1" max="3" step="0.1" value="1">
+
+    <button id="save-photo-edit">SAVE PHOTO</button>
+</div>
+</section>
+    </div>
+
+    <<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
