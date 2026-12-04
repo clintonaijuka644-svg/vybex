@@ -2522,3 +2522,190 @@ button {
     transform: scale(0.97);
     background: #087BFF;
 }
+/* =========================================
+   VYBEX EDIT PROFILE — PREMIUM DESIGN
+========================================= */
+
+.edit-profile-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: none;
+    overflow-y: auto;
+    padding: 0 0 35px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(8, 123, 255, 0.15),
+            transparent 38%
+        ),
+        #080B18;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.edit-profile-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 18px;
+    background: rgba(16, 21, 41, 0.96);
+    border-bottom: 1px solid rgba(0, 217, 255, 0.18);
+    backdrop-filter: blur(15px);
+}
+
+.edit-profile-header h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.edit-profile-header button {
+    min-width: 42px;
+    padding: 9px 13px;
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    border-radius: 10px;
+    background: #101529;
+    color: #00D9FF;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#save-profile {
+    background: linear-gradient(110deg, #087BFF, #873BFF);
+    border: none;
+    color: white;
+}
+
+/* AVATAR AREA */
+
+.edit-avatar-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 32px 15px;
+}
+
+.edit-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 112px;
+    height: 112px;
+    border: 3px solid #00D9FF;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #087BFF, #873BFF);
+    color: white;
+    font-size: 38px;
+    font-weight: 900;
+    box-shadow: 0 0 28px rgba(0, 217, 255, 0.2);
+    overflow: hidden;
+}
+
+.edit-avatar-area label {
+    padding: 9px 18px;
+    border: 1px solid rgba(0, 217, 255, 0.4);
+    border-radius: 20px;
+    background: rgba(8, 123, 255, 0.12);
+    color: #00D9FF;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* PROFILE FORM */
+
+.profile-form {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 22px;
+    box-sizing: border-box;
+}
+
+.profile-form label {
+    display: block;
+    margin: 19px 0 9px;
+    color: #00D9FF;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.profile-form input,
+.profile-form textarea {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    border: 1px solid #293653;
+    border-radius: 12px;
+    outline: none;
+    background: #101529;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus {
+    border-color: #00D9FF;
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.12);
+}
+
+.profile-form input::placeholder,
+.profile-form textarea::placeholder {
+    color: #77839e;
+}
+
+.profile-form textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.profile-form small {
+    display: block;
+    margin-top: 9px;
+    color: #8492ad;
+    font-size: 11px;
+}
+
+/* BUTTON INTERACTIONS */
+
+.edit-profile-header button:active,
+.edit-avatar-area label:active {
+    transform: scale(0.96);
+}
+
+/* MOBILE SPACING */
+
+@media (max-width: 480px) {
+
+    .edit-profile-header {
+        padding: 15px 13px;
+    }
+
+    .edit-profile-header h2 {
+        font-size: 15px;
+    }
+
+    .edit-avatar-area {
+        padding: 25px 15px;
+    }
+
+    .profile-form {
+        padding: 0 18px;
+    }
+
+}
