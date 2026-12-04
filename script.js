@@ -1862,6 +1862,7 @@ function updateVybexMember(session) {
 }
 
 
+
 // Check existing login when VYBEX opens
 
 supabaseClient.auth.getSession().then(({ data, error }) => {
@@ -1872,6 +1873,13 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
     }
 
     updateVybexMember(data.session);
+
+    if (data.session?.user) {
+        loadVybexCloudProfile(data.session.user);
+    }
+
+});
+
 
 });
 
