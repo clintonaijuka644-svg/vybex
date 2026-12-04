@@ -1056,18 +1056,6 @@ console.log("StoryVerse: Temporarily disabled");
 console.log("--------------------------------");
 
 
-/* =====================================================
-   VYBEX ENGINE INITIALIZATION
-===================================================== */
-
-console.log("--------------------------------");
-console.log("VYBEX SOCIAL ENGINE INITIALIZED");
-console.log("Navigation: Ready");
-console.log("Feed interactions: Ready");
-console.log("Camera engine: Ready");
-console.log("Profile system: Ready");
-console.log("StoryVerse: Temporarily disabled");
-console.log("--------------------------------");
 /* =====================================
    VYBEX CREATIVE STUDIO MODE CONTROLLER
 ===================================== */
@@ -1915,3 +1903,63 @@ vybexSignoutButton?.addEventListener("click", async () => {
 });
 
 console.log("VYBEX Member Identity Engine Ready.");
+/* =====================================
+   VYBEX CLOUD PROFILE LOADING ENGINE
+===================================== */
+
+async function loadVybexCloudProfile(user) {
+
+    if (!user) return;
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("vybex_profiles")
+            .select("display_name, username, bio")
+            .eq("id", user.id)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            console.log("No cloud profile found yet.");
+            return;
+        }
+
+        // Update the visible profile
+        if (profileNameDisplay) {
+            profileNameDisplay.textContent = data.display_name;
+        }
+
+        if (profileHandleDisplay) {
+            profileHandleDisplay.textContent =
+                "@" + data.username;
+        }
+
+        if (profileBioDisplay) {
+            profileBioDisplay.textContent = data.bio;
+            profileBioDisplay.style.whiteSpace = "pre-line";
+        }
+
+        // Update the Edit Profile fields
+        if (profileNameInput) {
+            profileNameInput.value = data.display_name;
+        }
+
+        if (profileUsernameInput) {
+            profileUsernameInput.value = data.username;
+        }
+
+        if (profileBioInput) {
+            profileBioInput.value = data.bio;
+        }
+
+        console.log("VYBEX cloud profile loaded.");
+
+    } catch (error) {
+
+        console.error("Cloud profile loading error:", error);
+
+    }
+
+       }
