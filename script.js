@@ -1881,7 +1881,12 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
 supabaseClient.auth.onAuthStateChange((event, session) => {
 
     updateVybexMember(session);
-
+   if (session?.user) {
+    loadVybexCloudProfile(session.user);
+   }
+if (data.session?.user) {
+    loadVybexCloudProfile(data.session.user);
+        }
 });
 
 
