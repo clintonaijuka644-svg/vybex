@@ -959,6 +959,65 @@
 </section>
     </div>
 
+<!-- VYBEX TEMPORARY ERROR DIAGNOSTICS -->
+<div id="vybex-error-panel" style="
+    display:none;
+    position:fixed;
+    bottom:10px;
+    left:10px;
+    right:10px;
+    z-index:999999;
+    max-height:40vh;
+    overflow:auto;
+    padding:15px;
+    background:#250b15;
+    border:2px solid #ff3355;
+    border-radius:12px;
+    color:white;
+    font-size:13px;
+    overflow-wrap:anywhere;
+">
+    <strong>VYBEX ERROR REPORT</strong>
+    <pre id="vybex-error-details" style="white-space:pre-wrap;"></pre>
+</div>
+
+<script>
+(function () {
+
+    function showVybexError(message) {
+
+        const panel = document.getElementById("vybex-error-panel");
+        const details = document.getElementById("vybex-error-details");
+
+        if (!panel || !details) return;
+
+        panel.style.display = "block";
+        details.textContent += message + "\n\n";
+
+    }
+
+    window.addEventListener("error", function (event) {
+
+        showVybexError(
+            "ERROR: " + event.message +
+            "\nFile: " + event.filename +
+            "\nLine: " + event.lineno
+        );
+
+    });
+
+    window.addEventListener("unhandledrejection", function (event) {
+
+        showVybexError(
+            "PROMISE ERROR: " + String(event.reason)
+        );
+
+    });
+
+})();
+</script>
+<!-- END TEMPORARY DIAGNOSTICS -->
+    
     <<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
