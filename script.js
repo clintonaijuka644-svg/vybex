@@ -1737,3 +1737,66 @@ forgotPasswordButton?.addEventListener("click", async () => {
 });
 
 console.log("VYBEX Password Recovery Ready.");
+/* =====================================
+   VYBEX PASSWORD RESET ENGINE
+===================================== */
+
+const vybexResetForm =
+    document.getElementById("vybex-reset-password-form");
+
+supabaseClient.auth.onAuthStateChange(
+    async (event, session) => {
+
+        if (event === "PASSWORD_RECOVERY") {
+
+            openVybexAuth();
+
+            registerForm.style.display = "none";
+            loginForm.style.display = "none";
+            vybexResetForm.style.display = "block";
+
+            authTitle.textContent = "Create a New Password";
+            authMessage.textContent =
+                "Choose a new password for your account.";
+
+        }
+
+    }
+);
+
+vybexResetForm?.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const newPassword =
+        document.getElementById("vybex-new-password").value;
+
+    authMessage.textContent = "Updating password...";
+
+    try {
+
+        const { error } = await supabaseClient.auth.updateUser({
+            password: newPassword
+        });
+
+        if (error) throw error;
+
+        vybexResetForm.reset();
+        vybexResetForm.style.display = "none";
+
+        authMessage.textContent =
+            "Password updated successfully. You can now sign in.";
+
+        showVybexLogin();
+
+    } catch (error) {
+
+        console.error("Password reset error:", error);
+
+        authMessage.textContent = error.message;
+
+    }
+
+});
+
+console.log("VYBEX Password Reset Engine Ready.");
