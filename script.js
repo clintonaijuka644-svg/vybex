@@ -1688,3 +1688,52 @@ openVybexAccountButton?.addEventListener("click", () => {
 });
 
 console.log("VYBEX Profile Account Button Ready.");
+/* =====================================
+   VYBEX PASSWORD RECOVERY
+===================================== */
+
+const forgotPasswordButton =
+    document.getElementById("vybex-forgot-password");
+
+forgotPasswordButton?.addEventListener("click", async () => {
+
+    const email = document
+        .getElementById("login-email")
+        .value.trim();
+
+    if (!email) {
+        authMessage.textContent =
+            "Enter your email address first.";
+        return;
+    }
+
+    authMessage.textContent =
+        "Sending password recovery email...";
+
+    try {
+
+        const { error } =
+            await supabaseClient.auth.resetPasswordForEmail(
+                email,
+                {
+                    redirectTo:
+                    "https://clintonaijuka644-svg.github.io/vybex/"
+                }
+            );
+
+        if (error) throw error;
+
+        authMessage.textContent =
+            "Recovery email sent. Check your inbox and spam folder.";
+
+    } catch (error) {
+
+        console.error("Password recovery error:", error);
+
+        authMessage.textContent = error.message;
+
+    }
+
+});
+
+console.log("VYBEX Password Recovery Ready.");
