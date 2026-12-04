@@ -1,4 +1,4 @@
-
+up
 /* =====================================
    VYBEX SUPABASE CONNECTION
 ===================================== */
@@ -1800,3 +1800,85 @@ vybexResetForm?.addEventListener("submit", async function(event) {
 });
 
 console.log("VYBEX Password Reset Engine Ready.");
+/* =====================================
+   VYBEX MEMBER IDENTITY ENGINE
+===================================== */
+
+const vybexUserStatus =
+    document.getElementById("vybex-user-status");
+
+const vybexMemberName =
+    document.getElementById("vybex-member-name");
+
+const vybexSignoutButton =
+    document.getElementById("vybex-signout-button");
+
+const vybexAccountButton =
+    document.getElementById("open-vybex-account");
+
+
+function updateVybexMember(session) {
+
+    if (!session || !session.user) {
+
+        vybexUserStatus.style.display = "none";
+        vybexAccountButton.style.display = "block";
+
+        return;
+    }
+
+    const user = session.user;
+
+    const username =
+        user.user_metadata?.username ||
+        user.email?.split("@")[0] ||
+        "VYBEX Member";
+
+    vybexMemberName.textContent = "Welcome, " + username;
+
+    vybexUserStatus.style.display = "block";
+    vybexAccountButton.style.display = "none";
+}
+
+
+// Check existing login when VYBEX opens
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+
+    if (error) {
+        console.error("Session check error:", error);
+        return;
+    }
+
+    updateVybexMember(data.session);
+
+});
+
+
+// Listen for login and logout changes
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    updateVybexMember(session);
+
+});
+
+
+// Sign out
+
+vybexSignoutButton?.addEventListener("click", async () => {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    updateVybexMember(null);
+
+    alert("You have signed out of VYBEX.");
+
+});
+
+console.log("VYBEX Member Identity Engine Ready.");
