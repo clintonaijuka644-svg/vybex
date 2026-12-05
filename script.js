@@ -963,7 +963,7 @@ addListener(largePhotoInput, "change", () => {
 /* =====================================================
    25. SAVE EDITED PROFILE PHOTO
 ===================================================== */
-
+const photoZoom = document.getElementById("photo-zoom");
 function saveZoomedProfilePhoto() {
 
     if (!selectedProfilePhoto) return;
@@ -1909,7 +1909,9 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 
 
 
-// Sign out
+/* =====================================
+   VYBEX SIGN OUT
+===================================== */
 
 vybexSignoutButton?.addEventListener("click", async () => {
 
@@ -1920,13 +1922,33 @@ vybexSignoutButton?.addEventListener("click", async () => {
         return;
     }
 
+    // Clear the signed-in member's local profile copy
+    localStorage.removeItem("vybexProfile");
+
+    // Restore the default guest profile display
+    if (profileNameDisplay) {
+        profileNameDisplay.textContent = "Clint";
+    }
+
+    if (profileHandleDisplay) {
+        profileHandleDisplay.textContent = "@VYBEXCreator";
+    }
+
+    if (profileBioDisplay) {
+        profileBioDisplay.textContent =
+            "Creating moments. Sharing vibes. 🌍\nWelcome to my VYBEX world. ✨";
+    }
+
+    if (profileNameInput) profileNameInput.value = "";
+    if (profileUsernameInput) profileUsernameInput.value = "";
+    if (profileBioInput) profileBioInput.value = "";
+
     updateVybexMember(null);
 
     alert("You have signed out of VYBEX.");
 
 });
 
-console.log("VYBEX Member Identity Engine Ready.");
 /* =====================================
    VYBEX CLOUD PROFILE LOADING ENGINE
 ===================================== */
