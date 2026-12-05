@@ -2801,8 +2801,7 @@ searchInput.addEventListener("input", () => {
         }, 450);
     });
 })();
-                       
-})();
+               
 /* =================================
    VYBEX AI KNOWLEDGE NAVIGATION
 ================================= */
