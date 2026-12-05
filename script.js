@@ -2621,7 +2621,7 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
     if (!searchInput || !searchButton || !resultsContainer) return;
 
     const SEARCH_URL =
-        "https://dtiwbbnulvguhmqddwfz.supabase.co/functions/v1/universal-search";
+        "https://dtiwbbnulvguhmqddwfz.supabase.co/functions/v1/smooth-function";
 
     async function performUniversalSearch() {
         const query = searchInput.value.trim();
