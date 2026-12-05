@@ -2082,7 +2082,9 @@ async function loadVybexCloudVideos() {
 }
 
 loadVybexCloudVideos();
-/* VYBEX SMART VIDEO PLAYBACK */
+/* VYBEX SMART VIDEO PLAYBACK WITH SOUND MEMORY */
+
+let soundEnabled = localStorage.getItem("vybexSoundEnabled") === "true";
 
 function updateActiveVideo() {
 
@@ -2098,9 +2100,11 @@ function updateActiveVideo() {
 
     videos.forEach(video => {
 
-        const rect = video.closest(".video-card").getBoundingClientRect();
-        const videoCenter = rect.top + rect.height / 2;
+        const card = video.closest(".video-card");
+        if (!card) return;
 
+        const rect = card.getBoundingClientRect();
+        const videoCenter = rect.top + rect.height / 2;
         const distance = Math.abs(feedCenter - videoCenter);
 
         if (distance < closestDistance) {
@@ -2114,11 +2118,9 @@ function updateActiveVideo() {
 
         if (video === activeVideo) {
 
-            video.muted = true;
-            video.defaultMuted = true;
-            video.setAttribute("muted", "");
-            video.setAttribute("playsinline", "");
+            video.muted = !soundEnabled;
             video.playsInline = true;
+            video.setAttribute("playsinline", "");
 
             if (video.paused) {
                 video.play().catch(error => {
@@ -2136,7 +2138,23 @@ function updateActiveVideo() {
 
 }
 
+function enableVybexSound() {
+
+    if (soundEnabled) return;
+
+    soundEnabled = true;
+    localStorage.setItem("vybexSoundEnabled", "true");
+
+    updateActiveVideo();
+
+}
+
 if (homeFeed) {
+
+    homeFeed.addEventListener("pointerdown", enableVybexSound, {
+        passive: true,
+        once: true
+    });
 
     homeFeed.addEventListener("scroll", updateActiveVideo, {
         passive: true
