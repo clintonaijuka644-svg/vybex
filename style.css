@@ -3055,3 +3055,153 @@ button {
     border-radius: 10px;
     padding: 13px 18px;
 }
+/* =================================
+   VYBEX AI KNOWLEDGE - NEW DESIGN
+================================= */
+
+.ai-knowledge-screen {
+    min-height: 100vh;
+    padding: 20px 16px;
+    background: #0b1120;
+    color: #ffffff;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.ai-knowledge-header {
+    padding: 12px 0 22px;
+    border-bottom: 1px solid #263653;
+}
+
+.ai-knowledge-header button {
+    background: #19263d;
+    color: white;
+    border: 1px solid #30415e;
+    border-radius: 10px;
+    padding: 10px 17px;
+}
+
+.ai-knowledge-header h2 {
+    font-size: 25px;
+    margin-top: 24px;
+}
+
+.ai-knowledge-header h2 span {
+    color: #438cff;
+}
+
+.ai-knowledge-header p {
+    color: #9aabc5;
+    font-size: 14px;
+}
+
+.ai-knowledge-welcome {
+    text-align: center;
+    margin: 35px 0 25px;
+}
+
+.ai-knowledge-welcome h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.ai-knowledge-welcome p {
+    color: #9aabc5;
+    font-size: 14px;
+}
+
+.ai-knowledge-messages {
+    min-height: 250px;
+    max-height: 55vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 15px 3px 25px;
+    scroll-behavior: smooth;
+}
+
+.ai-message {
+    background: #19263d;
+    color: #edf3ff;
+    padding: 16px;
+    border: 1px solid #263653;
+    border-radius: 15px 15px 15px 4px;
+    max-width: 90%;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.ai-user-message {
+    background: #0757c9;
+    color: white;
+    padding: 15px;
+    border-radius: 15px 15px 4px 15px;
+    max-width: 85%;
+    align-self: flex-end;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.ai-knowledge-input-area {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    position: sticky;
+    bottom: 0;
+    background: #0b1120;
+    padding: 14px 0 10px;
+    border-top: 1px solid #263653;
+}
+
+.ai-knowledge-input-area textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    background: #19263d;
+    color: white;
+    border: 1px solid #30415e;
+    border-radius: 13px;
+    padding: 14px;
+    font-size: 14px;
+    outline: none;
+    min-height: 48px;
+}
+
+.ai-knowledge-input-area textarea:focus {
+    border-color: #438cff;
+}
+
+.ai-knowledge-input-area button {
+    background: #0757c9;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 19px;
+    font-weight: 600;
+}
+
+.ai-knowledge-input-area button:disabled {
+    opacity: 0.5;
+}
+
+@media (max-width: 480px) {
+    .ai-knowledge-screen {
+        padding: 14px 12px;
+    }
+
+    .ai-knowledge-header h2 {
+        font-size: 22px;
+    }
+
+    .ai-knowledge-welcome h3 {
+        font-size: 20px;
+    }
+
+    .ai-message,
+    .ai-user-message {
+        max-width: 94%;
+    }
+}
