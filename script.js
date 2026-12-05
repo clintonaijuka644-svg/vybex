@@ -2188,8 +2188,18 @@ function enableVybexSound() {
 
     });
 
+} 
+// Automatically manage video playback while scrolling
+if (homeFeed) {
+    homeFeed.addEventListener("scroll", updateActiveVideo);
 }
-/* =========================================
+
+window.addEventListener("resize", updateActiveVideo);
+
+// Start the correct video when the page loads
+document.addEventListener("DOMContentLoaded", updateActiveVideo);
+/* =======
+==================================
    VYBEX AI VIDEO GENERATION AND PUBLISHING
 ========================================= */
 
