@@ -2016,3 +2016,69 @@ async function loadVybexCloudProfile(user) {
     }
 
        }
+/* =========================================
+   VYBEX CLOUD VIDEO FEED
+========================================= */
+
+async function loadVybexCloudVideos() {
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("vybex_videos")
+            .select("*")
+            .eq("status", "published")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        if (!data || !homeFeed) return;
+
+        data.forEach(video => {
+
+            const videoURL = supabaseClient.storage
+                .from("vybex-videos")
+                .getPublicUrl(video.video_path).data.publicUrl;
+
+            const card = document.createElement("article");
+            card.className = "video-card";
+
+            card.innerHTML = `
+                <div class="video-background">
+                    <video
+                        class="feed-video"
+                        src="${videoURL}"
+                        controls
+                        playsinline
+                        preload="metadata">
+                    </video>
+                </div>
+
+                ${video.source_type === "ai"
+                    ? '<span class="ai-generated-label">✨ AI GENERATED</span>'
+                    : ''}
+
+                <div class="video-details">
+                    <div class="creator-name">@VYBEXCreator</div>
+                    <p class="video-caption"></p>
+                </div>
+            `;
+
+            card.querySelector(".video-caption").textContent =
+                video.caption || "Discover something amazing on VYBEX!";
+
+            homeFeed.appendChild(card);
+
+        });
+
+        console.log("VYBEX cloud videos loaded:", data.length);
+
+    } catch (error) {
+
+        console.error("VYBEX cloud feed error:", error);
+
+    }
+
+}
+
+loadVybexCloudVideos();
