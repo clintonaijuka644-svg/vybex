@@ -2190,10 +2190,13 @@ function enableVybexSound() {
 
 }
 /* =========================================
-   VYBEX AI VIDEO — BUTTON CONNECTION
+   VYBEX AI VIDEO GENERATION AND PUBLISHING
 ========================================= */
 
 (() => {
+
+    const FUNCTION_URL =
+        "https://dtiwbbnulvguhmqddwfz.supabase.co/functions/v1/hyper-service";
 
     const aiCreateButton = document.querySelector(
         '.studio-mode[data-mode="ai"]'
@@ -2207,6 +2210,8 @@ function enableVybexSound() {
         '[data-studio-tool="text-video"]'
     );
 
+    let generating = false;
+
     // Open AI Tools
     aiCreateButton?.addEventListener("click", () => {
         if (aiToolsPanel) {
@@ -2214,66 +2219,208 @@ function enableVybexSound() {
         }
     });
 
-    // Text to Video
-    textVideoButton?.addEventListener("click", async () => {
+    async function callVybexFunction(payload, token) {
 
-        const promptText = window.prompt(
-            "Describe the video you want to create:"
-        );
+        const response = await fetch(FUNCTION_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`,
+                "apikey": VYBEX_SUPABASE_KEY
+            },
+            body: JSON.stringify(payload)
+        });
 
-        if (!promptText || !promptText.trim()) return;
+        const result = await response.json();
 
-        try {
+        if (!response.ok) {
+            throw new Error(
+                result.error || JSON.stringify(result)
+            );
+        }
 
-            const { data: sessionData, error: sessionError } =
-                await supabaseClient.auth.getSession();
+        return result;
+    }
 
-            if (sessionError) throw sessionError;
+    function findVideoId(data) {
 
-            const accessToken = sessionData.session?.access_token;
+        if (!data || typeof data !== "object") return null;
 
-            if (!accessToken) {
-                alert("Please sign in first.");
+        for (const key of ["video_id", "task_id", "id"]) {
+            if (typeof data[key] === "string") {
+                return data[key];
+            }
+        }
+
+        for (const value of Object.values(data)) {
+            if (value && typeof value === "object") {
+                const found = findVideoId(value);
+                if (found) return found;
+            }
+        }
+
+        return null;
+    }
+
+    function wait(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function checkAndPublish(videoId, token, userId, caption) {
+
+        for (let attempt = 0; attempt < 120; attempt++) {
+
+            await wait(10000);
+
+            const status = await callVybexFunction({
+                action: "check",
+                video_id: videoId
+            }, token);
+
+            console.log("VYBEX video status:", status);
+
+            const currentStatus =
+                String(status.status || "").toLowerCase();
+
+            if (
+                currentStatus === "failed" ||
+                currentStatus === "error"
+            ) {
+                throw new Error("Agnes could not complete this video.");
+            }
+
+            if (currentStatus === "completed") {
+
+                const videoURL = status.video_url;
+
+                if (!videoURL) {
+                    throw new Error(
+                        "Video completed, but Agnes returned no video URL."
+                    );
+                }
+
+                const videoResponse = await fetch(videoURL);
+
+                if (!videoResponse.ok) {
+                    throw new Error("Could not retrieve the completed video.");
+                }
+
+                const videoBlob = await videoResponse.blob();
+
+                const filePath =
+                    `${userId}/ai-${Date.now()}.mp4`;
+
+                const { error: uploadError } =
+                    await supabaseClient.storage
+                        .from("vybex-videos")
+                        .upload(filePath, videoBlob, {
+                            contentType: "video/mp4",
+                            upsert: false
+                        });
+
+                if (uploadError) throw uploadError;
+
+                const { error: insertError } =
+                    await supabaseClient
+                        .from("vybex_videos")
+                        .insert({
+                            owner_id: userId,
+                            caption: caption,
+                            video_path: filePath,
+                            source_type: "ai",
+                            status: "published"
+                        });
+
+                if (insertError) throw insertError;
+
+                alert(
+                    "Your AI video is published on the VYBEX homepage!"
+                );
+
                 return;
             }
 
-            const response = await fetch(
-                "https://dtiwbbnulvguhmqddwfz.supabase.co/functions/v1/hyper-service",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": `Bearer ${accessToken}`,
-                        "apikey": VYBEX_SUPABASE_KEY
-                    },
-                    body: JSON.stringify({
-                        action: "create",
-                        prompt: promptText.trim()
-                    })
-                }
+        }
+
+        throw new Error(
+            "Video is taking longer than expected. Check again later."
+        );
+    }
+
+    // Text to Video
+    textVideoButton?.addEventListener("click", async () => {
+
+        if (generating) return;
+
+        const prompt = window.prompt(
+            "Describe the video you want to create:"
+        );
+
+        if (!prompt || !prompt.trim()) return;
+
+        generating = true;
+        textVideoButton.disabled = true;
+
+        try {
+
+            const { data, error } =
+                await supabaseClient.auth.getSession();
+
+            if (error) throw error;
+
+            const session = data.session;
+
+            if (!session) {
+                throw new Error("Please sign in first.");
+            }
+
+            const token = session.access_token;
+            const userId = session.user.id;
+
+            alert("Submitting your video request to Agnes...");
+
+            const result = await callVybexFunction({
+                action: "create",
+                prompt: prompt.trim()
+            }, token);
+
+            console.log("Agnes creation response:", result);
+
+            const videoId = findVideoId(result);
+
+            if (!videoId) {
+                console.log("Full Agnes response:", result);
+                throw new Error(
+                    "Agnes did not return a recognizable video task ID."
+                );
+            }
+
+            alert(
+                "Video request accepted. VYBEX will check its progress."
             );
 
-            const result = await response.json();
-
-            if (!response.ok) {
-throw new Error(
-    `${result.error || "Video generation failed."}
-HTTP: ${result.provider_status || response.status}
-Agnes details: ${JSON.stringify(result.provider_response || result)}`
-);            }
-
-            console.log("Agnes video response:", result);
-
-            alert("Your video generation request was submitted.");
+            await checkAndPublish(
+                videoId,
+                token,
+                userId,
+                prompt.trim()
+            );
 
         } catch (error) {
 
-            console.error("VYBEX AI video error:", error);
-            alert(error.message || "Could not submit video request.");
+            console.error("VYBEX AI error:", error);
+
+            alert(
+                error.message || "Video generation failed."
+            );
+
+        } finally {
+
+            generating = false;
+            textVideoButton.disabled = false;
 
         }
 
     });
 
 })();
-               
