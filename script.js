@@ -1862,6 +1862,9 @@ function updateVybexMember(session) {
 }
 
 
+/* =====================================
+   VYBEX SESSION AND PROFILE LOADING
+===================================== */
 
 // Check existing login when VYBEX opens
 
@@ -1881,16 +1884,18 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
 });
 
 
-});
-
-
 // Listen for login and logout changes
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
 
     updateVybexMember(session);
- 
+
+    if (session?.user) {
+        loadVybexCloudProfile(session.user);
+    }
+
 });
+
 
 
 // Sign out
