@@ -2082,3 +2082,42 @@ async function loadVybexCloudVideos() {
 }
 
 loadVybexCloudVideos();
+/* AUTO PAUSE VIDEOS WHEN SCROLLING */
+
+const videoObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        const video = entry.target;
+
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            video.play().catch(() => {});
+        } else {
+            video.pause();
+        }
+
+    });
+
+}, {
+    threshold: [0, 0.6, 1]
+});
+
+function observeFeedVideos() {
+    document.querySelectorAll(".video-feed .feed-video").forEach(video => {
+        if (!video.dataset.observed) {
+            videoObserver.observe(video);
+            video.dataset.observed = "true";
+        }
+    });
+}
+
+observeFeedVideos();
+
+const feedObserver = new MutationObserver(observeFeedVideos);
+
+if (homeFeed) {
+    feedObserver.observe(homeFeed, {
+        childList: true,
+        subtree: true
+    });
+}
