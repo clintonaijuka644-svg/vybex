@@ -766,9 +766,16 @@ addListener(saveProfileButton, "click", async () => {
 
         // Keep local saving for guests and this device
         localStorage.setItem(
-            "vybexProfile",
-            JSON.stringify(profileData)
-        );
+    "vybexProfile",
+    JSON.stringify(profileData)
+);
+
+if (!user) {
+    localStorage.setItem(
+        "vybexGuestProfile",
+        JSON.stringify(profileData)
+    );
+}
 
         deactivateScreen(editProfileScreen);
 
