@@ -2082,7 +2082,7 @@ async function loadVybexCloudVideos() {
 }
 
 loadVybexCloudVideos();
-/* AUTO PAUSE VIDEOS WHEN SCROLLING */
+/* VYBEX AUTOMATIC VIDEO PLAYBACK */
 
 const videoObserver = new IntersectionObserver((entries) => {
 
@@ -2091,24 +2091,43 @@ const videoObserver = new IntersectionObserver((entries) => {
         const video = entry.target;
 
         if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-            video.play().catch(() => {});
+
+            video.muted = true;
+            video.playsInline = true;
+
+            video.play().catch(error => {
+                console.log("Autoplay blocked:", error);
+            });
+
         } else {
+
             video.pause();
+
         }
 
     });
 
 }, {
+    root: homeFeed,
     threshold: [0, 0.6, 1]
 });
 
 function observeFeedVideos() {
+
     document.querySelectorAll(".video-feed .feed-video").forEach(video => {
-        if (!video.dataset.observed) {
+
+        if (video.dataset.observed !== "true") {
+
+            video.muted = true;
+            video.playsInline = true;
+
             videoObserver.observe(video);
             video.dataset.observed = "true";
+
         }
+
     });
+
 }
 
 observeFeedVideos();
