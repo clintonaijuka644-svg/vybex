@@ -2140,37 +2140,52 @@ function updateActiveVideo() {
 
 function enableVybexSound() {
 
-    if (soundEnabled) return;
-
     soundEnabled = true;
     localStorage.setItem("vybexSoundEnabled", "true");
 
-    updateActiveVideo();
+    const videos = homeFeed.querySelectorAll(".feed-video");
 
-}
+    const feedRect = homeFeed.getBoundingClientRect();
+    const feedCenter = feedRect.top + feedRect.height / 2;
 
-if (homeFeed) {
+    let activeVideo = null;
+    let closestDistance = Infinity;
 
-    homeFeed.addEventListener("pointerdown", enableVybexSound, {
-        passive: true,
-        once: true
+    videos.forEach(video => {
+
+        const card = video.closest(".video-card");
+        if (!card) return;
+
+        const rect = card.getBoundingClientRect();
+        const distance = Math.abs(
+            feedCenter - (rect.top + rect.height / 2)
+        );
+
+        if (distance < closestDistance) {
+            closestDistance = distance;
+            activeVideo = video;
+        }
+
     });
 
-    homeFeed.addEventListener("scroll", updateActiveVideo, {
-        passive: true
+    videos.forEach(video => {
+
+        if (video === activeVideo) {
+
+            video.muted = false;
+            video.defaultMuted = false;
+            video.removeAttribute("muted");
+
+            video.play().catch(error => {
+                console.log("Sound playback blocked:", error);
+            });
+
+        } else {
+
+            video.pause();
+
+        }
+
     });
-
-    const videoChanges = new MutationObserver(() => {
-        updateActiveVideo();
-    });
-
-    videoChanges.observe(homeFeed, {
-        childList: true,
-        subtree: true
-    });
-
-    window.addEventListener("load", updateActiveVideo);
-
-    updateActiveVideo();
 
 }
