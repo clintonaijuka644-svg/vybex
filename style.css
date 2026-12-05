@@ -2918,3 +2918,43 @@ button {
 #universal-search-screen.active {
     display: block;
 }
+/* VYBEX LIVE SEARCH DROPDOWN */
+.live-search-suggestions {
+    width: 100%;
+    margin-top: 6px;
+    background: #111a2e;
+    border: 1px solid #263653;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.live-search-suggestions:empty {
+    display: none;
+}
+
+.live-search-suggestions h3 {
+    font-size: 13px;
+    padding: 12px 15px 6px;
+    color: #91a9ca;
+}
+
+.live-search-suggestion {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-bottom: 1px solid #263653;
+    background: transparent;
+    color: #ffffff;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.live-search-suggestion:last-child {
+    border-bottom: none;
+}
+
+.live-search-suggestion:hover {
+    background: #1c2b47;
+}
