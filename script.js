@@ -2803,3 +2803,29 @@ searchInput.addEventListener("input", () => {
 })();
                        
 })();
+/* =================================
+   VYBEX AI KNOWLEDGE NAVIGATION
+================================= */
+(() => {
+    const knowledgeCard = document.querySelector(
+        '[data-explore-category="knowledge"]'
+    );
+
+    const exploreScreen = document.getElementById("explore-screen");
+    const knowledgeScreen = document.getElementById("ai-knowledge-screen");
+    const backButton = document.getElementById("close-ai-knowledge");
+
+    if (!knowledgeCard || !exploreScreen || !knowledgeScreen || !backButton) {
+        return;
+    }
+
+    knowledgeCard.addEventListener("click", () => {
+        exploreScreen.style.display = "none";
+        knowledgeScreen.style.display = "block";
+    });
+
+    backButton.addEventListener("click", () => {
+        knowledgeScreen.style.display = "none";
+        exploreScreen.style.display = "";
+    });
+})();
