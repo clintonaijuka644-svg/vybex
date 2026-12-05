@@ -2256,9 +2256,9 @@ function enableVybexSound() {
             const result = await response.json();
 
             if (!response.ok) {
-                throw new Error(
-                    result.error || "Video generation request failed."
-                );
+throw new Error(
+    result.error || result.message || JSON.stringify(result)
+);
             }
 
             console.log("Agnes video response:", result);
