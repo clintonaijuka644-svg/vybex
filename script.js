@@ -2857,6 +2857,7 @@ searchInput.addEventListener("input", () => {
         const message = input.value.trim();
 
         if (!message || isSending) return;
+       document.querySelector(".ai-knowledge-welcome")?.remove();
 
         isSending = true;
         sendButton.disabled = true;
