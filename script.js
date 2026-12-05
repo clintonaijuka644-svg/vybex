@@ -2698,6 +2698,19 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
 
     searchButton.addEventListener("click", performUniversalSearch);
 
+let liveSearchTimer;
+
+searchInput.addEventListener("input", () => {
+    clearTimeout(liveSearchTimer);
+
+    const query = searchInput.value.trim();
+
+    if (query.length < 2) return;
+
+    liveSearchTimer = setTimeout(() => {
+        performUniversalSearch();
+    }, 700);
+});
     searchInput.addEventListener("keydown", event => {
         if (event.key === "Enter") {
             performUniversalSearch();
