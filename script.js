@@ -2434,3 +2434,141 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
     });
 
 })();
+/* =========================================
+   VYBEX EXPLORE - TOPICS AND VIDEO DISCOVERY
+========================================= */
+
+(() => {
+
+    const searchInput = document.getElementById(
+        "explore-search-input"
+    );
+
+    const topicButtons = document.querySelectorAll(
+        ".trending-topics button"
+    );
+
+    const videoGrid = document.querySelector(
+        ".explore-video-grid"
+    );
+
+    if (!searchInput || !videoGrid) return;
+
+    // Load published videos from Supabase
+    async function discoverVideos(searchTerm = "") {
+
+        videoGrid.replaceChildren();
+
+        const loading = document.createElement("p");
+        loading.textContent = "Discovering videos...";
+        videoGrid.appendChild(loading);
+
+        try {
+
+            let query = supabaseClient
+                .from("vybex_videos")
+                .select("id, caption, video_path, source_type")
+                .eq("status", "published")
+                .order("created_at", { ascending: false })
+                .limit(24);
+
+            if (searchTerm.trim()) {
+                query = query.ilike(
+                    "caption",
+                    `%${searchTerm.trim()}%`
+                );
+            }
+
+            const { data, error } = await query;
+
+            if (error) throw error;
+
+            videoGrid.replaceChildren();
+
+            if (!data || data.length === 0) {
+                const empty = document.createElement("p");
+                empty.textContent = "No matching videos found yet.";
+                videoGrid.appendChild(empty);
+                return;
+            }
+
+            data.forEach(video => {
+
+                const card = document.createElement("div");
+                card.className = "explore-video";
+
+                const player = document.createElement("video");
+                player.src = supabaseClient.storage
+                    .from("vybex-videos")
+                    .getPublicUrl(video.video_path)
+                    .data.publicUrl;
+
+                player.controls = true;
+                player.muted = true;
+                player.playsInline = true;
+                player.preload = "metadata";
+
+                const caption = document.createElement("p");
+                caption.textContent =
+                    video.caption || "Discover this VYBEX video";
+
+                card.appendChild(player);
+
+                if (video.source_type === "ai") {
+                    const label = document.createElement("small");
+                    label.textContent = "✨ AI GENERATED";
+                    card.appendChild(label);
+                }
+
+                card.appendChild(caption);
+                videoGrid.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            console.error("VYBEX Explore error:", error);
+
+            videoGrid.replaceChildren();
+
+            const message = document.createElement("p");
+            message.textContent =
+                "Unable to load videos. Please try again.";
+
+            videoGrid.appendChild(message);
+
+        }
+    }
+
+    // Search videos
+    let searchTimer;
+
+    searchInput.addEventListener("input", () => {
+
+        clearTimeout(searchTimer);
+
+        searchTimer = setTimeout(() => {
+            discoverVideos(searchInput.value);
+        }, 400);
+
+    });
+
+    // Trending topic buttons
+    topicButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const topic = button.dataset.topic;
+
+            searchInput.value = topic;
+            discoverVideos(topic);
+
+        });
+
+    });
+
+    // Initial video discovery
+    discoverVideos();
+
+})();
+   
