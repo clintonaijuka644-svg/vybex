@@ -2189,3 +2189,90 @@ function enableVybexSound() {
     });
 
 }
+/* =========================================
+   VYBEX AI VIDEO — BUTTON CONNECTION
+========================================= */
+
+(() => {
+
+    const aiCreateButton = document.querySelector(
+        '.studio-mode[data-mode="ai"]'
+    );
+
+    const aiToolsPanel = document.getElementById(
+        "studio-ai-tools"
+    );
+
+    const textVideoButton = document.querySelector(
+        '[data-studio-tool="text-video"]'
+    );
+
+    // Open AI Tools
+    aiCreateButton?.addEventListener("click", () => {
+        if (aiToolsPanel) {
+            aiToolsPanel.style.display = "block";
+        }
+    });
+
+    // Text to Video
+    textVideoButton?.addEventListener("click", async () => {
+
+        const promptText = window.prompt(
+            "Describe the video you want to create:"
+        );
+
+        if (!promptText || !promptText.trim()) return;
+
+        try {
+
+            const { data: sessionData, error: sessionError } =
+                await supabaseClient.auth.getSession();
+
+            if (sessionError) throw sessionError;
+
+            const accessToken = sessionData.session?.access_token;
+
+            if (!accessToken) {
+                alert("Please sign in first.");
+                return;
+            }
+
+            const response = await fetch(
+                "https://dtiwbbnulvguhmqddwfz.supabase.co/functions/v1/hyper-service",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${accessToken}`,
+                        "apikey": VYBEX_SUPABASE_KEY
+                    },
+                    body: JSON.stringify({
+                        action: "create",
+                        prompt: promptText.trim()
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Video generation request failed."
+                );
+            }
+
+            console.log("Agnes video response:", result);
+
+            alert("Your video generation request was submitted.");
+
+        } catch (error) {
+
+            console.error("VYBEX AI video error:", error);
+            alert(error.message || "Could not submit video request.");
+
+        }
+
+    });
+
+})();
+               
