@@ -2764,3 +2764,53 @@ button {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+/* =================================
+   VYBEX EXPLORE CATEGORY GRID
+================================= */
+
+.explore-category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.explore-category {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    background: #11172b;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.explore-category > span {
+    font-size: 25px;
+}
+
+.explore-category strong {
+    font-size: 13px;
+}
+
+.explore-category small {
+    color: #aab4cc;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.explore-category:active {
+    transform: scale(0.97);
+    background: #192544;
+}
+
+@media (min-width: 650px) {
+    .explore-category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+   }
