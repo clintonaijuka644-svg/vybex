@@ -2814,3 +2814,99 @@ button {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
    }
+/* =================================
+   VYBEX UNIVERSAL SEARCH
+================================= */
+
+.universal-search-screen {
+    width: 100%;
+    min-height: 100%;
+    padding: 18px;
+    color: white;
+    background: #080d1c;
+    overflow-y: auto;
+}
+
+.universal-search-header {
+    margin-bottom: 25px;
+}
+
+.universal-search-header h2 {
+    font-size: 25px;
+    margin: 20px 0 8px;
+}
+
+.universal-search-header h2 span {
+    color: #438cff;
+}
+
+.universal-search-header p {
+    color: #aab4cc;
+    font-size: 13px;
+}
+
+#close-universal-search {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.universal-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    background: #11172b;
+}
+
+.universal-search-box span {
+    font-size: 23px;
+    color: #8db8ff;
+}
+
+.universal-search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 13px;
+}
+
+.universal-search-box button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 9px;
+    background: #0757c9;
+    color: white;
+    cursor: pointer;
+}
+
+.universal-search-filters {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    margin: 18px 0;
+    padding-bottom: 8px;
+}
+
+.universal-search-filters button {
+    flex-shrink: 0;
+    padding: 9px 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    background: #11172b;
+    color: white;
+    cursor: pointer;
+}
+
+#universal-search-results {
+    color: #aab4cc;
+    font-size: 13px;
+    line-height: 1.6;
+   }
