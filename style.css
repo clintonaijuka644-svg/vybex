@@ -2910,3 +2910,11 @@ button {
     font-size: 13px;
     line-height: 1.6;
    }
+/* Keep Universal Search hidden until opened */
+#universal-search-screen {
+    display: none;
+}
+
+#universal-search-screen.active {
+    display: block;
+}
