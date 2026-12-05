@@ -2257,9 +2257,10 @@ function enableVybexSound() {
 
             if (!response.ok) {
 throw new Error(
-    result.error || result.message || JSON.stringify(result)
-);
-            }
+    `${result.error || "Video generation failed."}
+HTTP: ${result.provider_status || response.status}
+Agnes details: ${JSON.stringify(result.provider_response || result)}`
+);            }
 
             console.log("Agnes video response:", result);
 
