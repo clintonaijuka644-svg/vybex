@@ -1866,22 +1866,33 @@ function updateVybexMember(session) {
    VYBEX SESSION AND PROFILE LOADING
 ===================================== */
 
-// Check existing login when VYBEX opens
+/* Check existing login when VYBEX opens */
 
-supabaseClient.auth.getSession().then(({ data, error }) => {
+async function checkVybexSession() {
 
-    if (error) {
-        console.error("Session check error:", error);
-        return;
+    try {
+
+        const result = await supabaseClient.auth.getSession();
+
+        if (result.error) throw result.error;
+
+        const session = result.data.session;
+
+        updateVybexMember(session);
+
+        if (session?.user) {
+            await loadVybexCloudProfile(session.user);
+        }
+
+    } catch (error) {
+
+        console.error("VYBEX session check error:", error);
+
     }
 
-    updateVybexMember(data.session);
+}
 
-    if (data.session?.user) {
-        loadVybexCloudProfile(data.session.user);
-    }
-
-});
+checkVybexSession();
 
 
 // Listen for login and logout changes
