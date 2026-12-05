@@ -180,8 +180,11 @@ button {
     box-shadow: 0 0 10px var(--purple);
 }
 
+
 /* VIDEO FEED */
 .video-feed {
+    display: flex;
+    flex-direction: column;
     flex: 1;
     min-height: 0;
     height: 0;
@@ -189,18 +192,21 @@ button {
     overflow-y: auto;
     overflow-x: hidden;
     scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
 }
 
-
+/* VIDEO CARDS */
 .video-card {
     position: relative;
     width: 100%;
     height: 100%;
-    min-height: 0;
-    flex: 1;
+    min-height: 100%;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
     overflow: hidden;
     background: #11172B;
 }
+
 
 
 .video-background {
