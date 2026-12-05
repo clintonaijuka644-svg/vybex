@@ -2082,22 +2082,49 @@ async function loadVybexCloudVideos() {
 }
 
 loadVybexCloudVideos();
-/* VYBEX AUTOMATIC VIDEO PLAYBACK */
+/* VYBEX SMART VIDEO PLAYBACK */
 
-const videoObserver = new IntersectionObserver((entries) => {
+function updateActiveVideo() {
 
-    entries.forEach(entry => {
+    if (!homeFeed) return;
 
-        const video = entry.target;
+    const videos = homeFeed.querySelectorAll(".feed-video");
 
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+    const feedRect = homeFeed.getBoundingClientRect();
+    const feedCenter = feedRect.top + feedRect.height / 2;
+
+    let activeVideo = null;
+    let closestDistance = Infinity;
+
+    videos.forEach(video => {
+
+        const rect = video.closest(".video-card").getBoundingClientRect();
+        const videoCenter = rect.top + rect.height / 2;
+
+        const distance = Math.abs(feedCenter - videoCenter);
+
+        if (distance < closestDistance) {
+            closestDistance = distance;
+            activeVideo = video;
+        }
+
+    });
+
+    videos.forEach(video => {
+
+        if (video === activeVideo) {
 
             video.muted = true;
+            video.defaultMuted = true;
+            video.setAttribute("muted", "");
+            video.setAttribute("playsinline", "");
             video.playsInline = true;
 
-            video.play().catch(error => {
-                console.log("Autoplay blocked:", error);
-            });
+            if (video.paused) {
+                video.play().catch(error => {
+                    console.log("VYBEX playback:", error);
+                });
+            }
 
         } else {
 
@@ -2107,36 +2134,25 @@ const videoObserver = new IntersectionObserver((entries) => {
 
     });
 
-}, {
-    root: homeFeed,
-    threshold: [0, 0.6, 1]
-});
-
-function observeFeedVideos() {
-
-    document.querySelectorAll(".video-feed .feed-video").forEach(video => {
-
-        if (video.dataset.observed !== "true") {
-
-            video.muted = true;
-            video.playsInline = true;
-
-            videoObserver.observe(video);
-            video.dataset.observed = "true";
-
-        }
-
-    });
-
 }
 
-observeFeedVideos();
-
-const feedObserver = new MutationObserver(observeFeedVideos);
-
 if (homeFeed) {
-    feedObserver.observe(homeFeed, {
+
+    homeFeed.addEventListener("scroll", updateActiveVideo, {
+        passive: true
+    });
+
+    const videoChanges = new MutationObserver(() => {
+        updateActiveVideo();
+    });
+
+    videoChanges.observe(homeFeed, {
         childList: true,
         subtree: true
     });
+
+    window.addEventListener("load", updateActiveVideo);
+
+    updateActiveVideo();
+
 }
