@@ -2572,3 +2572,32 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
 
 })();
    
+/* =================================
+   VYBEX UNIVERSAL SEARCH NAVIGATION
+================================= */
+
+(() => {
+    const universalCard = document.querySelector(
+        '[data-explore-category="universal"]'
+    );
+
+    const exploreScreen = document.getElementById("explore-screen");
+    const searchScreen = document.getElementById("universal-search-screen");
+    const backButton = document.getElementById("close-universal-search");
+    const searchInput = document.getElementById("universal-search-input");
+
+    if (!universalCard || !exploreScreen || !searchScreen || !backButton) {
+        return;
+    }
+
+    universalCard.addEventListener("click", () => {
+        exploreScreen.style.display = "none";
+        searchScreen.style.display = "block";
+        searchInput?.focus();
+    });
+
+    backButton.addEventListener("click", () => {
+        searchScreen.style.display = "none";
+        exploreScreen.style.display = "";
+    });
+})();
