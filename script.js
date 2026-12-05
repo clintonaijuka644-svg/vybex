@@ -2716,7 +2716,7 @@ searchInput.addEventListener("input", () => {
             performUniversalSearch();
         }
     });
-   
+   })();
 /* =================================
    VYBEX LIVE SEARCH SUGGESTIONS
 ================================= */
