@@ -2601,3 +2601,106 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
         exploreScreen.style.display = "";
     });
 })();
+/* =================================
+   VYBEX UNIVERSAL SEARCH ENGINE
+================================= */
+
+(() => {
+    const searchInput = document.getElementById(
+        "universal-search-input"
+    );
+
+    const searchButton = document.getElementById(
+        "universal-search-button"
+    );
+
+    const resultsContainer = document.getElementById(
+        "universal-search-results"
+    );
+
+    if (!searchInput || !searchButton || !resultsContainer) return;
+
+    const SEARCH_URL =
+        "https://dtiwbbnulvguhmqddwfz.supabase.co/functions/v1/universal-search";
+
+    async function performUniversalSearch() {
+        const query = searchInput.value.trim();
+
+        if (!query) {
+            resultsContainer.textContent = "Enter something to search.";
+            return;
+        }
+
+        searchButton.disabled = true;
+        searchButton.textContent = "Searching...";
+        resultsContainer.textContent = "Discovering information...";
+
+        try {
+            const response = await fetch(SEARCH_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": VYBEX_SUPABASE_KEY
+                },
+                body: JSON.stringify({ query })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Search failed.");
+            }
+
+            resultsContainer.replaceChildren();
+
+            if (!data.results || data.results.length === 0) {
+                resultsContainer.textContent = "No results found.";
+                return;
+            }
+
+            const heading = document.createElement("h3");
+            heading.textContent = `Results for "${query}"`;
+            resultsContainer.appendChild(heading);
+
+            data.results.forEach(result => {
+                const card = document.createElement("article");
+                card.className = "universal-result-card";
+
+                const title = document.createElement("h3");
+                const link = document.createElement("a");
+
+                link.textContent = result.title;
+                link.href = result.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                title.appendChild(link);
+
+                const summary = document.createElement("p");
+                summary.textContent = result.summary;
+
+                const source = document.createElement("small");
+                source.textContent = `Source: ${result.source}`;
+
+                card.append(title, summary, source);
+                resultsContainer.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error("VYBEX Search:", error);
+            resultsContainer.textContent =
+                error.message || "Unable to search. Try again.";
+        } finally {
+            searchButton.disabled = false;
+            searchButton.textContent = "Search";
+        }
+    }
+
+    searchButton.addEventListener("click", performUniversalSearch);
+
+    searchInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            performUniversalSearch();
+        }
+    });
+})();
