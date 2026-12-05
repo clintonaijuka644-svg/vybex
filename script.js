@@ -2722,7 +2722,7 @@ searchInput.addEventListener("input", () => {
 ================================= */
 (() => {
     const input = document.getElementById("universal-search-input");
-    const results = document.getElementById("universal-search-results");
+    const results = document.getElementById("live-search-suggestions");
     const button = document.getElementById("universal-search-button");
 
     if (!input || !results || !button) return;
