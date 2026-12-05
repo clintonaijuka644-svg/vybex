@@ -2703,4 +2703,90 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
             performUniversalSearch();
         }
     });
+   
+/* =================================
+   VYBEX LIVE SEARCH SUGGESTIONS
+================================= */
+(() => {
+    const input = document.getElementById("universal-search-input");
+    const results = document.getElementById("universal-search-results");
+    const button = document.getElementById("universal-search-button");
+
+    if (!input || !results || !button) return;
+
+    let timer;
+    let requestNumber = 0;
+
+    input.addEventListener("input", () => {
+        clearTimeout(timer);
+
+        const query = input.value.trim();
+        const currentRequest = ++requestNumber;
+
+        if (query.length < 2) {
+            results.innerHTML =
+                "<p>Type at least 2 letters to discover suggestions.</p>";
+            return;
+        }
+
+        results.innerHTML = "<p>Looking for suggestions...</p>";
+
+        timer = setTimeout(async () => {
+            try {
+                const response = await fetch(
+                    "https://dtiwbbnulvguhmqddwfz.supabase.co/functions/v1/smooth-function",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "apikey": VYBEX_SUPABASE_KEY
+                        },
+                        body: JSON.stringify({ query })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (currentRequest !== requestNumber) return;
+                if (!response.ok) throw new Error("Search failed");
+
+                results.replaceChildren();
+
+                const heading = document.createElement("h3");
+                heading.textContent = "Search suggestions";
+                results.appendChild(heading);
+
+                const uniqueTitles = [
+                    ...new Set((data.results || []).map(item => item.title))
+                ].slice(0, 8);
+
+                if (!uniqueTitles.length) {
+                    results.textContent = "No suggestions found.";
+                    return;
+                }
+
+                uniqueTitles.forEach(titleText => {
+                    const suggestion = document.createElement("button");
+                    suggestion.type = "button";
+                    suggestion.className = "live-search-suggestion";
+                    suggestion.textContent = "🔎 " + titleText;
+
+                    suggestion.addEventListener("click", () => {
+                        input.value = titleText;
+                        button.click();
+                    });
+
+                    results.appendChild(suggestion);
+                });
+
+            } catch (error) {
+                if (currentRequest === requestNumber) {
+                    results.textContent =
+                        "Suggestions unavailable. You can still tap Search.";
+                }
+            }
+        }, 450);
+    });
+})();
+                       
 })();
