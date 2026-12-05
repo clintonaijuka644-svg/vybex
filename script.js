@@ -2828,3 +2828,93 @@ searchInput.addEventListener("input", () => {
         exploreScreen.style.display = "";
     });
 })();
+/* =====================================
+   VYBEX AI KNOWLEDGE CHAT CONNECTION
+===================================== */
+(() => {
+    const input = document.getElementById("ai-knowledge-input");
+    const sendButton = document.getElementById("ai-knowledge-send");
+    const messages = document.getElementById("ai-knowledge-messages");
+
+    if (!input || !sendButton || !messages) return;
+
+    const AI_URL =
+        "https://dtiwbbnulvguhmqddwfz.supabase.co/functions/v1/vybex-ai-knowledge";
+
+    let previousInteractionId = null;
+    let isSending = false;
+
+    function addMessage(text, className) {
+        const message = document.createElement("div");
+        message.className = className;
+        message.textContent = text;
+        messages.appendChild(message);
+        messages.scrollTop = messages.scrollHeight;
+        return message;
+    }
+
+    async function sendMessage() {
+        const message = input.value.trim();
+
+        if (!message || isSending) return;
+
+        isSending = true;
+        sendButton.disabled = true;
+
+        addMessage(message, "ai-user-message");
+        input.value = "";
+
+        const loading = addMessage("VYBEX AI is thinking...", "ai-message");
+
+        try {
+            const response = await fetch(AI_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": VYBEX_SUPABASE_KEY
+                },
+                body: JSON.stringify({
+                    message,
+                    previousInteractionId
+                })
+            });
+
+            const data = await response.json();
+
+            loading.remove();
+
+            if (!response.ok) {
+                throw new Error(data.error || "AI request failed.");
+            }
+
+            if (data.interactionId) {
+                previousInteractionId = data.interactionId;
+            }
+
+            addMessage(data.reply, "ai-message");
+
+        } catch (error) {
+            loading.remove();
+            addMessage(
+                error.message || "Unable to connect to VYBEX AI.",
+                "ai-message"
+            );
+            console.error("VYBEX AI:", error);
+
+        } finally {
+            isSending = false;
+            sendButton.disabled = false;
+            input.focus();
+        }
+    }
+
+    sendButton.addEventListener("click", sendMessage);
+
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            sendMessage();
+        }
+    });
+})();
+   
