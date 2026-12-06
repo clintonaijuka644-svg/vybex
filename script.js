@@ -2644,6 +2644,9 @@ creatorName.textContent = videoCreator.username
 const followButton = document.createElement("button");
 followButton.type = "button";
 followButton.className = "video-follow-button";
+           followButton.addEventListener("click", () => {
+    alert("Follow button tap detected!");
+});
 followButton.textContent = "+ Follow";
 
 creatorControl.appendChild(avatar);
