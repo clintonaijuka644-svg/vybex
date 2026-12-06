@@ -185,7 +185,7 @@ button {
 .video-feed {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    flex: 1 1 0%;
     min-height: 0;
     height: 0;
     position: relative;
@@ -193,7 +193,6 @@ button {
     overflow-x: hidden;
     scroll-snap-type: y mandatory;
     -webkit-overflow-scrolling: touch;
-    transition: flex 0.4s ease;
 }
 
 /* VIDEO CARDS */
@@ -208,34 +207,7 @@ button {
     background: #11172B;
 }
 
-/* EXPANDED VIDEO MODE */
-body.video-immersive .video-feed {
-    flex: 1 1 100%;
-    height: 100%;
-    min-height: 0;
-}
-
-body.video-immersive .video-card {
-    height: 100%;
-    min-height: 100%;
-    flex: 0 0 100%;
-}
-
-body.video-immersive .video-background {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-
-body.video-immersive .feed-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-
-
+/* VIDEO BACKGROUND */
 .video-background {
     position: absolute;
     inset: 0;
@@ -243,9 +215,9 @@ body.video-immersive .feed-video {
     height: 100%;
     overflow: hidden;
     background: #080B18;
-    z-index: 0;
 }
 
+/* VIDEO PLAYER */
 .feed-video {
     position: absolute;
     inset: 0;
@@ -254,7 +226,6 @@ body.video-immersive .feed-video {
     object-fit: cover;
     display: block;
 }
-
 .video-placeholder {
     position: absolute;
     inset: 0;
