@@ -2638,6 +2638,7 @@ creatorControl.appendChild(creatorName);
 creatorControl.appendChild(followButton);
 
 card.appendChild(creatorControl);
+           setupVybexFollowButton(video.owner_id, followButton);
             homeFeed.appendChild(card);
            
 
