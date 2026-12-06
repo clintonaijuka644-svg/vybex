@@ -70,7 +70,12 @@ const cameraStudio = $("#camera-studio");
 ===================================================== */
 
 function showPage(page) {
+    // Keep the main VYBEX navigation visible
+    const mainBottomNav = document.querySelector(".bottom-nav");
 
+    if (mainBottomNav) {
+        mainBottomNav.style.display = "flex";
+    }
     // Hide home elements
     if (homeFeed) homeFeed.style.display = "none";
     if (topHeader) topHeader.style.display = "none";
