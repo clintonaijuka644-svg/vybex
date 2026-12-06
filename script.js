@@ -133,7 +133,30 @@ navItems.forEach(item => {
 
 });
 
+/* VYBEX CONNECTIONS CARD */
 
+const connectionsCard = document.querySelector(
+    '[data-explore-category="connections"]'
+);
+
+const connectionsScreen = document.getElementById(
+    "connections-screen"
+);
+
+addListener(connectionsCard, "click", () => {
+
+    if (!connectionsScreen) {
+        console.error("Connections screen not found");
+        return;
+    }
+
+    if (exploreScreen) {
+        exploreScreen.classList.remove("active");
+    }
+
+    connectionsScreen.classList.add("active");
+
+});
 /* =====================================================
    4. FEED TABS
 ===================================================== */
