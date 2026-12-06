@@ -161,7 +161,7 @@ function closeVybexConnections() {
 }
 
 addListener(connectionsCard, "click", openVybexConnections);
-addListener(connectionsBack, "click", closeVybexConnections););
+addListener(connectionsBack, "click", closeVybexConnections);
 /* =====================================
    VYBEX CONNECTIONS TABS
 ===================================== */
