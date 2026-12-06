@@ -2260,14 +2260,12 @@ async function loadVybexCloudProfile(user) {
    VYBEX FOLLOW SYSTEM
 ========================================= */
 
-async function setupVybexFollowButton(creatorId, button) {
 
-    try {
-        const { data: authData, error: authError } =
 async function setupVybexFollowButton(creatorId, button) {
 
     button.dataset.following = "false";
 
+    // Attach click listener immediately
     button.addEventListener("click", async () => {
 
         if (button.disabled) return;
@@ -2287,12 +2285,7 @@ async function setupVybexFollowButton(creatorId, button) {
                 return;
             }
 
-            if (!creatorId) {
-                alert("Creator account could not be identified.");
-                return;
-            }
-
-            if (user.id === creatorId) return;
+            if (!creatorId || user.id === creatorId) return;
 
             const following = button.dataset.following === "true";
 
@@ -2332,27 +2325,32 @@ async function setupVybexFollowButton(creatorId, button) {
         }
     });
 
+    // Load existing follow status
     try {
-        const { data: authData } =
+        const { data: authData, error } =
             await supabaseClient.auth.getUser();
+
+        if (error) throw error;
 
         const user = authData?.user;
 
         if (!user) return;
+
+        if (!creatorId) return;
 
         if (user.id === creatorId) {
             button.style.display = "none";
             return;
         }
 
-        const { data, error } = await supabaseClient
+        const { data, error: followError } = await supabaseClient
             .from("vybex_follows")
             .select("id")
             .eq("follower_id", user.id)
             .eq("following_id", creatorId)
             .maybeSingle();
 
-        if (error) throw error;
+        if (followError) throw followError;
 
         button.dataset.following = String(!!data);
         button.textContent = data ? "Following" : "+ Follow";
@@ -2360,7 +2358,8 @@ async function setupVybexFollowButton(creatorId, button) {
     } catch (error) {
         console.error("VYBEX follow status error:", error);
     }
-           }
+}
+
 /* =========================================
    VYBEX LIKE SYSTEM
 ========================================= */
