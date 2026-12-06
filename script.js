@@ -833,7 +833,7 @@ supabaseClient.auth.getUser().then(async ({ data: { user } }) => {
 
     const { data, error } = await supabaseClient
         .from("vybex_profiles")
-        .select("country")
+        .select("country, interests")
         .eq("id", user.id)
         .maybeSingle();
 
@@ -843,7 +843,11 @@ supabaseClient.auth.getUser().then(async ({ data: { user } }) => {
     }
 
     profileCountryInput.value = data?.country || "";
+const savedInterests = data?.interests || [];
 
+profileInterestInputs.forEach(input => {
+    input.checked = savedInterests.includes(input.value);
+});
 });
    const discoveryCheckbox = document.getElementById(
     "profile-discoverable"
@@ -937,6 +941,9 @@ addListener(saveProfileButton, "click", async () => {
 
     const bio = profileBioInput?.value.trim() || "";
    const country = profileCountryInput?.value.trim() || "";
+   const interests = Array.from(profileInterestInputs)
+    .filter(input => input.checked)
+    .map(input => input.value);
 const discoverable =
     document.getElementById("profile-discoverable")?.checked || false;
     if (!name || !username) {
@@ -963,6 +970,7 @@ const discoverable =
                     username: username,
 bio: bio,
 country: country,
+interests: interests,
 is_discoverable: discoverable,
 updated_at: new Date().toISOString()
                 }, { onConflict: "id" });
