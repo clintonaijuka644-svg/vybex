@@ -986,6 +986,7 @@ updated_at: new Date().toISOString()
             name,
             username,
             bio,
+           country,
             photo: selectedProfilePhoto
         };
 
