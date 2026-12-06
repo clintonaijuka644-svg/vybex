@@ -162,7 +162,56 @@ function closeVybexConnections() {
 
 addListener(connectionsCard, "click", openVybexConnections);
 addListener(connectionsBack, "click", closeVybexConnections););
+/* =====================================
+   VYBEX CONNECTIONS TABS
+===================================== */
 
+const connectionTabButtons = document.querySelectorAll(
+    "[data-connection-tab]"
+);
+
+const discoverContent = document.getElementById(
+    "connections-discover"
+);
+
+const requestsContent = document.getElementById(
+    "connections-requests"
+);
+
+const messagesContent = document.getElementById(
+    "connections-messages"
+);
+
+function showConnectionTab(tab) {
+
+    if (discoverContent) {
+        discoverContent.hidden = tab !== "discover";
+    }
+
+    if (requestsContent) {
+        requestsContent.hidden = tab !== "requests";
+    }
+
+    if (messagesContent) {
+        messagesContent.hidden = tab !== "messages";
+    }
+
+    connectionTabButtons.forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.connectionTab === tab
+        );
+    });
+
+}
+
+connectionTabButtons.forEach(button => {
+
+    addListener(button, "click", () => {
+        showConnectionTab(button.dataset.connectionTab);
+    });
+
+});
 /* =====================================================
    4. FEED TABS
 ===================================================== */
