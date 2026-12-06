@@ -3160,3 +3160,29 @@ searchInput.addEventListener("input", () => {
     });
 })();
    
+/* =================================
+   VYBEX SPLASH SCREEN CONTROLLER
+================================= */
+
+function startVybexSplash() {
+    const splash = document.getElementById("vybex-splash-screen");
+
+    if (!splash) return;
+
+    setTimeout(() => {
+        splash.classList.add("hide-splash");
+
+        setTimeout(() => {
+            splash.style.display = "none";
+        }, 700);
+
+    }, 1400);
+}
+
+if (document.readyState === "complete") {
+    startVybexSplash();
+} else {
+    window.addEventListener("load", startVybexSplash, {
+        once: true
+    });
+}
