@@ -933,6 +933,7 @@ addListener(saveProfileButton, "click", async () => {
         .replace(/\s+/g, "") || "";
 
     const bio = profileBioInput?.value.trim() || "";
+   const country = profileCountryInput?.value.trim() || "";
 const discoverable =
     document.getElementById("profile-discoverable")?.checked || false;
     if (!name || !username) {
@@ -957,7 +958,8 @@ const discoverable =
                     id: user.id,
                     display_name: name,
                     username: username,
-                    bio: bio,
+bio: bio,
+country: country,
 is_discoverable: discoverable,
 updated_at: new Date().toISOString()
                 }, { onConflict: "id" });
