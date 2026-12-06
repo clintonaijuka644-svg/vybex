@@ -2257,11 +2257,14 @@ async function loadVybexCloudProfile(user) {
     }
 
        }
+
 /* =========================================
    VYBEX CLOUD VIDEO FEED
 ========================================= */
 
 async function loadVybexCloudVideos() {
+
+    if (!homeFeed) return;
 
     try {
 
@@ -2273,42 +2276,99 @@ async function loadVybexCloudVideos() {
 
         if (error) throw error;
 
-        if (!data || !homeFeed) return;
+        // Clear old cards before loading fresh videos
+        homeFeed.replaceChildren();
+
+        if (!data || data.length === 0) {
+
+            const emptyMessage = document.createElement("div");
+            emptyMessage.className = "feed-empty-message";
+            emptyMessage.textContent =
+                "No videos yet. Be the first to share a vibe!";
+
+            homeFeed.appendChild(emptyMessage);
+            return;
+        }
 
         data.forEach(video => {
 
+            if (!video.video_path) return;
+
             const videoURL = supabaseClient.storage
                 .from("vybex-videos")
-                .getPublicUrl(video.video_path).data.publicUrl;
+                .getPublicUrl(video.video_path)
+                .data.publicUrl;
 
             const card = document.createElement("article");
             card.className = "video-card";
 
-            card.innerHTML = `
-                <div class="video-background">
-                    <video
-                        class="feed-video"
-                        src="${videoURL}"
-                        controls
-                        playsinline
-                        preload="metadata">
-                    </video>
-                </div>
+            // Video background
+            const background = document.createElement("div");
+            background.className = "video-background";
 
-                ${video.source_type === "ai"
-                    ? '<span class="ai-generated-label">✨ AI GENERATED</span>'
-                    : ''}
+            const player = document.createElement("video");
+            player.className = "feed-video";
+            player.src = videoURL;
+            player.controls = true;
+            player.playsInline = true;
+            player.preload = "metadata";
+            player.setAttribute("playsinline", "");
 
-                <div class="video-details">
-                    <div class="creator-name">@VYBEXCreator</div>
-                    <p class="video-caption"></p>
-                </div>
-            `;
+            background.appendChild(player);
+            card.appendChild(background);
 
-            card.querySelector(".video-caption").textContent =
+            // AI label
+            if (video.source_type === "ai") {
+
+                const aiLabel = document.createElement("span");
+                aiLabel.className = "ai-generated-label";
+                aiLabel.textContent = "✨ AI GENERATED";
+
+                card.appendChild(aiLabel);
+            }
+
+            // Video information
+            const details = document.createElement("div");
+            details.className = "video-details";
+
+            const creator = document.createElement("div");
+            creator.className = "creator-name";
+            creator.textContent =
+                "@" + (video.username || "VYBEXCreator");
+
+            const caption = document.createElement("p");
+            caption.className = "video-caption";
+            caption.textContent =
                 video.caption || "Discover something amazing on VYBEX!";
 
+            details.appendChild(creator);
+            details.appendChild(caption);
+
+            card.appendChild(details);
+
             homeFeed.appendChild(card);
+
+        });
+
+        console.log(
+            "VYBEX cloud videos loaded:",
+            homeFeed.querySelectorAll(".video-card").length
+        );
+
+        // Refresh active video selection after loading
+        if (typeof updateActiveVideo === "function") {
+            requestAnimationFrame(updateActiveVideo);
+        }
+
+    } catch (error) {
+
+        console.error("VYBEX cloud feed error:", error);
+
+    }
+
+}
+
+loadVybexCloudVideos();
 
         });
 
