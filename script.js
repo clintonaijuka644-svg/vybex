@@ -2501,7 +2501,23 @@ card.appendChild(playButton);
             likeControl.appendChild(likeButton);
             likeControl.appendChild(likeCount);
             card.appendChild(likeControl);
+             
+// VYBEX COMMENTS BUTTON
+const commentButton = document.createElement("button");
+commentButton.type = "button";
+commentButton.className = "video-comment-button";
+commentButton.innerHTML = "💬 <span>Comments</span>";
 
+commentButton.addEventListener("click", () => {
+    openVybexComments(video.id);
+});
+
+const commentControl = document.createElement("div");
+commentControl.className = "video-comment-control";
+commentControl.appendChild(commentButton);
+
+card.appendChild(commentControl);
+           
             homeFeed.appendChild(card);
            
 
@@ -2560,6 +2576,196 @@ player.addEventListener("click", (event) => {
 
 }
 
+/* =========================================
+   VYBEX COMMENTS SYSTEM
+========================================= */
+
+async function openVybexComments(videoId) {
+
+    let panel = document.getElementById("vybex-comments-panel");
+
+    if (!panel) {
+
+        panel = document.createElement("div");
+        panel.id = "vybex-comments-panel";
+        panel.className = "vybex-comments-panel";
+
+        panel.innerHTML = `
+            <div class="comments-header">
+                <h3>VYBEX Comments</h3>
+                <button type="button" id="close-vybex-comments">✕</button>
+            </div>
+
+            <div id="vybex-comments-list" class="comments-list">
+                Loading comments...
+            </div>
+
+            <form id="vybex-comment-form" class="comments-form">
+                <textarea
+                    id="vybex-comment-input"
+                    maxlength="1000"
+                    placeholder="Share your thoughts..."
+                    required
+                ></textarea>
+                <button type="submit">Post</button>
+            </form>
+        `;
+
+        document.body.appendChild(panel);
+
+        panel.querySelector("#close-vybex-comments")
+            .addEventListener("click", () => {
+                panel.classList.remove("open");
+            });
+
+        panel.querySelector("#vybex-comment-form")
+            .addEventListener("submit", async (event) => {
+
+                event.preventDefault();
+
+                const input = panel.querySelector("#vybex-comment-input");
+                const content = input.value.trim();
+
+                if (!content) return;
+
+                const { data: authData } =
+                    await supabaseClient.auth.getUser();
+
+                const user = authData?.user;
+
+                if (!user) {
+                    alert("Please sign in to comment.");
+                    return;
+                }
+
+                const postButton = panel.querySelector(
+                    ".comments-form button"
+                );
+
+                postButton.disabled = true;
+
+                try {
+
+                    const { error } = await supabaseClient
+                        .from("vybex_comments")
+                        .insert({
+                            video_id: panel.dataset.videoId,
+                            user_id: user.id,
+                            content: content
+                        });
+
+                    if (error) throw error;
+
+                    input.value = "";
+                    await loadVybexComments(panel.dataset.videoId);
+
+                } catch (error) {
+
+                    console.error("VYBEX comment error:", error);
+                    alert("Could not post your comment. Please try again.");
+
+                } finally {
+
+                    postButton.disabled = false;
+
+                }
+
+            });
+    }
+
+    panel.dataset.videoId = videoId;
+    panel.classList.add("open");
+
+    await loadVybexComments(videoId);
+}
+
+
+/* LOAD COMMENTS */
+
+async function loadVybexComments(videoId) {
+
+    const list = document.getElementById("vybex-comments-list");
+    if (!list) return;
+
+    list.textContent = "Loading comments...";
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("vybex_comments")
+            .select("id, user_id, content, created_at")
+            .eq("video_id", videoId)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        const { data: authData } =
+            await supabaseClient.auth.getUser();
+
+        const currentUser = authData?.user;
+
+        list.replaceChildren();
+
+        if (!data || data.length === 0) {
+            list.textContent = "No comments yet. Start the conversation!";
+            return;
+        }
+
+        data.forEach(comment => {
+
+            const item = document.createElement("div");
+            item.className = "vybex-comment-item";
+
+            const author = document.createElement("strong");
+            author.textContent =
+                comment.user_id === currentUser?.id
+                    ? "You"
+                    : "VYBEX Member";
+
+            const message = document.createElement("p");
+            message.textContent = comment.content;
+
+            item.appendChild(author);
+            item.appendChild(message);
+
+            if (comment.user_id === currentUser?.id) {
+
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.textContent = "Delete";
+
+                deleteButton.addEventListener("click", async () => {
+
+                    const { error } = await supabaseClient
+                        .from("vybex_comments")
+                        .delete()
+                        .eq("id", comment.id);
+
+                    if (error) {
+                        console.error(error);
+                        alert("Could not delete comment.");
+                        return;
+                    }
+
+                    await loadVybexComments(videoId);
+
+                });
+
+                item.appendChild(deleteButton);
+            }
+
+            list.appendChild(item);
+
+        });
+
+    } catch (error) {
+
+        console.error("VYBEX comments loading error:", error);
+        list.textContent = "Could not load comments. Please try again.";
+
+    }
+                              }
+                     
 loadVybexCloudVideos();
 /* VYBEX SMART VIDEO PLAYBACK WITH SOUND MEMORY */
 
