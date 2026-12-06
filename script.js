@@ -2467,6 +2467,7 @@ async function loadVybexCloudVideos() {
 
             homeFeed.appendChild(card);
            
+
 // VYBEX DOUBLE-TAP TO LIKE
 const heart = document.createElement("div");
 heart.className = "vybex-double-heart";
@@ -2475,14 +2476,10 @@ card.appendChild(heart);
 
 let lastTapTime = 0;
 
-card.addEventListener("touchend", (event) => {
+player.addEventListener("click", (event) => {
 
-    // Ignore taps on video controls and buttons
-    if (event.target.closest("button") ||
-        event.target.closest("video") ||
-        event.target.closest(".video-like-control")) {
-        return;
-    }
+    // Ignore the lower video controls area
+    if (event.offsetY > player.clientHeight - 65) return;
 
     const now = Date.now();
 
@@ -2505,9 +2502,9 @@ card.addEventListener("touchend", (event) => {
     }
 
 });
-           
 
-        });
+// End of video card loop
+});
 
         console.log(
             "VYBEX cloud videos loaded:",
