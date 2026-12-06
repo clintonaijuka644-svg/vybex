@@ -213,6 +213,98 @@ connectionTabButtons.forEach(button => {
     });
 
 });
+/* =====================================
+   VYBEX CONNECTIONS DISCOVER
+===================================== */
+
+async function loadConnectionMembers() {
+
+    const peopleList = document.getElementById(
+        "connections-people-list"
+    );
+
+    const emptyState = document.getElementById(
+        "connections-empty"
+    );
+
+    if (!peopleList) return;
+
+    try {
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!user) {
+            if (emptyState) {
+                emptyState.querySelector("h3").textContent =
+                    "Sign in to discover members";
+            }
+            return;
+        }
+
+        const { data: members, error } = await supabaseClient
+            .from("vybex_profiles")
+            .select("id, display_name, username, bio, country, interests")
+            .eq("is_discoverable", true)
+            .neq("id", user.id);
+
+        if (error) throw error;
+
+        peopleList.querySelectorAll(
+            ".connection-member-card"
+        ).forEach(card => card.remove());
+
+        if (!members || members.length === 0) {
+            if (emptyState) emptyState.hidden = false;
+            return;
+        }
+
+        if (emptyState) emptyState.hidden = true;
+
+        members.forEach(member => {
+
+            const card = document.createElement("article");
+            card.className = "connection-member-card";
+
+            const avatar = document.createElement("div");
+            avatar.className = "connection-member-avatar";
+            avatar.textContent = "👤";
+            avatar.style.display = "grid";
+            avatar.style.placeItems = "center";
+            avatar.style.fontSize = "25px";
+
+            const info = document.createElement("div");
+            info.className = "connection-member-info";
+
+            const name = document.createElement("h4");
+            name.textContent = member.display_name || "VYBEX Member";
+
+            const username = document.createElement("p");
+            username.textContent = "@" + (member.username || "member");
+
+            const country = document.createElement("p");
+            country.textContent = member.country || "Country not provided";
+
+            const bio = document.createElement("p");
+            bio.textContent = member.bio || "Building friendships on VYBEX.";
+
+            const interests = document.createElement("p");
+            interests.className = "connection-member-interests";
+            interests.textContent = Array.isArray(member.interests)
+                ? member.interests.join(" · ")
+                : "";
+
+            info.append(name, username, country, bio, interests);
+            card.append(avatar, info);
+            peopleList.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Could not load connection members:", error);
+    }
+}
 /* =====================================================
    4. FEED TABS
 ===================================================== */
