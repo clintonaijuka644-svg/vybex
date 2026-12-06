@@ -131,8 +131,7 @@ navItems.forEach(item => {
 
     });
 
-});
-/* VYBEX CONNECTIONS CARD */
+});/* VYBEX CONNECTIONS NAVIGATION */
 
 const connectionsCard = document.querySelector(
     '[data-explore-category="connections"]'
@@ -146,32 +145,29 @@ const connectionsBack = document.getElementById(
     "connections-back"
 );
 
-addListener(connectionsCard, "click", () => {
+function openVybexConnections() {
 
     if (!connectionsScreen) {
-        console.error("VYBEX Connections screen not found");
+        console.error("Connections screen ID not found");
         return;
     }
 
-    if (exploreScreen) {
-        exploreScreen.style.display = "none";
-    }
-
     connectionsScreen.style.display = "flex";
-    connectionsScreen.classList.add("active");
+    connectionsScreen.style.zIndex = "9999";
 
-});
+}
 
-addListener(connectionsBack, "click", () => {
+function closeVybexConnections() {
+
+    if (!connectionsScreen) return;
 
     connectionsScreen.style.display = "none";
-    connectionsScreen.classList.remove("active");
 
-    if (exploreScreen) {
-        exploreScreen.style.display = "block";
-    }
+}
 
-});
+addListener(connectionsCard, "click", openVybexConnections);
+addListener(connectionsBack, "click", closeVybexConnections);
+
 /* =====================================================
    4. FEED TABS
 ===================================================== */
