@@ -4084,3 +4084,50 @@ body.video-immersive .feed-tabs {
     z-index: 51;
     cursor: pointer;
 }
+/* =================================
+   VYBEX COMMENT REPLIES
+================================= */
+
+.vybex-reply-area {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 10px 15px;
+}
+
+.vybex-reply-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #303b55;
+    border-radius: 8px;
+    background: #111a2e;
+    color: white;
+    outline: none;
+}
+
+.vybex-reply-area button,
+.vybex-comment-item > button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #1769e0;
+    color: white;
+    cursor: pointer;
+}
+
+.vybex-reply-item {
+    margin: 10px 0 10px 18px;
+    padding: 10px;
+    border-left: 2px solid #2878ed;
+    background: rgba(35, 65, 110, 0.16);
+    border-radius: 0 8px 8px 0;
+}
+
+.vybex-reply-item p {
+    margin-bottom: 4px;
+}
+
+.vybex-reply-area button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+   }
