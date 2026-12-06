@@ -2425,14 +2425,16 @@ playButton.addEventListener("click", () => {
 
 });
 
+// VYBEX PLAY BUTTON VISIBILITY
+
+card.classList.add("paused");
+
 player.addEventListener("play", () => {
-    playButton.style.opacity = "0";
-    playButton.style.pointerEvents = "none";
+    card.classList.remove("paused");
 });
 
 player.addEventListener("pause", () => {
-    playButton.style.opacity = "1";
-    playButton.style.pointerEvents = "auto";
+    card.classList.add("paused");
 });
 
 card.appendChild(playButton);
