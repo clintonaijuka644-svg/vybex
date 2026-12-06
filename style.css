@@ -3760,3 +3760,29 @@ body.video-immersive .feed-video {
     height: 100%;
     object-fit: cover;
 }
+/* COLLAPSE TOP AREA IN IMMERSIVE VIDEO MODE */
+
+.top-header,
+.feed-tabs {
+    flex-shrink: 0;
+    transition:
+        height 0.35s ease,
+        min-height 0.35s ease,
+        padding 0.35s ease,
+        margin 0.35s ease,
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+
+body.video-immersive .top-header,
+body.video-immersive .feed-tabs {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    border-width: 0 !important;
+    overflow: hidden;
+}
