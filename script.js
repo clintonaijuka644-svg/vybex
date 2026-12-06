@@ -2644,6 +2644,10 @@ card.appendChild(creatorControl);
 
 setupVybexFollowButton(video.owner_id, followButton);
            homeFeed.appendChild(card);
+           console.log("VYBEX FOLLOW CHECK:", {
+    creatorId: video.owner_id,
+    button: followButton
+});
            
 // VYBEX DOUBLE-TAP TO LIKE
 const heart = document.createElement("div");
