@@ -2819,6 +2819,7 @@ async function openVybexComments(videoId) {
 
 /* LOAD COMMENTS */
 
+
 async function loadVybexComments(videoId) {
 
     const list = document.getElementById("vybex-comments-list");
@@ -2830,9 +2831,9 @@ async function loadVybexComments(videoId) {
 
         const { data, error } = await supabaseClient
             .from("vybex_comments")
-            .select("id, user_id, content, created_at")
+            .select("id, user_id, content, created_at, parent_id")
             .eq("video_id", videoId)
-            .order("created_at", { ascending: false });
+            .order("created_at", { ascending: true });
 
         if (error) throw error;
 
@@ -2844,16 +2845,21 @@ async function loadVybexComments(videoId) {
         list.replaceChildren();
 
         if (!data || data.length === 0) {
-            list.textContent = "No comments yet. Start the conversation!";
+            list.textContent =
+                "No comments yet. Start the conversation!";
             return;
         }
 
-        data.forEach(comment => {
+        // CREATE COMMENT OR REPLY
+        function createCommentItem(comment, isReply = false) {
 
             const item = document.createElement("div");
-            item.className = "vybex-comment-item";
+            item.className = isReply
+                ? "vybex-comment-item vybex-reply-item"
+                : "vybex-comment-item";
 
             const author = document.createElement("strong");
+
             author.textContent =
                 comment.user_id === currentUser?.id
                     ? "You"
@@ -2865,9 +2871,12 @@ async function loadVybexComments(videoId) {
             item.appendChild(author);
             item.appendChild(message);
 
+            // DELETE OWN COMMENT OR REPLY
             if (comment.user_id === currentUser?.id) {
 
-                const deleteButton = document.createElement("button");
+                const deleteButton =
+                    document.createElement("button");
+
                 deleteButton.type = "button";
                 deleteButton.textContent = "Delete";
 
@@ -2885,11 +2894,128 @@ async function loadVybexComments(videoId) {
                     }
 
                     await loadVybexComments(videoId);
-
                 });
 
                 item.appendChild(deleteButton);
             }
+
+            return item;
+        }
+
+        // GET MAIN COMMENTS
+        const mainComments = data.filter(
+            comment => !comment.parent_id
+        );
+
+        mainComments.forEach(comment => {
+
+            const item = createCommentItem(comment);
+
+            // REPLY BUTTON
+            const replyButton =
+                document.createElement("button");
+
+            replyButton.type = "button";
+            replyButton.textContent = "↳ Reply";
+
+            item.appendChild(replyButton);
+
+            // REPLY AREA
+            const replyArea =
+                document.createElement("div");
+
+            replyArea.className = "vybex-reply-area";
+            replyArea.style.display = "none";
+
+            const replyInput =
+                document.createElement("input");
+
+            replyInput.type = "text";
+            replyInput.placeholder = "Write a reply...";
+            
+            const sendReply =
+                document.createElement("button");
+
+            sendReply.type = "button";
+            sendReply.textContent = "Post Reply";
+
+            replyArea.appendChild(replyInput);
+            replyArea.appendChild(sendReply);
+
+            replyButton.addEventListener("click", () => {
+
+                if (!currentUser) {
+                    alert("Please sign in to reply.");
+                    return;
+                }
+
+                replyArea.style.display =
+                    replyArea.style.display === "none"
+                        ? "block"
+                        : "none";
+
+                replyInput.focus();
+            });
+
+            // SAVE REPLY
+            sendReply.addEventListener("click", async () => {
+
+                const content = replyInput.value.trim();
+
+                if (!content) {
+                    alert("Write a reply first.");
+                    return;
+                }
+
+                if (!currentUser) {
+                    alert("Please sign in to reply.");
+                    return;
+                }
+
+                sendReply.disabled = true;
+
+                try {
+
+                    const { error } = await supabaseClient
+                        .from("vybex_comments")
+                        .insert({
+                            video_id: videoId,
+                            user_id: currentUser.id,
+                            content: content,
+                            parent_id: comment.id
+                        });
+
+                    if (error) throw error;
+
+                    await loadVybexComments(videoId);
+
+                } catch (error) {
+
+                    console.error("VYBEX reply error:", error);
+                    alert("Could not post reply: " + error.message);
+
+                } finally {
+
+                    sendReply.disabled = false;
+
+                }
+            });
+
+            item.appendChild(replyArea);
+
+            // DISPLAY EXISTING REPLIES
+            const replies = data.filter(
+                reply => reply.parent_id === comment.id
+            );
+
+            replies.forEach(reply => {
+
+                const replyItem =
+                    createCommentItem(reply, true);
+
+                item.appendChild(replyItem);
+
+            });
 
             list.appendChild(item);
 
@@ -2898,10 +3024,12 @@ async function loadVybexComments(videoId) {
     } catch (error) {
 
         console.error("VYBEX comments loading error:", error);
-        list.textContent = "Could not load comments. Please try again.";
+        list.textContent =
+            "Could not load comments. Please try again.";
 
     }
-                              }
+}
+
                      
 loadVybexCloudVideos();
 /* VYBEX SMART VIDEO PLAYBACK WITH SOUND MEMORY */
