@@ -3681,3 +3681,25 @@ button {
         opacity: 1;
     }
 }
+/* VYBEX IMMERSIVE VIDEO MODE */
+
+.top-header,
+.feed-tabs,
+.video-top-labels {
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+
+body.video-immersive .top-header,
+body.video-immersive .feed-tabs,
+body.video-immersive .video-top-labels {
+    opacity: 0;
+    transform: translateY(-25px);
+    pointer-events: none;
+}
+
+/* Keep video actions visible */
+.video-actions {
+    opacity: 1;
+}
