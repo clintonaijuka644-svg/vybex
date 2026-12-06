@@ -3186,3 +3186,28 @@ if (document.readyState === "complete") {
         once: true
     });
 }
+/* =====================================
+   VYBEX IMMERSIVE VIDEO CONTROLS
+===================================== */
+
+(() => {
+    const videoFeed = document.querySelector(".video-feed");
+
+    if (!videoFeed) return;
+
+    let hideTimer;
+
+    function showFeedControls() {
+        document.body.classList.remove("video-immersive");
+
+        clearTimeout(hideTimer);
+
+        hideTimer = setTimeout(() => {
+            document.body.classList.add("video-immersive");
+        }, 3000);
+    }
+
+    videoFeed.addEventListener("pointerdown", showFeedControls);
+
+    showFeedControls();
+})();
