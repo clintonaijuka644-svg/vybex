@@ -4071,3 +4071,14 @@ body.video-immersive .feed-tabs {
     font-weight: 800;
     cursor: pointer;
 }
+.video-creator-control {
+    pointer-events: auto !important;
+    z-index: 50 !important;
+}
+
+.video-follow-button {
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 51;
+    cursor: pointer;
+}
