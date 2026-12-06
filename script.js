@@ -751,6 +751,9 @@ const profileNameInput = $("#profile-name-input");
 const profileUsernameInput = $("#profile-username-input");
 const profileBioInput = $("#profile-bio-input");
 const profileCountryInput = $("#profile-country-input");
+const profileInterestInputs = document.querySelectorAll(
+    'input[name="profile-interest"]'
+);
 const profilePhotoInput = $("#profile-photo-input");
 const editAvatarPreview = $("#edit-avatar-preview");
 
