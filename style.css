@@ -3205,3 +3205,189 @@ button {
         max-width: 94%;
     }
 }
+/* =====================================
+   VYBEX CONNECTIONS STYLING
+===================================== */
+
+.connections-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #080D1C;
+    color: #ffffff;
+    padding-bottom: 85px;
+}
+
+.connections-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.connections-header h2 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.connections-header h2 span {
+    color: #20D9F5;
+}
+
+.connections-header small {
+    color: #8992AA;
+}
+
+.connections-back,
+.connections-settings {
+    background: #151D32;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+.connections-welcome {
+    padding: 25px 20px 15px;
+}
+
+.connections-welcome > span {
+    color: #20D9F5;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.connections-welcome h1 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.connections-welcome p,
+.connections-world-card p {
+    color: #9BA7C0;
+    line-height: 1.6;
+}
+
+.connections-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 18px;
+    padding: 13px;
+    background: #151D32;
+    border-radius: 13px;
+}
+
+.connections-search input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+}
+
+.connections-tabs {
+    display: flex;
+    gap: 10px;
+    padding: 10px 18px;
+}
+
+.connections-tabs button {
+    flex: 1;
+    padding: 12px 5px;
+    border: 1px solid #26324B;
+    border-radius: 12px;
+    background: #111A2D;
+    color: #AAB5CC;
+}
+
+.connections-tabs button.active {
+    background: #123B55;
+    color: #20D9F5;
+    border-color: #20D9F5;
+}
+
+.connections-content {
+    padding: 15px 18px;
+}
+
+.connections-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+.connections-section-heading h3 {
+    font-size: 16px;
+}
+
+.connections-section-heading span {
+    color: #20D9F5;
+    font-size: 12px;
+}
+
+.connections-empty,
+.connections-world-card {
+    padding: 25px 18px;
+    text-align: center;
+    background: #111A2D;
+    border: 1px solid #26324B;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.connections-empty > span,
+.world-icon {
+    font-size: 35px;
+}
+
+.connections-empty p {
+    color: #9BA7C0;
+    font-size: 13px;
+}
+
+.connections-world-card h3 {
+    margin-bottom: 8px;
+}
+
+.connections-world-card button {
+    background: linear-gradient(135deg, #20D9F5, #386BFF);
+    color: #07101F;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: bold;
+}
+
+.connections-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px;
+    background: #090D1C;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.connections-bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    color: #20D9F5;
+    font-size: 19px;
+}
+
+.connections-bottom-nav small {
+    font-size: 10px;
+   }
