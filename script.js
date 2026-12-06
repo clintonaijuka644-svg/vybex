@@ -2618,6 +2618,20 @@ commentControl.className = "video-comment-control";
 commentControl.appendChild(commentButton);
 
 card.appendChild(commentControl);
+           // VYBEX SAVE VIDEO BUTTON
+const saveButton = document.createElement("button");
+saveButton.type = "button";
+saveButton.className = "video-save-button";
+saveButton.textContent = "🔖 Save";
+
+saveButton.addEventListener("click", () => {
+    // Prevent video card click events
+    event.stopPropagation();
+});
+
+card.appendChild(saveButton);
+
+setupVybexSaveButton(video.id, saveButton);
 // VYBEX CREATOR PROFILE + FOLLOW
 const videoCreator = video.vybex_profiles || {};
 
@@ -3030,8 +3044,114 @@ async function loadVybexComments(videoId) {
     }
 }
 
-                     
+        
+/* =====================================
+   VYBEX SAVE VIDEO SYSTEM
+===================================== */
+
+async function setupVybexSaveButton(videoId, button) {
+
+    button.dataset.saved = "false";
+
+    // CHECK EXISTING SAVE STATUS
+    async function checkSavedStatus() {
+
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        const user = authData?.user;
+
+        if (!user) return;
+
+        const { data, error } = await supabaseClient
+            .from("vybex_saved_videos")
+            .select("id")
+            .eq("user_id", user.id)
+            .eq("video_id", videoId)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        button.dataset.saved = String(!!data);
+        button.textContent = data ? "🔖 Saved" : "🔖 Save";
+    }
+
+    try {
+        await checkSavedStatus();
+    } catch (error) {
+        console.error("VYBEX save status error:", error);
+    }
+
+    // SAVE OR REMOVE VIDEO
+    button.addEventListener("click", async (event) => {
+
+        event.stopPropagation();
+
+        if (button.disabled) return;
+
+        button.disabled = true;
+
+        try {
+
+            const { data: authData, error: authError } =
+                await supabaseClient.auth.getUser();
+
+            if (authError) throw authError;
+
+            const user = authData?.user;
+
+            if (!user) {
+                alert("Please sign in to save videos.");
+                return;
+            }
+
+            const saved = button.dataset.saved === "true";
+
+            if (saved) {
+
+                const { error } = await supabaseClient
+                    .from("vybex_saved_videos")
+                    .delete()
+                    .eq("user_id", user.id)
+                    .eq("video_id", videoId);
+
+                if (error) throw error;
+
+                button.dataset.saved = "false";
+                button.textContent = "🔖 Save";
+
+            } else {
+
+                const { error } = await supabaseClient
+                    .from("vybex_saved_videos")
+                    .insert({
+                        user_id: user.id,
+                        video_id: videoId
+                    });
+
+                if (error) throw error;
+
+                button.dataset.saved = "true";
+                button.textContent = "🔖 Saved";
+            }
+
+        } catch (error) {
+
+            console.error("VYBEX save error:", error);
+            alert("Could not save video: " + error.message);
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+    });
+           }
+   
 loadVybexCloudVideos();
+
 /* VYBEX SMART VIDEO PLAYBACK WITH SOUND MEMORY */
 
 let soundEnabled = localStorage.getItem("vybexSoundEnabled") === "true";
