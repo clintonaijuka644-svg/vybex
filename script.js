@@ -2607,16 +2607,17 @@ commentControl.className = "video-comment-control";
 commentControl.appendChild(commentButton);
 
 card.appendChild(commentControl);
-           // VYBEX CREATOR PROFILE + FOLLOW
-const creator = video.vybex_profiles || {};
+// VYBEX CREATOR PROFILE + FOLLOW
+const videoCreator = video.vybex_profiles || {};
 
 const creatorControl = document.createElement("div");
 creatorControl.className = "video-creator-control";
 
 const avatar = document.createElement("img");
 avatar.className = "video-creator-avatar";
-avatar.src = creator.avatar_url || "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
+avatar.src = videoCreator.avatar_url || "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
 avatar.alt = "Creator profile";
+
 avatar.onerror = () => {
     avatar.onerror = null;
     avatar.src = "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
@@ -2624,9 +2625,9 @@ avatar.onerror = () => {
 
 const creatorName = document.createElement("span");
 creatorName.className = "video-creator-name";
-creatorName.textContent = creator.username
-    ? "@" + creator.username
-    : creator.display_name || "VYBEX Creator";
+creatorName.textContent = videoCreator.username
+    ? "@" + videoCreator.username
+    : videoCreator.display_name || "VYBEX Creator";
 
 const followButton = document.createElement("button");
 followButton.type = "button";
@@ -2638,10 +2639,8 @@ creatorControl.appendChild(creatorName);
 creatorControl.appendChild(followButton);
 
 card.appendChild(creatorControl);
-           setupVybexFollowButton(video.owner_id, followButton);
-            homeFeed.appendChild(card);
-           
 
+setupVybexFollowButton(video.owner_id, followButton);
 // VYBEX DOUBLE-TAP TO LIKE
 const heart = document.createElement("div");
 heart.className = "vybex-double-heart";
