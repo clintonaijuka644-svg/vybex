@@ -2256,7 +2256,99 @@ async function loadVybexCloudProfile(user) {
 
        }
 
+/* =========================================
+   VYBEX FOLLOW SYSTEM
+========================================= */
 
+async function setupVybexFollowButton(creatorId, button) {
+
+    try {
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        const user = authData?.user;
+
+        if (!user) {
+            button.textContent = "+ Follow";
+            button.dataset.liked = "false";
+        } else if (user.id === creatorId) {
+            button.style.display = "none";
+            return;
+        } else {
+            const { data, error } = await supabaseClient
+                .from("vybex_follows")
+                .select("id")
+                .eq("follower_id", user.id)
+                .eq("following_id", creatorId)
+                .maybeSingle();
+
+            if (error) throw error;
+
+            button.dataset.following = String(!!data);
+            button.textContent = data ? "Following" : "+ Follow";
+        }
+
+        button.addEventListener("click", async () => {
+
+            if (button.disabled) return;
+
+            button.disabled = true;
+
+            try {
+                const { data: currentAuth } =
+                    await supabaseClient.auth.getUser();
+
+                const currentUser = currentAuth?.user;
+
+                if (!currentUser) {
+                    alert("Please sign in to follow creators.");
+                    return;
+                }
+
+                if (currentUser.id === creatorId) return;
+
+                const following = button.dataset.following === "true";
+
+                if (following) {
+                    const { error } = await supabaseClient
+                        .from("vybex_follows")
+                        .delete()
+                        .eq("follower_id", currentUser.id)
+                        .eq("following_id", creatorId);
+
+                    if (error) throw error;
+
+                    button.dataset.following = "false";
+                    button.textContent = "+ Follow";
+
+                } else {
+                    const { error } = await supabaseClient
+                        .from("vybex_follows")
+                        .insert({
+                            follower_id: currentUser.id,
+                            following_id: creatorId
+                        });
+
+                    if (error) throw error;
+
+                    button.dataset.following = "true";
+                    button.textContent = "Following";
+                }
+
+            } catch (error) {
+                console.error("VYBEX follow error:", error);
+                alert("Could not update follow status. Please try again.");
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+    } catch (error) {
+        console.error("VYBEX follow setup error:", error);
+    }
+}
 /* =========================================
    VYBEX LIKE SYSTEM
 ========================================= */
