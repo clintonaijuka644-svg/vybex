@@ -3775,3 +3775,43 @@ body.video-immersive .feed-tabs {
     flex-shrink: 0;
     box-sizing: border-box;
 }
+/* VYBEX VIDEO LIKE CONTROL */
+
+.video-like-control {
+    position: absolute;
+    right: 15px;
+    bottom: 145px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.video-like-button {
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 22px;
+    background: rgba(8, 11, 24, 0.78);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.video-like-button[data-liked="true"] {
+    color: #ff4d83;
+    border-color: #ff4d83;
+}
+
+.video-like-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.video-like-count {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-shadow: 0 1px 4px #000000;
+   }
