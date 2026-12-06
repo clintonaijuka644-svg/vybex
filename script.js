@@ -2515,7 +2515,37 @@ commentControl.className = "video-comment-control";
 commentControl.appendChild(commentButton);
 
 card.appendChild(commentControl);
-           
+           // VYBEX CREATOR PROFILE + FOLLOW
+const creator = video.vybex_profiles || {};
+
+const creatorControl = document.createElement("div");
+creatorControl.className = "video-creator-control";
+
+const avatar = document.createElement("img");
+avatar.className = "video-creator-avatar";
+avatar.src = creator.avatar_url || "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
+avatar.alt = "Creator profile";
+avatar.onerror = () => {
+    avatar.onerror = null;
+    avatar.src = "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
+};
+
+const creatorName = document.createElement("span");
+creatorName.className = "video-creator-name";
+creatorName.textContent = creator.username
+    ? "@" + creator.username
+    : creator.display_name || "VYBEX Creator";
+
+const followButton = document.createElement("button");
+followButton.type = "button";
+followButton.className = "video-follow-button";
+followButton.textContent = "+ Follow";
+
+creatorControl.appendChild(avatar);
+creatorControl.appendChild(creatorName);
+creatorControl.appendChild(followButton);
+
+card.appendChild(creatorControl);
             homeFeed.appendChild(card);
            
 
