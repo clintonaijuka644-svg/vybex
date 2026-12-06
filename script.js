@@ -2258,6 +2258,77 @@ async function loadVybexCloudProfile(user) {
 
        }
 
+
+/* =========================================
+   VYBEX LIKE SYSTEM
+========================================= */
+
+async function toggleVybexLike(videoId, button, countElement) {
+
+    if (button.disabled) return;
+
+    button.disabled = true;
+
+    try {
+
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        const user = authData?.user;
+
+        if (!user) {
+            alert("Please sign in to like videos.");
+            return;
+        }
+
+        const currentlyLiked = button.dataset.liked === "true";
+        let newCount = Number(countElement.textContent) || 0;
+
+        if (currentlyLiked) {
+
+            const { error } = await supabaseClient
+                .from("vybex_likes")
+                .delete()
+                .eq("video_id", videoId)
+                .eq("user_id", user.id);
+
+            if (error) throw error;
+
+            newCount = Math.max(0, newCount - 1);
+
+        } else {
+
+            const { error } = await supabaseClient
+                .from("vybex_likes")
+                .insert({
+                    video_id: videoId,
+                    user_id: user.id
+                });
+
+            if (error) throw error;
+
+            newCount += 1;
+        }
+
+        button.dataset.liked = String(!currentlyLiked);
+        button.textContent = currentlyLiked ? "♡ Like" : "♥ Liked";
+        countElement.textContent = String(newCount);
+
+    } catch (error) {
+
+        console.error("VYBEX like error:", error);
+        alert("Could not update your like. Please try again.");
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+}
+
+
 /* =========================================
    VYBEX CLOUD VIDEO FEED
 ========================================= */
@@ -2276,7 +2347,6 @@ async function loadVybexCloudVideos() {
 
         if (error) throw error;
 
-        // Clear old cards before loading fresh videos
         homeFeed.replaceChildren();
 
         if (!data || data.length === 0) {
@@ -2290,6 +2360,22 @@ async function loadVybexCloudVideos() {
             return;
         }
 
+        // Retrieve like counts and personal like status
+        const videoIds = data.map(video => video.id);
+
+        const { data: likeStats, error: statsError } =
+            await supabaseClient.rpc("get_video_like_stats", {
+                p_video_ids: videoIds
+            });
+
+        if (statsError) {
+            console.error("Like statistics error:", statsError);
+        }
+
+        const statsMap = new Map(
+            (likeStats || []).map(stat => [stat.video_id, stat])
+        );
+
         data.forEach(video => {
 
             if (!video.video_path) return;
@@ -2302,7 +2388,7 @@ async function loadVybexCloudVideos() {
             const card = document.createElement("article");
             card.className = "video-card";
 
-            // Video background
+            // Video player
             const background = document.createElement("div");
             background.className = "video-background";
 
@@ -2312,7 +2398,6 @@ async function loadVybexCloudVideos() {
             player.controls = true;
             player.playsInline = true;
             player.preload = "metadata";
-            player.setAttribute("playsinline", "");
 
             background.appendChild(player);
             card.appendChild(background);
@@ -2327,14 +2412,14 @@ async function loadVybexCloudVideos() {
                 card.appendChild(aiLabel);
             }
 
-            // Video information
+            // Video details
             const details = document.createElement("div");
             details.className = "video-details";
 
             const creator = document.createElement("div");
             creator.className = "creator-name";
             creator.textContent =
-                "@" + (video.username || "VYBEXCreator");
+                "@VYBEXCreator";
 
             const caption = document.createElement("p");
             caption.className = "video-caption";
@@ -2343,8 +2428,42 @@ async function loadVybexCloudVideos() {
 
             details.appendChild(creator);
             details.appendChild(caption);
-
             card.appendChild(details);
+
+            // Like information
+            const stat = statsMap.get(video.id);
+
+            const likeCount = document.createElement("span");
+            likeCount.className = "video-like-count";
+            likeCount.textContent = String(
+                Number(stat?.like_count) || 0
+            );
+
+            const likeButton = document.createElement("button");
+            likeButton.type = "button";
+            likeButton.className = "video-like-button";
+
+            const alreadyLiked = stat?.liked_by_me === true;
+
+            likeButton.dataset.liked = String(alreadyLiked);
+            likeButton.textContent = alreadyLiked
+                ? "♥ Liked"
+                : "♡ Like";
+
+            likeButton.addEventListener("click", () => {
+                toggleVybexLike(
+                    video.id,
+                    likeButton,
+                    likeCount
+                );
+            });
+
+            const likeControl = document.createElement("div");
+            likeControl.className = "video-like-control";
+
+            likeControl.appendChild(likeButton);
+            likeControl.appendChild(likeCount);
+            card.appendChild(likeControl);
 
             homeFeed.appendChild(card);
 
@@ -2355,24 +2474,9 @@ async function loadVybexCloudVideos() {
             homeFeed.querySelectorAll(".video-card").length
         );
 
-        // Refresh active video selection after loading
         if (typeof updateActiveVideo === "function") {
             requestAnimationFrame(updateActiveVideo);
         }
-
-    } catch (error) {
-
-        console.error("VYBEX cloud feed error:", error);
-
-    }
-
-}
-
-loadVybexCloudVideos();
-
-        });
-
-        console.log("VYBEX cloud videos loaded:", data.length);
 
     } catch (error) {
 
