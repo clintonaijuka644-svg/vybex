@@ -3465,3 +3465,71 @@ button {
 .connections-screen[style*="display: flex"] .connections-bottom-nav {
     display: flex;
 }
+/* =====================================
+   VYBEX PROFILE DISCOVERY SETTINGS
+===================================== */
+
+.profile-discovery-setting,
+.profile-field {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    background: #111A2D;
+    border: 1px solid #26324B;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.profile-discovery-setting .discovery-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.discovery-toggle input {
+    width: 18px;
+    height: 18px;
+    accent-color: #20D9F5;
+    flex-shrink: 0;
+}
+
+.profile-discovery-setting small {
+    display: block;
+    margin-top: 10px;
+    color: #9BA7C0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.profile-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-field input {
+    width: 100%;
+    padding: 12px 13px;
+    background: #080D1C;
+    border: 1px solid #34425F;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.profile-field input:focus {
+    border-color: #20D9F5;
+    box-shadow: 0 0 0 2px rgba(32, 217, 245, 0.12);
+}
+
+.profile-field input::placeholder {
+    color: #71809C;
+}
