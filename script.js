@@ -2399,8 +2399,43 @@ async function loadVybexCloudVideos() {
             player.playsInline = true;
             player.preload = "metadata";
 
-            background.appendChild(player);
-            card.appendChild(background);
+background.appendChild(player);
+card.appendChild(background);
+
+// VYBEX CUSTOM PLAY / PAUSE CONTROL
+const playButton = document.createElement("button");
+playButton.className = "vybex-play-button";
+playButton.type = "button";
+playButton.textContent = "▶";
+playButton.setAttribute("aria-label", "Play video");
+
+playButton.addEventListener("click", () => {
+
+    if (player.paused) {
+
+        player.play().catch(error => {
+            console.log("VYBEX playback:", error);
+        });
+
+    } else {
+
+        player.pause();
+
+    }
+
+});
+
+player.addEventListener("play", () => {
+    playButton.textContent = "Ⅱ";
+    playButton.setAttribute("aria-label", "Pause video");
+});
+
+player.addEventListener("pause", () => {
+    playButton.textContent = "▶";
+    playButton.setAttribute("aria-label", "Play video");
+});
+
+card.appendChild(playButton);
 
             // AI label
             if (video.source_type === "ai") {
