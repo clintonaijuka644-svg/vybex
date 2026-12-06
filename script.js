@@ -2207,9 +2207,7 @@ async function loadVybexCloudProfile(user) {
 
     try {
 
-        const { data, error } = await supabaseClient
-            .from("vybex_profiles")
-            .select("display_name, username, bio")
+        const { data, error } = await supabaseClient.select("*, vybex_profiles!vybex_videos_owner_id_fkey(username, display_name, avatar_url)")
             .eq("id", user.id)
             .maybeSingle();
 
