@@ -4027,4 +4027,47 @@ body.video-immersive .feed-tabs {
     background: linear-gradient(135deg, #20D9F5, #386BFF);
     color: #07101F;
     font-weight: bold;
+} 
+
+/* VYBEX CREATOR PROFILE */
+.video-creator-control {
+    position: absolute;
+    right: 12px;
+    bottom: 215px;
+    z-index: 7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: 72px;
+}
+
+.video-creator-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #20D9F5;
+    background: #17233D;
+}
+
+.video-creator-name {
+    max-width: 72px;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 4px #000;
+}
+
+.video-follow-button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #20D9F5, #386BFF);
+    color: #07101F;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
 }
