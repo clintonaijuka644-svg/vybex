@@ -2271,8 +2271,10 @@ async function setupVybexFollowButton(creatorId, button) {
         const user = authData?.user;
 
         if (!user) {
-            button.textContent = "+ Follow";
-            button.dataset.liked = "false";
+if (!user) {
+    button.textContent = "+ Follow";
+    button.dataset.following = "false";
+   }
         } else if (user.id === creatorId) {
             button.style.display = "none";
             return;
