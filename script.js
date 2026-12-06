@@ -201,6 +201,7 @@ function showConnectionTab(tab) {
             "active",
             button.dataset.connectionTab === tab
         );
+       console.log("Connections tabs found:", connectionTabButtons.length);
     });
 
 }
