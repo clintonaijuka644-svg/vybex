@@ -2466,6 +2466,46 @@ async function loadVybexCloudVideos() {
             card.appendChild(likeControl);
 
             homeFeed.appendChild(card);
+           
+// VYBEX DOUBLE-TAP TO LIKE
+const heart = document.createElement("div");
+heart.className = "vybex-double-heart";
+heart.textContent = "♥";
+card.appendChild(heart);
+
+let lastTapTime = 0;
+
+card.addEventListener("touchend", (event) => {
+
+    // Ignore taps on video controls and buttons
+    if (event.target.closest("button") ||
+        event.target.closest("video") ||
+        event.target.closest(".video-like-control")) {
+        return;
+    }
+
+    const now = Date.now();
+
+    if (now - lastTapTime < 320) {
+
+        lastTapTime = 0;
+
+        if (likeButton.dataset.liked !== "true") {
+            likeButton.click();
+        }
+
+        heart.classList.remove("show-heart");
+        void heart.offsetWidth;
+        heart.classList.add("show-heart");
+
+    } else {
+
+        lastTapTime = now;
+
+    }
+
+});
+           
 
         });
 
