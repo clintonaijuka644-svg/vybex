@@ -3845,3 +3845,40 @@ body.video-immersive .feed-tabs {
         transform: scale(1);
     }
    }
+/* VYBEX DOUBLE-TAP HEART */
+
+.vybex-double-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 20;
+    transform: translate(-50%, -50%) scale(0);
+    color: #ff4d83;
+    font-size: 95px;
+    pointer-events: none;
+    opacity: 0;
+    text-shadow: 0 5px 25px rgba(255, 77, 131, 0.45);
+}
+
+.vybex-double-heart.show-heart {
+    animation: vybexDoubleHeart 0.75s ease forwards;
+}
+
+@keyframes vybexDoubleHeart {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    35% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+    65% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
