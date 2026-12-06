@@ -430,6 +430,93 @@
 
 </section>
     
+<!-- =========================================
+     VYBEX CONNECTIONS
+========================================= -->
+
+<section id="vybex-connections-screen" class="connections-screen" style="display:none;">
+
+    <header class="connections-header">
+        <button id="connections-back" class="connections-back">←</button>
+
+        <div>
+            <h2>VYBEX <span>CONNECTIONS</span></h2>
+            <small>Friendships without borders</small>
+        </div>
+
+        <button class="connections-settings" id="connections-settings">⚙</button>
+    </header>
+
+    <div class="connections-welcome">
+        <span>GLOBAL COMMUNITY</span>
+        <h1>Meet the world.</h1>
+        <p>Discover people, explore cultures and build friendships across borders.</p>
+    </div>
+
+    <div class="connections-search">
+        <span>🔎</span>
+        <input type="search" id="connections-search-input"
+            placeholder="Search people, interests or countries">
+    </div>
+
+    <nav class="connections-tabs">
+        <button class="active" data-connection-tab="discover">Discover</button>
+        <button data-connection-tab="requests">Requests</button>
+        <button data-connection-tab="messages">Messages</button>
+    </nav>
+
+    <div id="connections-discover" class="connections-content">
+
+        <div class="connections-section-heading">
+            <h3>Discover people</h3>
+            <span>Worldwide 🌍</span>
+        </div>
+
+        <div id="connections-people-list" class="connections-people-list">
+            <div class="connections-empty">
+                <span>🌎</span>
+                <h3>Your global community awaits</h3>
+                <p>People who join VYBEX Connections will appear here.</p>
+            </div>
+        </div>
+
+        <div class="connections-section-heading">
+            <h3>Explore countries</h3>
+        </div>
+
+        <div class="connections-world-card">
+            <div class="world-icon">🌐</div>
+            <h3>Friendships have no borders.</h3>
+            <p>Discover people from different countries and cultures.</p>
+            <button id="connections-explore-world">
+                Explore the world →
+            </button>
+        </div>
+
+    </div>
+
+    <div id="connections-requests" class="connections-content" hidden>
+        <h3>Friend requests</h3>
+        <div id="connections-requests-list">
+            <p>No friendship requests yet.</p>
+        </div>
+    </div>
+
+    <div id="connections-messages" class="connections-content" hidden>
+        <h3>Your conversations</h3>
+        <div id="connections-messages-list">
+            <p>Your conversations will appear here.</p>
+        </div>
+    </div>
+
+    <div class="connections-bottom-nav">
+        <button data-connection-tab="discover">🌍<small>Discover</small></button>
+        <button data-connection-tab="requests">🤝<small>Requests</small></button>
+        <button data-connection-tab="messages">💬<small>Messages</small></button>
+    </div>
+
+    </section>
+                
 <!-- VYBEX STORY PLAYER -->
 <section class="story-player" id="story-player">
 
