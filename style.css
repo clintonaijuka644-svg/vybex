@@ -3456,3 +3456,12 @@ button {
     background: #26324B;
     color: #AAB5CC;
 }
+/* CONNECTIONS NAVIGATION VISIBILITY FIX */
+
+.connections-bottom-nav {
+    display: none;
+}
+
+.connections-screen[style*="display: flex"] .connections-bottom-nav {
+    display: flex;
+}
