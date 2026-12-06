@@ -820,6 +820,28 @@ function openProfileEditor() {
 
     profileBioInput.value =
         profileBioDisplay?.innerText.trim() || "";
+   if (profileCountryInput) {
+    profileCountryInput.value = "";
+}
+
+supabaseClient.auth.getUser().then(async ({ data: { user } }) => {
+
+    if (!user || !profileCountryInput) return;
+
+    const { data, error } = await supabaseClient
+        .from("vybex_profiles")
+        .select("country")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Could not load country:", error);
+        return;
+    }
+
+    profileCountryInput.value = data?.country || "";
+
+});
    const discoveryCheckbox = document.getElementById(
     "profile-discoverable"
 );
