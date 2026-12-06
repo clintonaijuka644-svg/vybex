@@ -2618,14 +2618,12 @@ commentControl.className = "video-comment-control";
 commentControl.appendChild(commentButton);
 
 card.appendChild(commentControl);
+
            // VYBEX SAVE VIDEO BUTTON
 const saveButton = document.createElement("button");
 saveButton.type = "button";
 saveButton.className = "video-save-button";
 saveButton.textContent = "🔖 Save";
-
-saveButton.addEventListener("click", () => {
-    // Prevent video card click events
     event.stopPropagation();
 });
 
