@@ -2395,7 +2395,7 @@ async function loadVybexCloudVideos() {
             const player = document.createElement("video");
             player.className = "feed-video";
             player.src = videoURL;
-            player.controls = true;
+            player.controls = false;
             player.playsInline = true;
             player.preload = "metadata";
 
