@@ -146,27 +146,22 @@ const connectionsBack = document.getElementById(
 );
 
 function openVybexConnections() {
-
     if (!connectionsScreen) {
-        console.error("Connections screen ID not found");
+        console.error("Connections screen not found");
         return;
     }
 
     connectionsScreen.style.display = "flex";
-    connectionsScreen.style.zIndex = "9999";
-
 }
 
 function closeVybexConnections() {
-
     if (!connectionsScreen) return;
 
     connectionsScreen.style.display = "none";
-
 }
 
 addListener(connectionsCard, "click", openVybexConnections);
-addListener(connectionsBack, "click", closeVybexConnections);
+addListener(connectionsBack, "click", closeVybexConnections););
 
 /* =====================================================
    4. FEED TABS
