@@ -2426,13 +2426,13 @@ playButton.addEventListener("click", () => {
 });
 
 player.addEventListener("play", () => {
-    playButton.textContent = "Ⅱ";
-    playButton.setAttribute("aria-label", "Pause video");
+    playButton.style.opacity = "0";
+    playButton.style.pointerEvents = "none";
 });
 
 player.addEventListener("pause", () => {
-    playButton.textContent = "▶";
-    playButton.setAttribute("aria-label", "Play video");
+    playButton.style.opacity = "1";
+    playButton.style.pointerEvents = "auto";
 });
 
 card.appendChild(playButton);
