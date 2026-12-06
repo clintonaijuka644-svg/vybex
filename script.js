@@ -2641,6 +2641,8 @@ creatorControl.appendChild(followButton);
 card.appendChild(creatorControl);
 
 setupVybexFollowButton(video.owner_id, followButton);
+           homeFeed.appendChild(card);
+           
 // VYBEX DOUBLE-TAP TO LIKE
 const heart = document.createElement("div");
 heart.className = "vybex-double-heart";
