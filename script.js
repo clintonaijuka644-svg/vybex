@@ -132,7 +132,6 @@ navItems.forEach(item => {
     });
 
 });
-
 /* VYBEX CONNECTIONS CARD */
 
 const connectionsCard = document.querySelector(
@@ -140,21 +139,37 @@ const connectionsCard = document.querySelector(
 );
 
 const connectionsScreen = document.getElementById(
-    "connections-screen"
+    "vybex-connections-screen"
+);
+
+const connectionsBack = document.getElementById(
+    "connections-back"
 );
 
 addListener(connectionsCard, "click", () => {
 
     if (!connectionsScreen) {
-        console.error("Connections screen not found");
+        console.error("VYBEX Connections screen not found");
         return;
     }
 
     if (exploreScreen) {
-        exploreScreen.classList.remove("active");
+        exploreScreen.style.display = "none";
     }
 
+    connectionsScreen.style.display = "flex";
     connectionsScreen.classList.add("active");
+
+});
+
+addListener(connectionsBack, "click", () => {
+
+    connectionsScreen.style.display = "none";
+    connectionsScreen.classList.remove("active");
+
+    if (exploreScreen) {
+        exploreScreen.style.display = "block";
+    }
 
 });
 /* =====================================================
