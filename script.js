@@ -153,7 +153,7 @@ function openVybexConnections() {
 
     connectionsScreen.style.display = "flex";
 }
-
+loadConnectionMembers();
 function closeVybexConnections() {
     if (!connectionsScreen) return;
 
