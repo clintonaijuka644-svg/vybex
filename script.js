@@ -885,7 +885,8 @@ addListener(saveProfileButton, "click", async () => {
         .replace(/\s+/g, "") || "";
 
     const bio = profileBioInput?.value.trim() || "";
-
+const discoverable =
+    document.getElementById("profile-discoverable")?.checked || false;
     if (!name || !username) {
         alert("Please enter your name and username.");
         return;
@@ -909,7 +910,8 @@ addListener(saveProfileButton, "click", async () => {
                     display_name: name,
                     username: username,
                     bio: bio,
-                    updated_at: new Date().toISOString()
+is_discoverable: discoverable,
+updated_at: new Date().toISOString()
                 }, { onConflict: "id" });
 
             if (saveError) throw saveError;
