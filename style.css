@@ -3913,3 +3913,118 @@ body.video-immersive .feed-tabs {
     opacity: 1;
     pointer-events: auto;
 }
+/* VYBEX COMMENTS BUTTON */
+
+.video-comment-control {
+    position: absolute;
+    right: 15px;
+    bottom: 85px;
+    z-index: 6;
+}
+
+.video-comment-button {
+    padding: 10px 14px;
+    border: 1px solid #34425F;
+    border-radius: 22px;
+    background: rgba(8, 11, 24, 0.85);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* VYBEX COMMENTS PANEL */
+
+.vybex-comments-panel {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 100%);
+    width: 100%;
+    max-width: 600px;
+    height: 65%;
+    background: #10182B;
+    border: 1px solid #263754;
+    border-radius: 22px 22px 0 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+.vybex-comments-panel.open {
+    transform: translate(-50%, 0);
+}
+
+.comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.comments-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+}
+
+.comments-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+    color: #DCE6F7;
+}
+
+.vybex-comment-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #19243A;
+    border-radius: 12px;
+}
+
+.vybex-comment-item strong {
+    color: #20D9F5;
+    font-size: 13px;
+}
+
+.vybex-comment-item p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.vybex-comment-item button {
+    background: none;
+    border: none;
+    color: #FF6B8A;
+    cursor: pointer;
+}
+
+.comments-form {
+    display: flex;
+    gap: 8px;
+    padding-top: 12px;
+}
+
+.comments-form textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    height: 45px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #080D1C;
+    border: 1px solid #34425F;
+    color: white;
+}
+
+.comments-form button {
+    border: none;
+    border-radius: 10px;
+    padding: 0 16px;
+    background: linear-gradient(135deg, #20D9F5, #386BFF);
+    color: #07101F;
+    font-weight: bold;
+}
