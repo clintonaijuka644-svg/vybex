@@ -820,6 +820,32 @@ function openProfileEditor() {
 
     profileBioInput.value =
         profileBioDisplay?.innerText.trim() || "";
+   const discoveryCheckbox = document.getElementById(
+    "profile-discoverable"
+);
+
+if (discoveryCheckbox) {
+    discoveryCheckbox.checked = false;
+
+    supabaseClient.auth.getUser().then(async ({ data: { user } }) => {
+
+        if (!user) return;
+
+        const { data, error } = await supabaseClient
+            .from("vybex_profiles")
+            .select("is_discoverable")
+            .eq("id", user.id)
+            .maybeSingle();
+
+        if (error) {
+            console.error("Could not load discovery preference:", error);
+            return;
+        }
+
+        discoveryCheckbox.checked = data?.is_discoverable === true;
+
+    });
+}
 
     activateScreen(editProfileScreen);
 
