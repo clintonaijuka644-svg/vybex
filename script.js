@@ -703,47 +703,68 @@ document.addEventListener("click", event => {
     }
 
     // CLOSE CREATION MENU
-    else if (target.closest("#close-creation")) {
 
+/* =====================================================
+   14. VYBEX UPLOAD STUDIO
+===================================================== */
+
+const uploadStudioScreen = document.getElementById("upload-studio");
+const uploadFileInput = document.getElementById("vybex-video-file");
+const uploadPreview = document.getElementById("upload-video-preview");
+const uploadPlaceholder = document.getElementById("upload-placeholder");
+const uploadStatus = document.getElementById("upload-status");
+const uploadCaption = document.getElementById("upload-caption");
+const publishVideoButton = document.getElementById("publish-video");
+
+let vybexUploadPreviewURL = null;
+let selectedVybexVideo = null;
+
+// CREATE STUDIO CLICK HANDLER
+document.addEventListener("click", event => {
+
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    if (target.closest('[data-create="camera"]')) {
+        deactivateScreen(createScreen);
+        activateScreen(cameraStudio);
+        startVybexCamera();
+    }
+
+    else if (target.closest("#camera-back")) {
+        stopVybexCamera();
+        deactivateScreen(cameraStudio);
+        activateScreen(createScreen);
+    }
+
+    else if (target.closest("#close-creation")) {
         stopVybexCamera();
         deactivateScreen(createScreen);
         showPage("home");
-
     }
 
-    // VIDEO EDITOR
     else if (target.closest('[data-create="editor"]')) {
-
         alert("VYBEX Video Editor is coming next!");
-
     }
 
-    // OPEN UPLOAD STUDIO
     else if (target.closest('[data-create="upload"]')) {
-
         deactivateScreen(createScreen);
         activateScreen(uploadStudioScreen);
-
     }
 
-    // RETURN FROM UPLOAD
     else if (target.closest("#upload-back")) {
-
         deactivateScreen(uploadStudioScreen);
         activateScreen(createScreen);
-
     }
 
-    // OPEN PHONE GALLERY
     else if (target.closest("#choose-video")) {
-
         uploadFileInput.click();
-
     }
 
 });
 
-// SELECTED VIDEO PREVIEW
+// SELECT VIDEO
 uploadFileInput.addEventListener("change", () => {
 
     const file = uploadFileInput.files[0];
@@ -751,33 +772,137 @@ uploadFileInput.addEventListener("change", () => {
     if (!file) return;
 
     if (!file.type.startsWith("video/")) {
-
         uploadStatus.textContent = "Please select a valid video.";
-        uploadFileInput.value = "";
         return;
-
     }
 
-    // Release previous preview URL
+    // Supabase bucket limit: 50 MB
+    if (file.size > 50 * 1024 * 1024) {
+        uploadStatus.textContent = "Video exceeds the 50 MB limit.";
+        uploadFileInput.value = "";
+        return;
+    }
+
     if (vybexUploadPreviewURL) {
         URL.revokeObjectURL(vybexUploadPreviewURL);
     }
+
+    selectedVybexVideo = file;
 
     vybexUploadPreviewURL = URL.createObjectURL(file);
 
     uploadPreview.src = vybexUploadPreviewURL;
     uploadPreview.style.display = "block";
-
     uploadPlaceholder.style.display = "none";
 
-    uploadStatus.textContent =
-        "Video selected: " + file.name;
+    publishVideoButton.disabled = false;
 
-    console.log("VYBEX VIDEO SELECTED:", {
-        name: file.name,
-        size: file.size,
-        type: file.type
-    });
+    uploadStatus.textContent =
+        "Video ready: " + file.name;
+
+});
+
+// PUBLISH VIDEO TO SUPABASE
+publishVideoButton.addEventListener("click", async () => {
+
+    if (!selectedVybexVideo) {
+        uploadStatus.textContent = "Choose a video first.";
+        return;
+    }
+
+    publishVideoButton.disabled = true;
+
+    let uploadedPath = null;
+
+    try {
+
+        uploadStatus.textContent = "Checking your account...";
+
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        const user = authData.user;
+
+        if (!user) {
+            throw new Error("Please sign in before publishing.");
+        }
+
+        const file = selectedVybexVideo;
+
+        const extension =
+            file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "mp4";
+
+        const filePath =
+            user.id + "/" + Date.now() + "." + extension;
+
+        uploadStatus.textContent = "Uploading video to VYBEX cloud...";
+
+        const { error: storageError } =
+            await supabaseClient.storage
+                .from("vybex-videos")
+                .upload(filePath, file, {
+                    cacheControl: "3600",
+                    upsert: false,
+                    contentType: file.type
+                });
+
+        if (storageError) throw storageError;
+
+        uploadedPath = filePath;
+
+        uploadStatus.textContent = "Saving video information...";
+
+        const { error: databaseError } =
+            await supabaseClient
+                .from("vybex_videos")
+                .insert({
+                    owner_id: user.id,
+                    caption: uploadCaption.value.trim(),
+                    video_path: filePath,
+                    source_type: "user",
+                    status: "published"
+                });
+
+        if (databaseError) throw databaseError;
+
+        uploadStatus.textContent =
+            "🎉 Video successfully published to VYBEX!";
+
+        selectedVybexVideo = null;
+        uploadFileInput.value = "";
+        uploadCaption.value = "";
+
+        publishVideoButton.disabled = true;
+
+        // Refresh Home feed if its loader is available
+        if (typeof loadVybexCloudVideos === "function") {
+            await loadVybexCloudVideos();
+        }
+
+    } catch (error) {
+
+        console.error("VYBEX PUBLISH ERROR:", error);
+
+        // Remove uploaded file if database insertion failed
+        if (uploadedPath) {
+            const { error: cleanupError } =
+                await supabaseClient.storage
+                    .from("vybex-videos")
+                    .remove([uploadedPath]);
+
+            if (cleanupError) {
+                console.error("Upload cleanup error:", cleanupError);
+            }
+        }
+
+        uploadStatus.textContent =
+            "Publishing failed: " + error.message;
+
+        publishVideoButton.disabled = false;
+
+    }
 
 });
 
