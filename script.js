@@ -2710,6 +2710,11 @@ feedbackOptions.forEach(option => {
 });
 
 // card.appendChild(radarFeedback);
+           console.log("RADAR BUTTONS CREATED:", {
+    videoId: video.id,
+    buttons: radarFeedback.children.length,
+    card: card
+});
            
            homeFeed.appendChild(card);
            const videoElement = card.querySelector("video");
