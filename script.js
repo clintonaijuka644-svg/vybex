@@ -2882,6 +2882,7 @@ function setupVybexRadarImpression(videoId, card, viewerId) {
    VYBEX RADAR: WATCH TRACKING
 ========================================= */
 
+
 function setupVybexRadarWatchTracking(videoId, videoElement, viewerId) {
 
     if (!videoId || !videoElement || !viewerId) return;
@@ -2889,36 +2890,7 @@ function setupVybexRadarWatchTracking(videoId, videoElement, viewerId) {
     let startTime = null;
     let totalWatchTime = 0;
     let isWatching = false;
-    let saved = false;
-
-    async function saveWatchEvent(completed, skipped) {
-
-        if (saved || totalWatchTime <= 0) return;
-
-        saved = true;
-
-        const { error } = await supabaseClient
-            .from("vybex_video_watch_events")
-            .insert({
-                video_id: videoId,
-                viewer_id: viewerId,
-                watch_duration_ms: totalWatchTime,
-                completed: completed,
-                skipped: skipped
-            });
-
-        if (error) {
-            saved = false;
-            console.error("VYBEX Radar watch error:", error);
-        } else {
-            console.log("VYBEX RADAR WATCH:", {
-                videoId,
-                duration: totalWatchTime,
-                completed,
-                skipped
-            });
-        }
-    }
+    let isSaving = false;
 
     function stopWatching() {
         if (!isWatching) return;
@@ -2928,15 +2900,59 @@ function setupVybexRadarWatchTracking(videoId, videoElement, viewerId) {
         isWatching = false;
     }
 
-    videoElement.addEventListener("playing", () => {
-        if (!isWatching) {
-            startTime = Date.now();
-            isWatching = true;
+    async function saveWatchEvent(completed, skipped) {
+
+        if (isSaving || totalWatchTime <= 0) return;
+
+        isSaving = true;
+
+        const duration = totalWatchTime;
+        totalWatchTime = 0;
+
+        try {
+
+            const { error } = await supabaseClient
+                .from("vybex_video_watch_events")
+                .insert({
+                    video_id: videoId,
+                    viewer_id: viewerId,
+                    watch_duration_ms: duration,
+                    completed: completed,
+                    skipped: skipped
+                });
+
+            if (error) throw error;
+
+            console.log("VYBEX RADAR WATCH:", {
+                videoId,
+                duration,
+                completed,
+                skipped
+            });
+
+        } catch (error) {
+
+            totalWatchTime += duration;
+
+            console.error("VYBEX Radar watch error:", error);
+
+        } finally {
+            isSaving = false;
         }
-    });
+    }
+
+    function startWatching() {
+        if (isWatching) return;
+
+        startTime = Date.now();
+        isWatching = true;
+    }
+
+    videoElement.addEventListener("playing", startWatching);
 
     videoElement.addEventListener("pause", () => {
         stopWatching();
+        saveWatchEvent(false, false);
     });
 
     videoElement.addEventListener("ended", () => {
@@ -2944,37 +2960,18 @@ function setupVybexRadarWatchTracking(videoId, videoElement, viewerId) {
         saveWatchEvent(true, false);
     });
 
+    videoElement.addEventListener("waiting", stopWatching);
+    videoElement.addEventListener("stalled", stopWatching);
+
     videoElement.addEventListener("seeking", stopWatching);
 
     videoElement.addEventListener("seeked", () => {
-        if (!videoElement.paused && !isWatching) {
-            startTime = Date.now();
-            isWatching = true;
+        if (!videoElement.paused && !videoElement.ended) {
+            startWatching();
         }
     });
+}
 
-    videoElement.addEventListener("timeupdate", () => {
-        if (videoElement.currentTime < 1) return;
-
-        if (
-            videoElement.duration &&
-            videoElement.currentTime < videoElement.duration - 1
-        ) {
-            return;
-        }
-
-        stopWatching();
-        saveWatchEvent(true, false);
-    });
-
-    videoElement.addEventListener("pause", () => {
-        stopWatching();
-
-        if (!videoElement.ended) {
-            saveWatchEvent(false, true);
-        }
-    });
-    }
 
 /* =========================================
    VYBEX RADAR: VIEWER FEEDBACK
