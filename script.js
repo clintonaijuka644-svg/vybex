@@ -2837,6 +2837,8 @@ async function openVybexComments(videoId) {
 
     panel.dataset.videoId = videoId;
     panel.classList.add("open");
+   console.log("VYBEX PANEL OPEN:", panel);
+console.log("PANEL CLASSES:", panel.className);
 
     await loadVybexComments(videoId);
 }
