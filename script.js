@@ -752,6 +752,16 @@ uploadFileInput.addEventListener("change", () => {
     vybexUploadPreviewURL = URL.createObjectURL(file);
 
     uploadPreview.src = vybexUploadPreviewURL;
+   console.log("Selected video:", selectedVybexVideo);
+console.log("Preview URL:", uploadPreview.src);
+
+uploadPreview.addEventListener("loadeddata", () => {
+    console.log("VYBEX preview data loaded successfully.");
+});
+
+uploadPreview.addEventListener("error", () => {
+    console.error("VYBEX video loading failed:", uploadPreview.error);
+});
 uploadPreview.style.display = "block";
 
 uploadPreview.load();
