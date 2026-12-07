@@ -668,55 +668,115 @@ function stopVybexCamera() {
    14. CREATE STUDIO INTERACTIONS
 ===================================================== */
 
+const uploadStudioScreen = document.getElementById("upload-studio");
+const uploadFileInput = document.getElementById("vybex-video-file");
+const uploadPreview = document.getElementById("upload-video-preview");
+const uploadPlaceholder = document.getElementById("upload-placeholder");
+const uploadStatus = document.getElementById("upload-status");
+
+let vybexUploadPreviewURL = null;
+
+// CREATE STUDIO CLICK HANDLER
 document.addEventListener("click", event => {
 
     const target = event.target;
 
     if (!(target instanceof Element)) return;
 
-    // Open camera
+    // OPEN CAMERA
     if (target.closest('[data-create="camera"]')) {
 
         deactivateScreen(createScreen);
         activateScreen(cameraStudio);
-
         startVybexCamera();
 
     }
 
-    // Return from camera
+    // RETURN FROM CAMERA
     else if (target.closest("#camera-back")) {
 
         stopVybexCamera();
-
         deactivateScreen(cameraStudio);
         activateScreen(createScreen);
 
     }
 
-    // Close creation menu
+    // CLOSE CREATION MENU
     else if (target.closest("#close-creation")) {
 
         stopVybexCamera();
-
         deactivateScreen(createScreen);
         showPage("home");
 
     }
 
-    // Video editor
+    // VIDEO EDITOR
     else if (target.closest('[data-create="editor"]')) {
 
         alert("VYBEX Video Editor is coming next!");
 
     }
 
-    // Upload
+    // OPEN UPLOAD STUDIO
     else if (target.closest('[data-create="upload"]')) {
 
-        alert("VYBEX Upload Studio is coming soon!");
+        deactivateScreen(createScreen);
+        activateScreen(uploadStudioScreen);
 
     }
+
+    // RETURN FROM UPLOAD
+    else if (target.closest("#upload-back")) {
+
+        deactivateScreen(uploadStudioScreen);
+        activateScreen(createScreen);
+
+    }
+
+    // OPEN PHONE GALLERY
+    else if (target.closest("#choose-video")) {
+
+        uploadFileInput.click();
+
+    }
+
+});
+
+// SELECTED VIDEO PREVIEW
+uploadFileInput.addEventListener("change", () => {
+
+    const file = uploadFileInput.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("video/")) {
+
+        uploadStatus.textContent = "Please select a valid video.";
+        uploadFileInput.value = "";
+        return;
+
+    }
+
+    // Release previous preview URL
+    if (vybexUploadPreviewURL) {
+        URL.revokeObjectURL(vybexUploadPreviewURL);
+    }
+
+    vybexUploadPreviewURL = URL.createObjectURL(file);
+
+    uploadPreview.src = vybexUploadPreviewURL;
+    uploadPreview.style.display = "block";
+
+    uploadPlaceholder.style.display = "none";
+
+    uploadStatus.textContent =
+        "Video selected: " + file.name;
+
+    console.log("VYBEX VIDEO SELECTED:", {
+        name: file.name,
+        size: file.size,
+        type: file.type
+    });
 
 });
 
