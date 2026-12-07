@@ -774,58 +774,6 @@ uploadFileInput.addEventListener("change", () => {
     };
 });
 
-
-    // Supabase bucket limit: 50 MB
-    if (file.size > 50 * 1024 * 1024) {
-        uploadStatus.textContent = "Video exceeds the 50 MB limit.";
-        uploadFileInput.value = "";
-        return;
-    }
-
-    if (vybexUploadPreviewURL) {
-        URL.revokeObjectURL(vybexUploadPreviewURL);
-    }
-
-    selectedVybexVideo = file;
-
-    vybexUploadPreviewURL = URL.createObjectURL(file);
-
-    uploadPreview.src = vybexUploadPreviewURL;
-   console.log("Selected video:", selectedVybexVideo);
-console.log("Preview URL:", uploadPreview.src);
-
-uploadPreview.addEventListener("loadeddata", () => {
-    console.log("VYBEX preview data loaded successfully.");
-});
-
-uploadPreview.addEventListener("error", () => {
-    console.error("VYBEX video loading failed:", uploadPreview.error);
-});
-uploadPreview.style.display = "block";
-
-uploadPreview.load();
-
-uploadPreview.onloadedmetadata = () => {
-    console.log("VYBEX upload preview loaded:", {
-        duration: uploadPreview.duration,
-        width: uploadPreview.videoWidth,
-        height: uploadPreview.videoHeight
-    });
-};
-
-uploadPreview.onerror = () => {
-    uploadStatus.textContent = "Preview error. Please choose another video.";
-    console.error("VYBEX preview error:", uploadPreview.error);
-};
-    uploadPlaceholder.style.display = "none";
-
-    publishVideoButton.disabled = false;
-
-    uploadStatus.textContent =
-        "Video ready: " + file.name;
-
-});
-
 // PUBLISH VIDEO TO SUPABASE
 publishVideoButton.addEventListener("click", async () => {
 
@@ -893,12 +841,23 @@ publishVideoButton.addEventListener("click", async () => {
 
         uploadStatus.textContent =
             "🎉 Video successfully published to VYBEX!";
+selectedVybexVideo = null;
+uploadFileInput.value = "";
+uploadCaption.value = "";
 
-        selectedVybexVideo = null;
-        uploadFileInput.value = "";
-        uploadCaption.value = "";
+uploadPreview.pause();
+uploadPreview.removeAttribute("src");
+uploadPreview.load();
 
-        publishVideoButton.disabled = true;
+uploadPreview.style.display = "none";
+uploadPlaceholder.style.display = "flex";
+
+if (vybexUploadPreviewURL) {
+    URL.revokeObjectURL(vybexUploadPreviewURL);
+    vybexUploadPreviewURL = null;
+}
+
+publishVideoButton.disabled = true;
 
         // Refresh Home feed if its loader is available
         if (typeof loadVybexCloudVideos === "function") {
