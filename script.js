@@ -3922,9 +3922,39 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
 
             const { data, error } = await query;
 
-            if (error) throw error;
+if (error) throw error;
 
-            videoGrid.replaceChildren();
+// VYBEX RADAR RANKING
+const { data: radarRankings, error: radarError } =
+    await supabaseClient.rpc("vybex_radar_rank");
+
+if (radarError) {
+    console.error("VYBEX Explore Radar error:", radarError);
+} else if (radarRankings?.length) {
+
+    const radarOrder = new Map(
+        radarRankings.map((item, index) => [
+            item.video_id,
+            index
+        ])
+    );
+
+    data.sort((a, b) => {
+        const rankA = radarOrder.has(a.id)
+            ? radarOrder.get(a.id)
+            : Infinity;
+
+        const rankB = radarOrder.has(b.id)
+            ? radarOrder.get(b.id)
+            : Infinity;
+
+        return rankA - rankB;
+    });
+
+    console.log("VYBEX EXPLORE RADAR ORDER:", radarRankings);
+}
+
+videoGrid.replaceChildren();
 
             if (!data || data.length === 0) {
                 const empty = document.createElement("p");
