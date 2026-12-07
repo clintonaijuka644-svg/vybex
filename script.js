@@ -2678,6 +2678,13 @@ card.appendChild(creatorControl);
 
 setupVybexFollowButton(video.owner_id, followButton);
            homeFeed.appendChild(card);
+           const videoElement = card.querySelector("video");
+
+setupVybexRadarWatchTracking(
+    video.id,
+    videoElement,
+    radarViewerId
+);
            console.log("VYBEX FOLLOW CHECK:", {
     creatorId: video.owner_id,
     button: followButton
