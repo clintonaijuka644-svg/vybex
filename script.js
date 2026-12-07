@@ -2915,7 +2915,67 @@ function setupVybexRadarWatchTracking(videoId, videoElement, viewerId) {
     });
     }
 
+/* =========================================
+   VYBEX RADAR: VIEWER FEEDBACK
+========================================= */
 
+async function submitVybexRadarFeedback(videoId, feedback, button) {
+
+    if (!videoId || !feedback) return;
+
+    const validFeedback = [
+        "interested",
+        "not_interested",
+        "not_relevant"
+    ];
+
+    if (!validFeedback.includes(feedback)) return;
+
+    if (button) button.disabled = true;
+
+    try {
+
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        const user = authData?.user;
+
+        if (!user) {
+            alert("Please sign in to give feedback.");
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from("vybex_radar_feedback")
+            .insert({
+                video_id: videoId,
+                viewer_id: user.id,
+                feedback: feedback
+            });
+
+        if (error) throw error;
+
+        console.log("VYBEX RADAR FEEDBACK:", {
+            videoId,
+            feedback
+        });
+
+        if (button) {
+            button.textContent = "✓ Submitted";
+        }
+
+    } catch (error) {
+
+        console.error("VYBEX Radar feedback error:", error);
+        alert("Feedback could not be submitted. Please try again.");
+
+    } finally {
+
+        if (button) button.disabled = false;
+    }
+}
 /* =========================================
    VYBEX COMMENTS SYSTEM
 ========================================= */
