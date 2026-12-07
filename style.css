@@ -4189,3 +4189,40 @@ body.video-immersive .feed-tabs {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+   /* =========================================
+   VYBEX RADAR FEEDBACK
+========================================= */
+
+.vybex-radar-feedback {
+    position: absolute;
+    right: 15px;
+    bottom: 180px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.vybex-radar-feedback-button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    background: rgba(15,23,42,0.9);
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vybex-radar-feedback-button:active {
+    transform: scale(0.9);
+}
+
+.video-card {
+    position: relative;
+}
