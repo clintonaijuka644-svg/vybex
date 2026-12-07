@@ -4130,40 +4130,10 @@ body.video-immersive .feed-tabs {
 .vybex-reply-area button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-   }
-/* =================================
+}/* =================================
    VYBEX SAVE VIDEO BUTTON
 ================================= */
 
-.video-save-button {
-    padding: 8px 13px;
-    margin: 8px 0;
-    border: 1px solid #354568;
-    border-radius: 8px;
-    background: #17233d;
-    color: #ffffff;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.video-save-button:hover {
-    background: #263b61;
-}
-
-.video-save-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-.video-save-button {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: relative !important;
-    z-index: 9999 !important;
-    width: auto !important;
-    min-height: 38px;
-}
-/* VYBEX SAVE VIDEO CONTROL */
 .video-save-control {
     position: absolute;
     right: 15px;
@@ -4176,33 +4146,26 @@ body.video-immersive .feed-tabs {
 }
 
 .video-save-button {
-    display: block;
-    width: 72px;
-    padding: 10px 4px;
-    margin: 0;
-    border: 1px solid #34425F;
-    border-radius: 22px;
-    background: rgba(8, 11, 24, 0.9);
-    color: white;
-    font-size: 12px;
-}
-
-.video-save-button {
     display: inline-flex;
-    padding: 10px 14px;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    min-height: 38px;
+    padding: 10px 4px;
     margin: 0;
     border: 1px solid #34425F;
     border-radius: 22px;
     background: rgba(8, 11, 24, 0.95);
     color: white;
-    font-size: 13px;
+    font-size: 12px;
     cursor: pointer;
 }
 
-.video-save-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    margin: 6px 0;
+.video-save-button:hover {
+    background: #263b61;
+}
+
+.video-save-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
