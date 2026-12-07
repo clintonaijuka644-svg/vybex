@@ -665,46 +665,6 @@ function stopVybexCamera() {
 
 
 /* =====================================================
-   14. CREATE STUDIO INTERACTIONS
-===================================================== */
-
-const uploadStudioScreen = document.getElementById("upload-studio");
-console.log("VYBEX UPLOAD SCREEN:", uploadStudioScreen);
-const uploadFileInput = document.getElementById("vybex-video-file");
-const uploadPreview = document.getElementById("upload-video-preview");
-const uploadPlaceholder = document.getElementById("upload-placeholder");
-const uploadStatus = document.getElementById("upload-status");
-
-let vybexUploadPreviewURL = null;
-
-// CREATE STUDIO CLICK HANDLER
-document.addEventListener("click", event => {
-
-    const target = event.target;
-
-    if (!(target instanceof Element)) return;
-
-    // OPEN CAMERA
-    if (target.closest('[data-create="camera"]')) {
-
-        deactivateScreen(createScreen);
-        activateScreen(cameraStudio);
-        startVybexCamera();
-
-    }
-
-    // RETURN FROM CAMERA
-    else if (target.closest("#camera-back")) {
-
-        stopVybexCamera();
-        deactivateScreen(cameraStudio);
-        activateScreen(createScreen);
-
-    }
-
-    // CLOSE CREATION MENU
-
-/* =====================================================
    14. VYBEX UPLOAD STUDIO
 ===================================================== */
 
