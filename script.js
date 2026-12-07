@@ -2610,7 +2610,9 @@ likeButton.title = "Like";
 const commentButton = document.createElement("button");
 commentButton.type = "button";
 commentButton.className = "video-comment-button";
-commentButton.innerHTML = "💬 <span>Comments</span>";
+commentButton.textContent = "💬";
+commentButton.setAttribute("aria-label", "View comments");
+commentButton.title = "Comments";
 
 commentButton.addEventListener("click", () => {
     openVybexComments(video.id);
