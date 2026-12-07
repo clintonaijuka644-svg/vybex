@@ -2518,10 +2518,12 @@ playButton.addEventListener("click", () => {
 
     if (player.paused) {
 
-        player.play().catch(error => {
-            console.log("VYBEX playback:", error);
-        });
-
+        player.play().then(() => {
+    console.log("VYBEX VIDEO PLAYING");
+}).catch(error => {
+    console.error("VYBEX PLAYBACK ERROR:", error.name, error.message);
+    alert("Playback error: " + error.message);
+});
     } else {
 
         player.pause();
