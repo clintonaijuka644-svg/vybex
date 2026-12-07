@@ -3910,7 +3910,7 @@ body.video-immersive .feed-tabs {
     opacity: 1;
     pointer-events: auto;
 }
-/* VYBEX COMMENTS BUTTON */
+/* VYBEX COMMENTS CONTROL */
 
 .video-comment-control {
     position: absolute;
@@ -3920,13 +3920,37 @@ body.video-immersive .feed-tabs {
 }
 
 .video-comment-button {
-    padding: 10px 14px;
-    border: 1px solid #34425F;
-    border-radius: 22px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(180, 92, 255, 0.45);
+    border-radius: 50%;
     background: rgba(8, 11, 24, 0.85);
-    color: white;
-    font-size: 13px;
+    color: #b45cff;
+    font-size: 24px;
     cursor: pointer;
+    text-shadow: 0 0 8px #b45cff;
+    box-shadow: 0 0 8px rgba(180, 92, 255, 0.35);
+    transition: all 0.25s ease;
+}
+
+.video-comment-button:hover {
+    background: rgba(125, 45, 220, 0.2);
+    box-shadow: 0 0 10px rgba(180, 92, 255, 0.7),
+                0 0 20px rgba(139, 53, 255, 0.35);
+    transform: scale(1.06);
+}
+
+.video-comment-button:active {
+    transform: scale(0.88);
+}
+
+.video-comment-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 /* VYBEX COMMENTS PANEL */
