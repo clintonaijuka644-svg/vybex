@@ -3775,7 +3775,6 @@ body.video-immersive .feed-tabs {
     flex: 0 0 100%;
     flex-shrink: 0;
     box-sizing: border-box;
-}
 /* VYBEX VIDEO LIKE CONTROL */
 
 .video-like-control {
@@ -3790,19 +3789,34 @@ body.video-immersive .feed-tabs {
 }
 
 .video-like-button {
-    padding: 10px 14px;
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 22px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 50%;
     background: rgba(8, 11, 24, 0.78);
     color: #ffffff;
-    font-size: 14px;
+    font-size: 27px;
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
 .video-like-button[data-liked="true"] {
-    color: #ff4d83;
-    border-color: #ff4d83;
+    color: #b45cff;
+    border-color: #b45cff;
+    background: rgba(125, 45, 220, 0.18);
+    text-shadow: 0 0 8px #b45cff,
+                 0 0 18px #8b35ff;
+    box-shadow: 0 0 8px rgba(180, 92, 255, 0.65),
+                0 0 20px rgba(139, 53, 255, 0.35);
+}
+
+.video-like-button:active {
+    transform: scale(0.88);
 }
 
 .video-like-button:disabled {
@@ -3810,42 +3824,24 @@ body.video-immersive .feed-tabs {
     cursor: wait;
 }
 
+.video-like-button[data-liked="true"] {
+    animation: vybexHeartPop 0.35s ease;
+}
+
 .video-like-count {
     color: #ffffff;
     font-size: 12px;
     font-weight: 700;
     text-shadow: 0 1px 4px #000000;
-   }
-/* VYBEX LIKE ANIMATION */
-
-.video-like-button {
-    transition: transform 0.2s ease,
-                background 0.2s ease,
-                color 0.2s ease;
-}
-
-.video-like-button:active {
-    transform: scale(0.88);
-}
-
-.video-like-button[data-liked="true"] {
-    animation: vybexHeartPop 0.35s ease;
 }
 
 @keyframes vybexHeartPop {
-    0% {
-        transform: scale(1);
-    }
-    45% {
-        transform: scale(1.25);
-    }
-    75% {
-        transform: scale(0.92);
-    }
-    100% {
-        transform: scale(1);
-    }
-   }
+    0% { transform: scale(1); }
+    45% { transform: scale(1.25); }
+    75% { transform: scale(0.92); }
+    100% { transform: scale(1); }
+}
+   
 /* VYBEX DOUBLE-TAP HEART */
 
 .vybex-double-heart {
