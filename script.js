@@ -2625,7 +2625,7 @@ saveButton.className = "video-save-button";
 saveButton.textContent = "🔖 Save";
 
 card.appendChild(saveButton);
-
+console.log("VYBEX SAVE BUTTON CREATED:", saveButton);
 setupVybexSaveButton(video.id, saveButton);
 // VYBEX CREATOR PROFILE + FOLLOW
 const videoCreator = video.vybex_profiles || {};
