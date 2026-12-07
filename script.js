@@ -2557,7 +2557,10 @@ console.log("VYBEX RADAR VIEWER:", radarViewerId);
             player.src = videoURL;
             player.controls = false;
             player.playsInline = true;
-            player.preload = "metadata";
+player.preload = "metadata";
+player.muted = false;
+player.volume = 1;
+player.loop = true;
 
 background.appendChild(player);
 card.appendChild(background);
