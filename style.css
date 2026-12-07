@@ -3724,9 +3724,14 @@ body.video-immersive .video-feed {
 
 body.video-immersive .video-card {
     height: 100%;
-    min-height: 0;
-    flex: 1;
+    min-height: 100%;
+    max-height: 100%;
+    flex: 0 0 100%;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    overflow: hidden;
 }
+
 
 body.video-immersive .video-background {
     position: absolute;
