@@ -3513,8 +3513,7 @@ async function setupVybexSaveButton(videoId, button) {
 loadVybexCloudVideos();
 
 /* VYBEX SMART VIDEO PLAYBACK WITH SOUND MEMORY */
-
-let soundEnabled = localStorage.getItem("vybexSoundEnabled") === "true";
+let soundEnabled = true;
 
 function updateActiveVideo() {
 
