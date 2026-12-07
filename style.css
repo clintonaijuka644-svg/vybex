@@ -4252,3 +4252,175 @@ body.video-immersive .feed-tabs {
     align-items: center;
     justify-content: center;
 }
+   
+/* =====================================================
+   VYBEX PREMIUM UPLOAD STUDIO
+===================================================== */
+
+.upload-studio {
+    background:
+        radial-gradient(ellipse at top, #14264b 0%, #080b18 55%);
+    padding: 16px;
+    box-sizing: border-box;
+    gap: 12px;
+}
+
+.upload-studio .studio-topbar {
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(0,217,255,0.12);
+    padding-bottom: 12px;
+}
+
+.upload-studio .studio-topbar h2 {
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.upload-studio .studio-topbar h2 span {
+    color: #00D9FF;
+}
+
+.upload-preview {
+    flex: 1;
+    min-height: 180px;
+    max-height: 48vh;
+    border: 1px solid rgba(0,217,255,0.22);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at center, #192e55, #080b18);
+    box-shadow:
+        0 12px 35px rgba(0,0,0,0.35),
+        0 0 20px rgba(0,217,255,0.07);
+}
+
+#upload-video-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #050812;
+    border-radius: 24px;
+    z-index: 2;
+}
+
+.upload-preview .camera-placeholder {
+    background:
+        radial-gradient(circle at center, #1c3765, #080b18 75%);
+}
+
+.upload-preview .camera-placeholder span {
+    font-size: 65px;
+    text-shadow: 0 0 25px rgba(0,217,255,0.6);
+}
+
+.upload-preview .camera-placeholder strong {
+    letter-spacing: 3px;
+    color: white;
+}
+
+.upload-controls {
+    height: 65px;
+    flex-shrink: 0;
+}
+
+#choose-video {
+    min-width: 175px;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: linear-gradient(110deg, #0757c9, #00bfe9);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 22px rgba(0,190,255,0.2);
+}
+
+#choose-video:active,
+#publish-video:active {
+    transform: scale(0.97);
+}
+
+.upload-caption-area {
+    flex-shrink: 0;
+    padding: 15px;
+    border: 1px solid rgba(0,217,255,0.13);
+    border-radius: 20px;
+    background: rgba(17,27,49,0.92);
+}
+
+.upload-caption-area label {
+    display: block;
+    color: #00D9FF;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+#upload-caption {
+    width: 100%;
+    min-height: 75px;
+    resize: vertical;
+    box-sizing: border-box;
+    border: 1px solid #293657;
+    border-radius: 13px;
+    padding: 13px;
+    background: #080f20;
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+#upload-caption:focus {
+    border-color: #00D9FF;
+    box-shadow: 0 0 12px rgba(0,217,255,0.12);
+}
+
+#publish-video {
+    width: 100%;
+    margin-top: 14px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #0757c9, #00c8ef);
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    box-shadow: 0 7px 22px rgba(0,150,255,0.2);
+}
+
+#publish-video:disabled {
+    opacity: 0.4;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+#upload-status {
+    min-height: 18px;
+    margin: 12px 0 0;
+    text-align: center;
+    color: #9baecc;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* UPLOAD LOADING STATE */
+
+#publish-video:disabled.uploading {
+    opacity: 0.8;
+    animation: vybexUploadPulse 1.2s infinite;
+}
+
+@keyframes vybexUploadPulse {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(0,217,255,0.15);
+    }
+    50% {
+        box-shadow: 0 0 22px rgba(0,217,255,0.5);
+    }
+   }
+       
