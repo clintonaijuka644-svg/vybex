@@ -2488,6 +2488,12 @@ if (radarError) {
 
     console.log("VYBEX RADAR FEED ORDER:", radarRankings);
 homeFeed.dataset.radarStatus = "active";
+   const radarBadge = document.createElement("div");
+radarBadge.textContent = "🛰️ VYBEX RADAR ACTIVE";
+radarBadge.style.cssText =
+    "padding:8px;margin:10px;text-align:center;color:#fff;background:#0757c9;border-radius:8px;font-weight:bold;";
+
+homeFeed.prepend(radarBadge);
 }
 
 homeFeed.replaceChildren();
