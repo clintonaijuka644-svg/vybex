@@ -2573,10 +2573,12 @@ playButton.textContent = "▶";
 playButton.setAttribute("aria-label", "Play video");
 
 playButton.addEventListener("click", () => {
+if (player.paused) {
 
-    if (player.paused) {
+    player.muted = false;
+    player.volume = 1;
 
-        player.play().then(() => {
+    player.play().then(() => {
     console.log("VYBEX VIDEO PLAYING");
 }).catch(error => {
     console.error("VYBEX PLAYBACK ERROR:", error.name, error.message);
