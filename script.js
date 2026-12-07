@@ -2412,9 +2412,13 @@ async function toggleVybexLike(videoId, button, countElement) {
 
             newCount += 1;
         }
-
-        button.dataset.liked = String(!currentlyLiked);
-        button.textContent = currentlyLiked ? "♡ Like" : "♥ Liked";
+button.dataset.liked = String(!currentlyLiked);
+button.textContent = currentlyLiked ? "♡" : "♥";
+button.setAttribute(
+    "aria-label",
+    currentlyLiked ? "Like video" : "Unlike video"
+);
+button.title = currentlyLiked ? "Like" : "Unlike";
         countElement.textContent = String(newCount);
 
     } catch (error) {
