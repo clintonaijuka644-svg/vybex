@@ -2450,9 +2450,48 @@ async function loadVybexCloudVideos() {
             .eq("status", "published")
             .order("created_at", { ascending: false });
 
-        if (error) throw error;
+        
+if (error) throw error;
 
-        homeFeed.replaceChildren();
+// =====================================
+// VYBEX RADAR FEED RANKING
+// =====================================
+
+const { data: radarRankings, error: radarError } =
+    await supabaseClient.rpc("vybex_radar_rank");
+
+if (radarError) {
+
+    console.error("VYBEX Radar ranking error:", radarError);
+
+} else if (radarRankings && radarRankings.length > 0) {
+
+    const radarOrder = new Map(
+        radarRankings.map((item, index) => [
+            item.video_id,
+            index
+        ])
+    );
+
+    data.sort((a, b) => {
+
+        const rankA = radarOrder.has(a.id)
+            ? radarOrder.get(a.id)
+            : Infinity;
+
+        const rankB = radarOrder.has(b.id)
+            ? radarOrder.get(b.id)
+            : Infinity;
+
+        return rankA - rankB;
+    });
+
+    console.log("VYBEX RADAR FEED ORDER:", radarRankings);
+
+}
+
+homeFeed.replaceChildren();
+
 
         if (!data || data.length === 0) {
 
