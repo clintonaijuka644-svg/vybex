@@ -4163,16 +4163,28 @@ body.video-immersive .feed-tabs {
     width: auto !important;
     min-height: 38px;
 }
-/* VYBEX SAVE CONTROL POSITION */
-
+/* VYBEX SAVE VIDEO CONTROL */
 .video-save-control {
     position: absolute;
     right: 15px;
-    bottom: 30px;
-    z-index: 7;
+    bottom: 25px;
+    z-index: 20;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    width: 72px;
+}
+
+.video-save-button {
+    display: block;
+    width: 72px;
+    padding: 10px 4px;
+    margin: 0;
+    border: 1px solid #34425F;
+    border-radius: 22px;
+    background: rgba(8, 11, 24, 0.9);
+    color: white;
+    font-size: 12px;
 }
 
 .video-save-button {
