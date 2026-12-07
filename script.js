@@ -2719,14 +2719,7 @@ feedbackOptions.forEach(option => {
 });
 
 card.appendChild(radarFeedback);
-           const radarTest = document.createElement("div");
-
-radarTest.textContent = "VYBEX RADAR CODE ACTIVE";
-
-radarTest.style.cssText =
-    "position:absolute;top:20px;left:10px;z-index:999999;background:red;color:white;padding:12px;font-size:14px;";
-
-card.appendChild(radarTest);
+           
            radarFeedback.style.display = "flex";
 radarFeedback.style.position = "absolute";
 radarFeedback.style.right = "15px";
