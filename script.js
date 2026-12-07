@@ -2582,11 +2582,10 @@ card.appendChild(playButton);
             likeButton.className = "video-like-button";
 
             const alreadyLiked = stat?.liked_by_me === true;
-
-            likeButton.dataset.liked = String(alreadyLiked);
-            likeButton.textContent = alreadyLiked
-                ? "♥ Liked"
-                : "♡ Like";
+likeButton.dataset.liked = String(alreadyLiked);
+likeButton.textContent = alreadyLiked ? "♥" : "♡";
+likeButton.setAttribute("aria-label", "Like video");
+likeButton.title = "Like";
 
             likeButton.addEventListener("click", () => {
                 toggleVybexLike(
