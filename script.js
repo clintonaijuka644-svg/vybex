@@ -2489,7 +2489,7 @@ if (radarAuthError) {
 }
 
 const radarViewerId = radarAuthData?.user?.id || null;
-
+console.log("VYBEX RADAR VIEWER:", radarViewerId);
         data.forEach(video => {
 
             if (!video.video_path) return;
