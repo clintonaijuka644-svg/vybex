@@ -2618,18 +2618,21 @@ commentControl.className = "video-comment-control";
 commentControl.appendChild(commentButton);
 
 card.appendChild(commentControl);
-           // VYBEX SAVE VIDEO CONTROL
-const saveControl = document.createElement("div");
-saveControl.className = "video-save-control";
 
-saveControl.appendChild(saveButton);
-card.appendChild(saveControl);
 // VYBEX SAVE VIDEO BUTTON
 const saveButton = document.createElement("button");
 saveButton.type = "button";
 saveButton.className = "video-save-button";
 saveButton.textContent = "🔖 Save";
 
+setupVybexSaveButton(video.id, saveButton);
+
+// VYBEX SAVE VIDEO CONTROL
+const saveControl = document.createElement("div");
+saveControl.className = "video-save-control";
+
+saveControl.appendChild(saveButton);
+card.appendChild(saveControl);
 
 // VYBEX CREATOR PROFILE + FOLLOW
 const videoCreator = video.vybex_profiles || {};
