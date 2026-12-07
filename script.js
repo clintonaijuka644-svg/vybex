@@ -2710,6 +2710,16 @@ feedbackOptions.forEach(option => {
 });
 
 // card.appendChild(radarFeedback);
+           radarFeedback.style.display = "flex";
+radarFeedback.style.position = "absolute";
+radarFeedback.style.right = "15px";
+radarFeedback.style.top = "100px";
+radarFeedback.style.zIndex = "9999";
+radarFeedback.style.background = "black";
+radarFeedback.style.padding = "10px";
+radarFeedback.style.gap = "10px";
+
+console.log("RADAR TEST:", radarFeedback.children.length);
            console.log("RADAR BUTTONS CREATED:", {
     videoId: video.id,
     buttons: radarFeedback.children.length,
