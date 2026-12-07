@@ -2677,6 +2677,38 @@ creatorControl.appendChild(followButton);
 card.appendChild(creatorControl);
 
 setupVybexFollowButton(video.owner_id, followButton);
+           // VYBEX RADAR FEEDBACK BUTTONS
+const radarFeedback = document.createElement("div");
+radarFeedback.className = "vybex-radar-feedback";
+
+const feedbackOptions = [
+    { label: "👍", value: "interested", title: "Interested" },
+    { label: "👎", value: "not_interested", title: "Not interested" },
+    { label: "🚫", value: "not_relevant", title: "Not relevant" }
+];
+
+feedbackOptions.forEach(option => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = option.label;
+    button.title = option.title;
+    button.className = "vybex-radar-feedback-button";
+
+    button.addEventListener("click", () => {
+        submitVybexRadarFeedback(
+            video.id,
+            option.value,
+            button
+        );
+    });
+
+    radarFeedback.appendChild(button);
+});
+
+card.appendChild(radarFeedback);
+           
            homeFeed.appendChild(card);
            const videoElement = card.querySelector("video");
 
