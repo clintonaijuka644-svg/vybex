@@ -724,9 +724,9 @@ document.addEventListener("click", event => {
 
 });
 
+
 // SELECT VIDEO
 uploadFileInput.addEventListener("change", () => {
-
     const file = uploadFileInput.files[0];
 
     if (!file) return;
@@ -735,6 +735,45 @@ uploadFileInput.addEventListener("change", () => {
         uploadStatus.textContent = "Please select a valid video.";
         return;
     }
+
+    if (file.size > 50 * 1024 * 1024) {
+        uploadStatus.textContent = "Video must be below 50 MB.";
+        return;
+    }
+
+    if (vybexUploadPreviewURL) {
+        URL.revokeObjectURL(vybexUploadPreviewURL);
+    }
+
+    selectedVybexVideo = file;
+    vybexUploadPreviewURL = URL.createObjectURL(file);
+
+    uploadPreview.pause();
+    uploadPreview.removeAttribute("src");
+    uploadPreview.load();
+
+    uploadPreview.src = vybexUploadPreviewURL;
+    uploadPreview.style.display = "block";
+    uploadPreview.load();
+
+    uploadPlaceholder.style.display = "none";
+    publishVideoButton.disabled = false;
+
+    uploadStatus.textContent =
+        "Video selected: " + file.name;
+
+    uploadPreview.onloadeddata = () => {
+        console.log("VYBEX preview ready.");
+        uploadStatus.textContent = "Video ready to publish.";
+    };
+
+    uploadPreview.onerror = () => {
+        console.error("Preview loading error:", uploadPreview.error);
+        uploadStatus.textContent =
+            "This video format could not be previewed.";
+    };
+});
+
 
     // Supabase bucket limit: 50 MB
     if (file.size > 50 * 1024 * 1024) {
