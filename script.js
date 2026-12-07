@@ -669,6 +669,7 @@ function stopVybexCamera() {
 ===================================================== */
 
 const uploadStudioScreen = document.getElementById("upload-studio");
+console.log("VYBEX UPLOAD SCREEN:", uploadStudioScreen);
 const uploadFileInput = document.getElementById("vybex-video-file");
 const uploadPreview = document.getElementById("upload-video-preview");
 const uploadPlaceholder = document.getElementById("upload-placeholder");
