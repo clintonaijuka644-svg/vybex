@@ -2707,7 +2707,7 @@ feedbackOptions.forEach(option => {
     radarFeedback.appendChild(button);
 });
 
-card.appendChild(radarFeedback);
+// card.appendChild(radarFeedback);
            
            homeFeed.appendChild(card);
            const videoElement = card.querySelector("video");
