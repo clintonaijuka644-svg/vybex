@@ -2744,6 +2744,7 @@ console.log("RADAR TEST:", radarFeedback.children.length);
 });
            
            homeFeed.appendChild(card);
+           setupVybexRadarImpression(video.id, card, radarViewerId);
            const videoElement = card.querySelector("video");
 
 setupVybexRadarWatchTracking(
