@@ -838,6 +838,73 @@
     </div>
 
 </section>
+    
+<!-- VYBEX UPLOAD STUDIO -->
+<section class="camera-studio upload-studio" id="upload-studio">
+
+    <div class="studio-topbar">
+        <button id="upload-back" type="button">‹</button>
+        <h2>VYBEX <span>UPLOAD</span></h2>
+        <span>↑</span>
+    </div>
+
+    <div class="camera-preview upload-preview">
+
+        <video id="upload-video-preview"
+            playsinline
+            controls
+            style="display:none; width:100%; height:100%; object-fit:contain;">
+        </video>
+
+        <div class="camera-placeholder" id="upload-placeholder">
+            <span>↑</span>
+            <strong>CHOOSE YOUR VIDEO</strong>
+            <small>Select a video from your device</small>
+        </div>
+
+    </div>
+
+    <input
+        type="file"
+        id="vybex-video-file"
+        accept="video/*"
+        hidden
+    >
+
+    <div class="camera-controls upload-controls">
+
+        <button type="button" id="choose-video">
+            ▣ Choose Video
+        </button>
+
+    </div>
+
+    <div class="upload-caption-area">
+
+        <label for="upload-caption">VIDEO CAPTION</label>
+
+        <textarea
+            id="upload-caption"
+            placeholder="Tell the world about your video..."
+            maxlength="500"
+            rows="3">
+        </textarea>
+
+        <button
+            type="button"
+            id="publish-video"
+            disabled>
+            ↑ PUBLISH VIDEO
+        </button>
+
+        <p id="upload-status" aria-live="polite">
+            Select a video to get started.
+        </p>
+
+    </div>
+
+</section>
+    
 
 
 <!-- VYBEX COMMENTS PANEL -->
