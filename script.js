@@ -2487,7 +2487,7 @@ if (radarError) {
     });
 
     console.log("VYBEX RADAR FEED ORDER:", radarRankings);
-
+homeFeed.dataset.radarStatus = "active";
 }
 
 homeFeed.replaceChildren();
