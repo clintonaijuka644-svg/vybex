@@ -180,23 +180,26 @@ button {
     box-shadow: 0 0 10px var(--purple);
 }
 
-/* VIDEO FEED */
+/* VYBEX ONE-VIDEO-AT-A-TIME FEED */
+
 .video-feed {
     display: flex;
     flex-direction: column;
     flex: 1 1 0;
-    height: auto;
+    height: 0;
     min-height: 0;
     width: 100%;
     position: relative;
-    overflow-y: auto;
     overflow-x: hidden;
+    overflow-y: auto;
     scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
 }
 
-/* VIDEO CARDS */
+/* EACH VIDEO OCCUPIES ONE FEED PAGE */
+
 .video-card {
     position: relative;
     width: 100%;
@@ -205,10 +208,12 @@ button {
     max-height: 100%;
     flex: 0 0 100%;
     scroll-snap-align: start;
+    scroll-snap-stop: always;
     overflow: hidden;
     background: #11172B;
     box-sizing: border-box;
 }
+
 
 /* VIDEO BACKGROUND */
 .video-background {
