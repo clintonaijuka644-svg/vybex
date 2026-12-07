@@ -2810,6 +2810,103 @@ function setupVybexRadarImpression(videoId, card, viewerId) {
 
     observer.observe(card);
        }
+/* =========================================
+   VYBEX RADAR: WATCH TRACKING
+========================================= */
+
+function setupVybexRadarWatchTracking(videoId, videoElement, viewerId) {
+
+    if (!videoId || !videoElement || !viewerId) return;
+
+    let startTime = null;
+    let totalWatchTime = 0;
+    let isWatching = false;
+    let saved = false;
+
+    async function saveWatchEvent(completed, skipped) {
+
+        if (saved || totalWatchTime <= 0) return;
+
+        saved = true;
+
+        const { error } = await supabaseClient
+            .from("vybex_video_watch_events")
+            .insert({
+                video_id: videoId,
+                viewer_id: viewerId,
+                watch_duration_ms: totalWatchTime,
+                completed: completed,
+                skipped: skipped
+            });
+
+        if (error) {
+            saved = false;
+            console.error("VYBEX Radar watch error:", error);
+        } else {
+            console.log("VYBEX RADAR WATCH:", {
+                videoId,
+                duration: totalWatchTime,
+                completed,
+                skipped
+            });
+        }
+    }
+
+    function stopWatching() {
+        if (!isWatching) return;
+
+        totalWatchTime += Date.now() - startTime;
+        startTime = null;
+        isWatching = false;
+    }
+
+    videoElement.addEventListener("playing", () => {
+        if (!isWatching) {
+            startTime = Date.now();
+            isWatching = true;
+        }
+    });
+
+    videoElement.addEventListener("pause", () => {
+        stopWatching();
+    });
+
+    videoElement.addEventListener("ended", () => {
+        stopWatching();
+        saveWatchEvent(true, false);
+    });
+
+    videoElement.addEventListener("seeking", stopWatching);
+
+    videoElement.addEventListener("seeked", () => {
+        if (!videoElement.paused && !isWatching) {
+            startTime = Date.now();
+            isWatching = true;
+        }
+    });
+
+    videoElement.addEventListener("timeupdate", () => {
+        if (videoElement.currentTime < 1) return;
+
+        if (
+            videoElement.duration &&
+            videoElement.currentTime < videoElement.duration - 1
+        ) {
+            return;
+        }
+
+        stopWatching();
+        saveWatchEvent(true, false);
+    });
+
+    videoElement.addEventListener("pause", () => {
+        stopWatching();
+
+        if (!videoElement.ended) {
+            saveWatchEvent(false, true);
+        }
+    });
+    }
 
 
 /* =========================================
