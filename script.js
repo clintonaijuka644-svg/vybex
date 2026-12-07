@@ -3927,11 +3927,12 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
                     .from("vybex-videos")
                     .getPublicUrl(video.video_path)
                     .data.publicUrl;
-
-                player.controls = true;
-                player.muted = true;
-                player.playsInline = true;
-                player.preload = "metadata";
+player.controls = true;
+player.muted = false;
+player.volume = 1;
+player.playsInline = true;
+player.preload = "metadata";
+player.loop = true;
 
                 const caption = document.createElement("p");
                 caption.textContent =
