@@ -2827,7 +2827,7 @@ function setupVybexRadarImpression(videoId, card, viewerId) {
 
         for (const entry of entries) {
 
-            if (!entry.isIntersecting || entry.intersectionRatio < 0.6) {
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.1) {
                 continue;
             }
 
@@ -2873,7 +2873,7 @@ function setupVybexRadarImpression(videoId, card, viewerId) {
         }
 
     }, {
-        threshold: [0.6]
+        threshold: [0.1]
     });
 
     observer.observe(card);
