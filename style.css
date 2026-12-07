@@ -4163,3 +4163,22 @@ body.video-immersive .feed-tabs {
     width: auto !important;
     min-height: 38px;
 }
+/* VYBEX SAVE CONTROL POSITION */
+
+.video-save-control {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 10px;
+    position: relative;
+    z-index: 10;
+}
+
+.video-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 6px 0;
+}
