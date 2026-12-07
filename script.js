@@ -2739,6 +2739,80 @@ player.addEventListener("click", (event) => {
 }
 
 /* =========================================
+   VYBEX RADAR: IMPRESSION TRACKING
+========================================= */
+
+const vybexRadarSeenVideos = new Set();
+
+function setupVybexRadarImpression(videoId, card, viewerId) {
+
+    if (!viewerId || !videoId || !card) return;
+
+    if (vybexRadarSeenVideos.has(videoId)) return;
+
+    if (!("IntersectionObserver" in window)) {
+        console.warn("Radar: IntersectionObserver unavailable.");
+        return;
+    }
+
+    const observer = new IntersectionObserver(async entries => {
+
+        for (const entry of entries) {
+
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.6) {
+                continue;
+            }
+
+            if (vybexRadarSeenVideos.has(videoId)) {
+                observer.disconnect();
+                return;
+            }
+
+            vybexRadarSeenVideos.add(videoId);
+            observer.disconnect();
+
+            try {
+
+                const { error } = await supabaseClient
+                    .from("vybex_video_impressions")
+                    .insert({
+                        video_id: videoId,
+                        viewer_id: viewerId
+                    });
+
+                if (error) {
+                    vybexRadarSeenVideos.delete(videoId);
+                    console.error(
+                        "VYBEX Radar impression error:",
+                        error
+                    );
+                } else {
+                    console.log(
+                        "VYBEX RADAR IMPRESSION:",
+                        videoId
+                    );
+                }
+
+            } catch (error) {
+
+                vybexRadarSeenVideos.delete(videoId);
+
+                console.error(
+                    "VYBEX Radar tracking error:",
+                    error
+                );
+            }
+        }
+
+    }, {
+        threshold: [0.6]
+    });
+
+    observer.observe(card);
+       }
+
+
+/* =========================================
    VYBEX COMMENTS SYSTEM
 ========================================= */
 
