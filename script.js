@@ -3895,8 +3895,20 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
         try {
 
             let query = supabaseClient
-                .from("vybex_videos")
-                .select("id, caption, video_path, source_type")
+    .from("vybex_videos")
+    .select(`
+        id,
+        owner_id,
+        caption,
+        video_path,
+        source_type,
+        created_at,
+        vybex_profiles!inner (
+            country,
+            is_discoverable
+        )
+    `)
+    .eq("vybex_profiles.is_discoverable", true)
                 .eq("status", "published")
                 .order("created_at", { ascending: false })
                 .limit(24);
