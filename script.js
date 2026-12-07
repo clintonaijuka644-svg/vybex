@@ -2613,8 +2613,10 @@ commentButton.className = "video-comment-button";
 commentButton.textContent = "💬";
 commentButton.setAttribute("aria-label", "View comments");
 commentButton.title = "Comments";
+commentButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
 
-commentButton.addEventListener("click", () => {
     openVybexComments(video.id);
 });
 
