@@ -752,7 +752,22 @@ uploadFileInput.addEventListener("change", () => {
     vybexUploadPreviewURL = URL.createObjectURL(file);
 
     uploadPreview.src = vybexUploadPreviewURL;
-    uploadPreview.style.display = "block";
+uploadPreview.style.display = "block";
+
+uploadPreview.load();
+
+uploadPreview.onloadedmetadata = () => {
+    console.log("VYBEX upload preview loaded:", {
+        duration: uploadPreview.duration,
+        width: uploadPreview.videoWidth,
+        height: uploadPreview.videoHeight
+    });
+};
+
+uploadPreview.onerror = () => {
+    uploadStatus.textContent = "Preview error. Please choose another video.";
+    console.error("VYBEX preview error:", uploadPreview.error);
+};
     uploadPlaceholder.style.display = "none";
 
     publishVideoButton.disabled = false;
