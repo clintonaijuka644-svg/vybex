@@ -4440,3 +4440,13 @@ body.video-immersive .feed-tabs {
     }
    }
        
+/* VYBEX STABLE VIDEO FEED MODE */
+
+body.video-immersive .top-header,
+body.video-immersive .feed-tabs {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    height: auto;
+    max-height: none;
+}
