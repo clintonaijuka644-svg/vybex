@@ -4154,3 +4154,12 @@ body.video-immersive .feed-tabs {
     opacity: 0.5;
     cursor: not-allowed;
 }
+.video-save-button {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 9999 !important;
+    width: auto !important;
+    min-height: 38px;
+}
