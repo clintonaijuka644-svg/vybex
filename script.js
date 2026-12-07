@@ -2480,6 +2480,15 @@ async function loadVybexCloudVideos() {
         const statsMap = new Map(
             (likeStats || []).map(stat => [stat.video_id, stat])
         );
+       // VYBEX RADAR VIEWER AUTHENTICATION
+const { data: radarAuthData, error: radarAuthError } =
+    await supabaseClient.auth.getUser();
+
+if (radarAuthError) {
+    console.error("Radar authentication error:", radarAuthError);
+}
+
+const radarViewerId = radarAuthData?.user?.id || null;
 
         data.forEach(video => {
 
@@ -2709,7 +2718,7 @@ feedbackOptions.forEach(option => {
     radarFeedback.appendChild(button);
 });
 
-// card.appendChild(radarFeedback);
+card.appendChild(radarFeedback);
            radarFeedback.style.display = "flex";
 radarFeedback.style.position = "absolute";
 radarFeedback.style.right = "15px";
