@@ -5188,11 +5188,16 @@ async function loadVybexProfileVideos() {
 
     const gallery = document.getElementById("profile-video-grid");
 
-    if (!gallery) return;
+    if (!gallery) {
+        console.error("Profile video grid not found.");
+        return;
+    }
 
-    gallery.innerHTML = "<p>Loading your videos...</p>";
+    gallery.textContent = "Checking VYBEX account...";
 
     try {
+
+        console.log("Gallery loader started.");
 
         const { data: { user }, error: authError } =
             await supabaseClient.auth.getUser();
@@ -5200,10 +5205,11 @@ async function loadVybexProfileVideos() {
         if (authError) throw authError;
 
         if (!user) {
-            gallery.innerHTML =
-                "<p>Sign in to view your videos.</p>";
+            gallery.textContent = "Please sign in to view your videos.";
             return;
         }
+
+        gallery.textContent = "Fetching your published videos...";
 
         const { data: videos, error } = await supabaseClient
             .from("vybex_videos")
@@ -5217,8 +5223,7 @@ async function loadVybexProfileVideos() {
         gallery.replaceChildren();
 
         if (!videos || videos.length === 0) {
-            gallery.innerHTML =
-                "<p>You haven't published any videos yet.</p>";
+            gallery.textContent = "No published videos found.";
             return;
         }
 
@@ -5240,35 +5245,18 @@ async function loadVybexProfileVideos() {
             player.muted = true;
 
             const caption = document.createElement("p");
-
-            caption.textContent =
-                video.caption || "My VYBEX video";
+            caption.textContent = video.caption || "My VYBEX video";
 
             card.appendChild(player);
-
-            if (video.source_type === "ai") {
-                const label = document.createElement("small");
-                label.textContent = "✨ AI GENERATED";
-                card.appendChild(label);
-            }
-
             card.appendChild(caption);
-
             gallery.appendChild(card);
 
         });
 
-        console.log(
-            "VYBEX profile videos loaded:",
-            videos.length
-        );
-
     } catch (error) {
 
         console.error("Profile video gallery error:", error);
-
-        gallery.innerHTML =
-            "<p>Unable to load your videos. Please try again.</p>";
+        gallery.textContent = "Gallery error: " + error.message;
 
     }
 }
