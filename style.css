@@ -4336,110 +4336,242 @@ body.video-immersive .feed-tabs {
     color: white;
 }
 
-.upload-controls {
-    height: 65px;
+
+/* =================================================
+   VYBEX PREMIUM UPLOAD STUDIO
+================================================= */
+
+.upload-studio {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    box-sizing: border-box;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at top, #14264b 0%, #080b18 58%);
+}
+
+.upload-studio.active {
+    display: flex;
+}
+
+/* TOP BAR */
+
+.upload-studio .studio-topbar {
+    height: 52px;
+    min-height: 52px;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.upload-studio .studio-topbar h2 {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.upload-studio .studio-topbar h2 span {
+    color: #00d9ff;
+}
+
+#upload-back {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #293657;
+    border-radius: 12px;
+    background: #111a30;
+    color: white;
+    font-size: 27px;
+}
+
+/* VIDEO PREVIEW */
+
+.upload-studio .upload-preview {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 180px;
+    max-height: 48vh;
+    margin: 0;
+    border: 1px solid rgba(0,217,255,0.22);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #050914;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+#upload-video-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #050914;
+    z-index: 2;
+}
+
+#upload-placeholder {
+    background:
+        radial-gradient(circle at center, #172e55, #080b18 75%);
+    gap: 13px;
+}
+
+#upload-placeholder span {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(0,217,255,0.1);
+    border: 1px solid rgba(0,217,255,0.3);
+    color: #00d9ff;
+    font-size: 38px;
+}
+
+#upload-placeholder strong {
+    color: white;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+#upload-placeholder small {
+    color: #9baecc;
+    font-size: 11px;
+}
+
+/* CHOOSE VIDEO */
+
+.upload-studio .upload-controls {
+    height: auto;
+    min-height: 52px;
+    flex-shrink: 0;
+    margin: 0;
 }
 
 #choose-video {
-    min-width: 175px;
-    padding: 14px 25px;
-    border-radius: 30px;
-    background: linear-gradient(110deg, #0757c9, #00bfe9);
+    width: 100%;
+    min-height: 50px;
+    border: 1px solid rgba(0,217,255,0.4);
+    border-radius: 14px;
+    background: linear-gradient(110deg, #123b70, #0757c9);
     color: white;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
-    letter-spacing: 1px;
-    box-shadow: 0 5px 22px rgba(0,190,255,0.2);
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 20px rgba(0,87,201,0.22);
 }
 
-#choose-video:active,
-#publish-video:active {
-    transform: scale(0.97);
-}
+/* CAPTION AREA */
 
 .upload-caption-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     flex-shrink: 0;
-    padding: 15px;
-    border: 1px solid rgba(0,217,255,0.13);
-    border-radius: 20px;
-    background: rgba(17,27,49,0.92);
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 17px;
+    background: rgba(17,26,48,0.88);
 }
 
 .upload-caption-area label {
-    display: block;
-    color: #00D9FF;
-    font-size: 10px;
+    color: #00d9ff;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
+    letter-spacing: 1.5px;
 }
 
 #upload-caption {
     width: 100%;
-    min-height: 75px;
-    resize: vertical;
+    min-height: 85px;
     box-sizing: border-box;
-    border: 1px solid #293657;
-    border-radius: 13px;
+    resize: vertical;
     padding: 13px;
+    border: 1px solid #293657;
+    border-radius: 12px;
+    outline: none;
     background: #080f20;
     color: white;
     font: inherit;
     font-size: 13px;
-    outline: none;
+    line-height: 1.6;
 }
 
 #upload-caption:focus {
-    border-color: #00D9FF;
-    box-shadow: 0 0 12px rgba(0,217,255,0.12);
+    border-color: #00d9ff;
+    box-shadow: 0 0 0 2px rgba(0,217,255,0.1);
 }
+
+#upload-caption::placeholder {
+    color: #7785a3;
+}
+
+/* PUBLISH BUTTON */
 
 #publish-video {
     width: 100%;
-    margin-top: 14px;
-    padding: 15px;
+    min-height: 52px;
     border: none;
     border-radius: 14px;
-    background: linear-gradient(110deg, #0757c9, #00c8ef);
+    background: linear-gradient(100deg, #00bce8, #0757c9, #8b43e9);
     color: white;
     font-size: 13px;
     font-weight: 900;
-    letter-spacing: 1.5px;
-    box-shadow: 0 7px 22px rgba(0,150,255,0.2);
+    letter-spacing: 1px;
+    box-shadow: 0 5px 22px rgba(0,87,201,0.3);
 }
 
 #publish-video:disabled {
-    opacity: 0.4;
+    opacity: 0.42;
     box-shadow: none;
-    cursor: not-allowed;
 }
+
+#publish-video:disabled.uploading {
+    opacity: 0.8;
+}
+
+/* STATUS */
 
 #upload-status {
     min-height: 18px;
-    margin: 12px 0 0;
+    margin: 0;
     text-align: center;
     color: #9baecc;
     font-size: 11px;
     overflow-wrap: anywhere;
 }
 
-/* UPLOAD LOADING STATE */
+/* SMALL SCREENS */
 
-#publish-video:disabled.uploading {
-    opacity: 0.8;
-    animation: vybexUploadPulse 1.2s infinite;
+@media (max-height: 650px) {
+    .upload-studio {
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .upload-studio .upload-preview {
+        max-height: 34vh;
+        min-height: 135px;
+    }
+
+    #upload-caption {
+        min-height: 65px;
+    }
+
+    .upload-caption-area {
+        gap: 8px;
+        padding: 10px;
+    }
 }
 
-@keyframes vybexUploadPulse {
-    0%, 100% {
-        box-shadow: 0 0 5px rgba(0,217,255,0.15);
-    }
-    50% {
-        box-shadow: 0 0 22px rgba(0,217,255,0.5);
-    }
-   }
-       
 /* VYBEX STABLE VIDEO FEED MODE */
 
 body.video-immersive .top-header,
