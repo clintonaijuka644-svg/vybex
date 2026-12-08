@@ -111,62 +111,71 @@ if (mainBottomNav) {
         activateScreen(aiStudioScreen);
     }
 
+function showPage(page) {
+
+    // Main navigation belongs to the main app screens
+    const mainBottomNav = document.getElementById("main-bottom-nav");
+
+    if (mainBottomNav) {
+        mainBottomNav.style.display = "flex";
+    }
+
+    // Hide home elements
+    if (homeFeed) homeFeed.style.display = "none";
+    if (topHeader) topHeader.style.display = "none";
+    if (feedTabs) feedTabs.style.display = "none";
+
+    // Hide all other screens
+    deactivateScreen(exploreScreen);
+    deactivateScreen(aiStudioScreen);
+    deactivateScreen(inboxScreen);
+    deactivateScreen(profileScreen);
+    deactivateScreen(createScreen);
+    deactivateScreen(cameraStudio);
+
+    // Update navigation buttons
+    navItems.forEach(item => {
+        item.classList.toggle("active", item.dataset.page === page);
+    });
+
+    // Display selected screen
+    if (page === "home") {
+        if (homeFeed) homeFeed.style.display = "";
+        if (topHeader) topHeader.style.display = "";
+        if (feedTabs) feedTabs.style.display = "";
+    }
+    else if (page === "explore") {
+        activateScreen(exploreScreen);
+    }
+    else if (page === "ai-studio") {
+        activateScreen(aiStudioScreen);
+    }
     else if (page === "inbox") {
         activateScreen(inboxScreen);
     }
+    else if (page === "profile") {
+        activateScreen(profileScreen);
 
-else if (page === "profile") {
-    activateScreen(profileScreen);
-
-    // Load the signed-in member's published videos
-    if (typeof loadVybexProfileVideos === "function") {
-        loadVybexProfileVideos();
+        if (typeof loadVybexProfileVideos === "function") {
+            loadVybexProfileVideos();
+        }
     }
-}
+    else if (page === "create") {
+        activateScreen(createScreen);
+    }
 
+} // END showPage()
 
 
 // Bottom navigation
 navItems.forEach(item => {
 
     addListener(item, "click", () => {
-
         showPage(item.dataset.page);
-
     });
 
-});/* VYBEX CONNECTIONS NAVIGATION */
+});
 
-const connectionsCard = document.querySelector(
-    '[data-explore-category="connections"]'
-);
-
-const connectionsScreen = document.getElementById(
-    "vybex-connections-screen"
-);
-
-const connectionsBack = document.getElementById(
-    "connections-back"
-);
-
-function openVybexConnections() {
-    if (!connectionsScreen) {
-        console.error("Connections screen not found");
-        return;
-    }
-
-    connectionsScreen.style.display = "flex";
-
-    loadConnectionMembers();
-}
-function closeVybexConnections() {
-    if (!connectionsScreen) return;
-
-    connectionsScreen.style.display = "none";
-}
-
-addListener(connectionsCard, "click", openVybexConnections);
-addListener(connectionsBack, "click", closeVybexConnections);
 /* =====================================
    VYBEX CONNECTIONS TABS
 ===================================== */
@@ -5265,7 +5274,7 @@ async function loadVybexProfileVideos() {
 
 /* LOAD VIDEOS WHEN PROFILE OPENS */
 
-const profileScreen = document.getElementById("profile-screen");
+
 
 if (profileScreen) {
 
