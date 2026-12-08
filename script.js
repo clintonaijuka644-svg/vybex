@@ -4155,10 +4155,6 @@ async function loadVybexComments(videoId) {
                 const replyItem =
                     createCommentItem(reply, true);
 
-                repliesContainer.appendChild(replyItem);
-
-            });
-
             repliesContainer.style.display = "none";
 
             item.appendChild(toggleReplies);
