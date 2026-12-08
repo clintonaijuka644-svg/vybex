@@ -4169,18 +4169,6 @@ async function loadVybexComments(videoId) {
         });
 
 
-                } catch (error) {
-
-                    console.error("VYBEX reply error:", error);
-                    alert("Could not post reply: " + error.message);
-
-                } finally {
-
-                    sendReply.disabled = false;
-
-                }
-            });
-
             item.appendChild(replyArea);
 
             // DISPLAY EXISTING REPLIES
