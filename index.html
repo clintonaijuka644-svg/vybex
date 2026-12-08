@@ -561,6 +561,30 @@
     overflow: hidden;
 }
         
+/* =====================================================
+   VYBEX PROFILE PHOTO DISPLAY FIX
+===================================================== */
+
+#edit-avatar-preview,
+.profile-avatar,
+.creator-avatar {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+
+    background-size: contain !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+
+    object-fit: contain !important;
+    background-color: #101629;
+
+    image-rendering: auto;
+    transition: background-size 0.3s ease;
+}
+        
+        
 </style>
 
 
