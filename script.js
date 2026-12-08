@@ -1374,44 +1374,36 @@ const profileAvatarDisplay = $(".profile-avatar");
 let selectedProfilePhoto = "";
 
 
+
 /* =====================================================
-   17. PROFILE PHOTO SYNCHRONISATION
+   17. UPDATE VYBEX PROFILE PHOTO
 ===================================================== */
 
 function updateVybexProfilePhoto(photo) {
 
     if (!photo) return;
 
-    // Main profile picture
-    if (profileAvatarDisplay) {
+    const avatars = document.querySelectorAll(
+        "#open-photo-viewer, .profile-avatar, .creator-avatar"
+    );
 
-        profileAvatarDisplay.style.backgroundImage =
-            `url("${photo}")`;
+    avatars.forEach(avatar => {
 
-        profileAvatarDisplay.style.backgroundSize = "cover";
-        profileAvatarDisplay.style.backgroundPosition = "center";
+        avatar.style.backgroundImage = `url("${photo}")`;
+        avatar.style.backgroundSize = "cover";
+        avatar.style.backgroundPosition = "center center";
+        avatar.style.backgroundRepeat = "no-repeat";
 
-        const letter = profileAvatarDisplay.querySelector("span");
+        const letter = avatar.querySelector("span");
 
         if (letter) {
             letter.style.display = "none";
         }
 
-    }
-
-    // Creator avatars
-    $$(".creator-avatar").forEach(avatar => {
-
-        avatar.style.backgroundImage = `url("${photo}")`;
-        avatar.style.backgroundSize = "cover";
-        avatar.style.backgroundPosition = "center";
-        avatar.style.backgroundRepeat = "no-repeat";
-
-        avatar.textContent = "";
-
     });
 
 }
+
 
 
 /* =====================================================
