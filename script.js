@@ -3645,40 +3645,50 @@ saveControl.className = "video-save-control";
 saveControl.appendChild(saveButton);
 card.appendChild(saveControl);
 
+
 // VYBEX CREATOR PROFILE + FOLLOW
+
 const videoCreator = video.vybex_profiles || {};
 
 const creatorControl = document.createElement("div");
 creatorControl.className = "video-creator-control";
 
+const avatarWrapper = document.createElement("div");
+avatarWrapper.className = "video-creator-avatar-wrapper";
+
 const avatar = document.createElement("img");
 avatar.className = "video-creator-avatar";
-avatar.src = videoCreator.avatar_url || "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
+
+avatar.src =
+    videoCreator.avatar_url ||
+    "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
+
 avatar.alt = "Creator profile";
 
 avatar.onerror = () => {
     avatar.onerror = null;
-    avatar.src = "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
+    avatar.src =
+        "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
 };
-
-const creatorName = document.createElement("span");
-creatorName.className = "video-creator-name";
-creatorName.textContent = videoCreator.username
-    ? "@" + videoCreator.username
-    : videoCreator.display_name || "VYBEX Creator";
 
 const followButton = document.createElement("button");
 followButton.type = "button";
 followButton.className = "video-follow-button";
-followButton.textContent = "+ Follow";
+followButton.textContent = "+";
+followButton.setAttribute("aria-label", "Follow creator");
 
-creatorControl.appendChild(avatar);
-creatorControl.appendChild(creatorName);
-creatorControl.appendChild(followButton);
+avatarWrapper.appendChild(avatar);
+avatarWrapper.appendChild(followButton);
+
+creatorControl.appendChild(avatarWrapper);
 
 card.appendChild(creatorControl);
 
 setupVybexFollowButton(video.owner_id, followButton);
+           
+
+
+
            // VYBEX RADAR FEEDBACK BUTTONS
 const radarFeedback = document.createElement("div");
 radarFeedback.className = "vybex-radar-feedback";
