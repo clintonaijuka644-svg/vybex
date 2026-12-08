@@ -2999,7 +2999,9 @@ async function loadVybexCloudProfile(user) {
 
     try {
 
-        const { data, error } = await supabaseClient.select("*, vybex_profiles!vybex_videos_owner_id_fkey(username, display_name, avatar_url)")
+        const { data, error } = await supabaseClient
+            .from("vybex_profiles")
+            .select("*")
             .eq("id", user.id)
             .maybeSingle();
 
@@ -3010,32 +3012,32 @@ async function loadVybexCloudProfile(user) {
             return;
         }
 
-        // Update the visible profile
         if (profileNameDisplay) {
-            profileNameDisplay.textContent = data.display_name;
+            profileNameDisplay.textContent =
+                data.display_name || "Clint";
         }
 
         if (profileHandleDisplay) {
             profileHandleDisplay.textContent =
-                "@" + data.username;
+                "@" + (data.username || "VYBEXCreator");
         }
 
         if (profileBioDisplay) {
-            profileBioDisplay.textContent = data.bio;
+            profileBioDisplay.textContent =
+                data.bio || "Welcome to my VYBEX world.";
             profileBioDisplay.style.whiteSpace = "pre-line";
         }
 
-        // Update the Edit Profile fields
         if (profileNameInput) {
-            profileNameInput.value = data.display_name;
+            profileNameInput.value = data.display_name || "";
         }
 
         if (profileUsernameInput) {
-            profileUsernameInput.value = data.username;
+            profileUsernameInput.value = data.username || "";
         }
 
         if (profileBioInput) {
-            profileBioInput.value = data.bio;
+            profileBioInput.value = data.bio || "";
         }
 
         console.log("VYBEX cloud profile loaded.");
@@ -3045,8 +3047,8 @@ async function loadVybexCloudProfile(user) {
         console.error("Cloud profile loading error:", error);
 
     }
+}
 
-       }
 
 /* =========================================
    VYBEX FOLLOW SYSTEM
