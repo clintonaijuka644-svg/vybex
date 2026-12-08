@@ -561,29 +561,40 @@
     overflow: hidden;
 }
         
-/* =====================================================
-   VYBEX PROFILE PHOTO DISPLAY FIX
-===================================================== */
 
-#edit-avatar-preview,
-.profile-avatar,
-.creator-avatar {
-    width: 100%;
-    aspect-ratio: 1 / 1;
+/* VYBEX PROFILE PHOTO - CIRCULAR FIX */
+
+#edit-avatar-preview {
+    width: min(240px, 65vw) !important;
+    height: min(240px, 65vw) !important;
+
+    min-width: min(240px, 65vw) !important;
+    max-width: min(240px, 65vw) !important;
+
+    aspect-ratio: 1 / 1 !important;
+    box-sizing: border-box !important;
+
     border-radius: 50% !important;
     overflow: hidden !important;
 
-    background-size: contain !important;
+    background-size: cover !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
 
-    object-fit: contain !important;
-    background-color: #101629;
-
-    image-rendering: auto;
-    transition: background-size 0.3s ease;
+    margin-left: auto !important;
+    margin-right: auto !important;
 }
-        
+
+/* Other VYBEX profile avatars */
+
+.profile-avatar,
+.creator-avatar {
+    border-radius: 50% !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
         
 </style>
 
