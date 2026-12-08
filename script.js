@@ -1989,6 +1989,7 @@ function saveZoomedProfilePhoto() {
     if (!selectedProfilePhoto) return;
 
     const image = new Image();
+image.crossOrigin = "anonymous";
 
     image.onload = function () {
 
