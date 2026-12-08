@@ -4603,13 +4603,5 @@ body.video-immersive .feed-tabs {
     transition: none !important;
 }
    
-/* VYBEX CSS FUNCTIONALITY TEST */
-.top-header {
-    background: #ff00a8 !important;
-    border-bottom: 5px solid #00d9ff !important;
-}
-   /* TEMPORARY CSS TEST */
-body {
-    filter: grayscale(1) !important;
-}
+
    
