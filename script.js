@@ -4942,10 +4942,36 @@ videoGrid.replaceChildren();
                 videoGrid.appendChild(empty);
                 return;
             }
+           
+// FETCH CREATOR PROFILES FOR THESE VIDEOS
+
+const ownerIds = [
+    ...new Set(data.map(video => video.owner_id).filter(Boolean))
+];
+
+const { data: creatorProfiles, error: profileError } =
+    await supabaseClient
+        .from("vybex_profiles")
+        .select("id, display_name, username, avatar_url, profile_photo")
+        .in("id", ownerIds);
+
+if (profileError) {
+    console.error("Creator profile loading error:", profileError);
+}
+
+const creatorMap = {};
+
+(creatorProfiles || []).forEach(profile => {
+    creatorMap[profile.id] = profile;
+});
+           
 
             data.forEach(video => {
 
-                const card = document.createElement("div");
+    // Attach this video's creator profile
+    video.vybex_profiles = creatorMap[video.owner_id] || {};
+
+    const card = document.createElement("div");
                 card.className = "explore-video";
 
                 const player = document.createElement("video");
