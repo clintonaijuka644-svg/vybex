@@ -2815,6 +2815,7 @@ vybexResetForm?.addEventListener("submit", async function(event) {
 });
 
 console.log("VYBEX Password Reset Engine Ready.");
+
 /* =====================================
    VYBEX MEMBER IDENTITY ENGINE
 ===================================== */
@@ -2834,6 +2835,8 @@ const vybexAccountButton =
 
 function updateVybexMember(session) {
 
+    if (!vybexUserStatus || !vybexAccountButton) return;
+
     if (!session || !session.user) {
 
         vybexUserStatus.style.display = "none";
@@ -2849,11 +2852,40 @@ function updateVybexMember(session) {
         user.email?.split("@")[0] ||
         "VYBEX Member";
 
-    vybexMemberName.textContent = "Welcome, " + username;
+    if (vybexMemberName) {
+        vybexMemberName.textContent =
+            "Welcome, " + username;
+    }
 
     vybexUserStatus.style.display = "block";
     vybexAccountButton.style.display = "none";
 }
+
+
+/* CHECK CURRENT LOGIN SESSION */
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+
+    if (error) {
+        console.error("VYBEX session check error:", error);
+        return;
+    }
+
+    updateVybexMember(data.session);
+
+});
+
+
+/* WATCH LOGIN AND LOGOUT CHANGES */
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    updateVybexMember(session);
+
+});
+
+console.log("VYBEX Member Identity Engine Ready.");
+
 
 
 /* =====================================
