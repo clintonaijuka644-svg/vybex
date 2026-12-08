@@ -1943,6 +1943,9 @@ async function loadVybexProfileStatistics() {
             await supabaseClient.auth.getUser();
 
         if (authError) throw authError;
+       if (user) {
+    alert("VYBEX USER ID: " + user.id);
+            }
 
         // Guests see zero until they sign in
         if (!user) {
