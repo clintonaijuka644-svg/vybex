@@ -1926,6 +1926,114 @@ if (savePhotoEdit) {
     });
 }
 
+/* =====================================================
+   26. LIVE VYBEX PROFILE STATISTICS
+===================================================== */
+
+async function loadVybexProfileStatistics() {
+
+    const postsDisplay = $("#profile-posts-count");
+    const followersDisplay = $("#profile-followers-count");
+    const followingDisplay = $("#profile-following-count");
+    const likesDisplay = $("#profile-likes-count");
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        // Guests see zero until they sign in
+        if (!user) {
+            if (postsDisplay) postsDisplay.textContent = "0";
+            if (followersDisplay) followersDisplay.textContent = "0";
+            if (followingDisplay) followingDisplay.textContent = "0";
+            if (likesDisplay) likesDisplay.textContent = "0";
+            return;
+        }
+
+        // Load the user's published videos
+        const { data: videos, count: postCount, error: videoError } =
+            await supabaseClient
+                .from("vybex_videos")
+                .select("id", { count: "exact" })
+                .eq("owner_id", user.id)
+                .eq("status", "published");
+
+        if (videoError) throw videoError;
+
+        // Load followers
+        const { count: followersCount, error: followersError } =
+            await supabaseClient
+                .from("vybex_follows")
+                .select("id", { count: "exact", head: true })
+                .eq("following_id", user.id);
+
+        if (followersError) throw followersError;
+
+        // Load following
+        const { count: followingCount, error: followingError } =
+            await supabaseClient
+                .from("vybex_follows")
+                .select("id", { count: "exact", head: true })
+                .eq("follower_id", user.id);
+
+        if (followingError) throw followingError;
+
+        // Count likes received on the user's videos
+        let totalLikes = 0;
+
+        const videoIds = (videos || []).map(video => video.id);
+
+        if (videoIds.length > 0) {
+
+            const { count: likesCount, error: likesError } =
+                await supabaseClient
+                    .from("vybex_likes")
+                    .select("id", { count: "exact", head: true })
+                    .in("video_id", videoIds);
+
+            if (likesError) throw likesError;
+
+            totalLikes = likesCount || 0;
+        }
+
+        // Update the four profile statistics
+        if (postsDisplay) {
+            postsDisplay.textContent = postCount || 0;
+        }
+
+        if (followersDisplay) {
+            followersDisplay.textContent = followersCount || 0;
+        }
+
+        if (followingDisplay) {
+            followingDisplay.textContent = followingCount || 0;
+        }
+
+        if (likesDisplay) {
+            likesDisplay.textContent = totalLikes;
+        }
+
+        console.log("VYBEX profile statistics updated.");
+
+    } catch (error) {
+
+        console.error("VYBEX profile statistics error:", error);
+
+    }
+
+}
+
+// Load statistics when opening the creator profile
+addListener($("#open-creator-profile"), "click", () => {
+    loadVybexProfileStatistics();
+});
+
+// Also load statistics when the script starts
+loadVybexProfileStatistics();
+
 
 /* =====================================================
    VYBEX ENGINE INITIALIZATION
