@@ -989,6 +989,55 @@ body {
     </div>
 
     </div>
+    
+<!-- VYBEX NOTIFICATIONS SCREEN -->
+<section id="vybex-notifications-screen"
+         class="vybex-notifications-screen"
+         style="display:none;">
+
+    <header class="notifications-header">
+        <button id="notifications-back" type="button">←</button>
+        <div>
+            <h2>VYBEX <span>ACTIVITY</span></h2>
+            <small>Your world, staying connected.</small>
+        </div>
+        <button id="notifications-read-all" type="button">
+            Read all
+        </button>
+    </header>
+
+    <div class="notifications-summary">
+        <div>
+            <strong id="notifications-unread-count">0</strong>
+            <small>Unread activities</small>
+        </div>
+        <span>✦</span>
+    </div>
+
+    <div class="notifications-tabs">
+        <button class="notification-filter active"
+                data-filter="all">All</button>
+        <button class="notification-filter"
+                data-filter="unread">Unread</button>
+    </div>
+
+    <div id="notifications-list" class="notifications-list">
+        <div class="notifications-loading">
+            Loading your activity...
+        </div>
+    </div>
+
+    <div id="notifications-empty"
+         class="notifications-empty"
+         style="display:none;">
+        <div>✦</div>
+        <h3>You're all caught up!</h3>
+        <p>Your VYBEX activity will appear here.</p>
+    </div>
+
+</section>
+<!-- END VYBEX NOTIFICATIONS SCREEN -->
+    
 <!-- VYBEX MAIN BOTTOM NAVIGATION -->
 <nav class="bottom-nav" id="main-bottom-nav">
 
