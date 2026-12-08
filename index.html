@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080B18">
     <title>VYBEX - Feel the Vibe</title>
-   <link rel="stylesheet" href="style.css?v=css-test-2">
+   <link rel="stylesheet" href="style.css?v=discovery-1">
     <style>
 /* VYBEX DIRECT CSS TEST */
 
@@ -808,7 +808,7 @@
                 <div class="brand-icon">V</div>
                 <div class="brand-text">
                     <h1>VYBEX</h1>
-                    <span>Feel the Vibe. Share the World.</span>
+                    <span>Discover beyond the expected.</span>
                 </div>
             </div>
 
@@ -836,8 +836,72 @@
             </button>
         </nav>
 
-        <!-- VIDEO FEED -->
-        <main class="video-feed">
+        <!-- VYBEX DISCOVERY UNIVERSE -->
+        <main class="discovery-home" id="vybex-discovery-home">
+            <section class="discovery-welcome">
+                <div class="discovery-eyebrow"><span class="discovery-live-dot"></span> YOUR DISCOVERY UNIVERSE</div>
+                <h1>There’s more<br>to <span>discover.</span></h1>
+                <p>Step beyond the usual. Find sounds, stories, ideas and unexpected experiences.</p>
+            </section>
+
+            <section class="discovery-feature-card">
+                <div class="feature-orbit orbit-one"></div>
+                <div class="feature-orbit orbit-two"></div>
+                <div class="feature-content">
+                    <span class="discovery-card-kicker">01 / THE UNKNOWN</span>
+                    <h2>What will you<br>discover today?</h2>
+                    <p id="discovery-surprise-text">Your next favourite thing might be somewhere you’ve never looked.</p>
+                    <button type="button" data-discovery-action="surprise">✦ Reveal a discovery</button>
+                </div>
+                <div class="feature-symbol" aria-hidden="true">✧</div>
+            </section>
+
+            <div class="discovery-section-heading">
+                <div><span>EXPLORE DIFFERENT WORLDS</span><h2>Choose your universe</h2></div>
+                <span class="discovery-heading-mark">✦</span>
+            </div>
+
+            <section class="discovery-bento-grid">
+                <button type="button" class="discovery-tile tile-sound" data-discovery-action="music">
+                    <span class="tile-icon">♫</span><span class="tile-index">02 / SOUNDVERSE</span>
+                    <strong>Soundverse</strong><small>Find sounds, music and fresh audio vibes.</small><span class="tile-arrow">↗</span>
+                </button>
+                <button type="button" class="discovery-tile tile-stories" data-discovery-action="stories">
+                    <span class="tile-icon">◈</span><span class="tile-index">03 / STORY WORLDS</span>
+                    <strong>Story Worlds</strong><small>Step into a story. Choose what happens next.</small><span class="tile-arrow">↗</span>
+                </button>
+                <button type="button" class="discovery-tile tile-creative" data-discovery-action="studio">
+                    <span class="tile-icon">✧</span><span class="tile-index">04 / CREATIVE LAB</span>
+                    <strong>Creative Lab</strong><small>Make something original with VYBEX Studio.</small><span class="tile-arrow">↗</span>
+                </button>
+                <button type="button" class="discovery-tile tile-world" data-discovery-action="world">
+                    <span class="tile-icon">◎</span><span class="tile-index">05 / WORLD RADAR</span>
+                    <strong>World Radar</strong><small>Explore topics, people and ideas beyond your circle.</small><span class="tile-arrow">↗</span>
+                </button>
+                <button type="button" class="discovery-tile tile-watch" data-discovery-action="videos">
+                    <span class="tile-icon">▷</span><span class="tile-index">06 / VIDEO DIMENSION</span>
+                    <strong>Watch creations</strong><small>Enter the community video space.</small><span class="tile-arrow">↗</span>
+                </button>
+                <button type="button" class="discovery-tile tile-knowledge" data-discovery-action="knowledge">
+                    <span class="tile-icon">⌘</span><span class="tile-index">07 / MIND EXPANSION</span>
+                    <strong>AI Knowledge</strong><small>Ask, explore and uncover new ideas.</small><span class="tile-arrow">↗</span>
+                </button>
+            </section>
+
+            <section class="discovery-story-prompt" id="discovery-story-prompt">
+                <div><span class="discovery-card-kicker">A MINI INTERACTIVE MOMENT</span><h3>A door appears in a wall that wasn’t there yesterday.</h3><p id="discovery-story-response">You have two ways to begin. Which path do you choose?</p></div>
+                <div class="story-prompt-actions">
+                    <button type="button" data-story-choice="light">Follow the light</button>
+                    <button type="button" data-story-choice="sound">Follow the sound</button>
+                </div>
+            </section>
+            <p class="discovery-footer-note">VYBEX · DISCOVER BEYOND THE EXPECTED</p>
+        </main>
+
+        <button type="button" id="discovery-return-button" aria-label="Back to Discovery">← Discovery</button>
+
+        <!-- RETAINED COMMUNITY VIDEO FEED -->
+        <main class="video-feed" aria-label="VYBEX community videos">
 
 
         </main>
@@ -2056,6 +2120,97 @@
 <!-- END TEMPORARY DIAGNOSTICS -->
     
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js?v=36"></script>
+<script src="script.js?v=37"></script>
+<script>
+(function () {
+    const discovery = document.getElementById("vybex-discovery-home");
+    const videoFeed = document.querySelector(".video-feed");
+    const returnButton = document.getElementById("discovery-return-button");
+
+    function openVideos() {
+        if (discovery) discovery.style.display = "none";
+        if (videoFeed) videoFeed.style.display = "flex";
+        if (returnButton) returnButton.style.display = "block";
+    }
+
+    function returnToDiscovery() {
+        if (videoFeed) videoFeed.style.display = "none";
+        if (discovery) discovery.style.display = "block";
+        if (returnButton) returnButton.style.display = "none";
+    }
+
+    document.querySelectorAll("[data-discovery-action]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const action = button.dataset.discoveryAction;
+
+            if (action === "videos") {
+                openVideos();
+                return;
+            }
+
+            if (action === "studio") {
+                if (typeof showPage === "function") showPage("ai-studio");
+                return;
+            }
+
+            if (action === "music" || action === "world" || action === "knowledge") {
+                if (typeof showPage === "function") showPage("explore");
+                const target = action === "music" ? "entertainment" :
+                    action === "knowledge" ? "knowledge" : "universal";
+                window.setTimeout(function () {
+                    const category = document.querySelector(
+                        '[data-explore-category="' + target + '"]'
+                    );
+                    if (category) category.click();
+                }, 60);
+                return;
+            }
+
+            if (action === "stories") {
+                const prompt = document.getElementById("discovery-story-prompt");
+                if (prompt) {
+                    prompt.scrollIntoView({ behavior: "smooth", block: "center" });
+                    prompt.classList.add("story-prompt-highlight");
+                }
+            }
+
+            if (action === "surprise") {
+                const messages = [
+                    "Try a sound you have never listened to, then follow where it leads.",
+                    "Explore a topic from a country you have never visited.",
+                    "Find a creator who makes something completely different from your usual interests.",
+                    "Open a story world and let one small choice change the journey."
+                ];
+                const output = document.getElementById("discovery-surprise-text");
+                if (output) {
+                    let index = Number(output.dataset.revealIndex || "0");
+                    output.textContent = messages[index % messages.length];
+                    output.dataset.revealIndex = String(index + 1);
+                }
+            }
+        });
+    });
+
+    if (returnButton) returnButton.addEventListener("click", returnToDiscovery);
+
+    document.querySelectorAll("[data-story-choice]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const response = document.getElementById("discovery-story-response");
+            if (!response) return;
+            response.textContent = button.dataset.storyChoice === "light"
+                ? "The light leads to a quiet floating library. A note on the desk reads: “Every discovery begins with a question.”"
+                : "The sound leads to a hidden music room. Each note reveals a new doorway. Your journey has only just begun.";
+            document.querySelectorAll("[data-story-choice]").forEach(function (choice) {
+                choice.classList.toggle("selected", choice === button);
+            });
+        });
+    });
+
+    // Start on the new Discovery homepage without changing the existing video loader.
+    if (discovery) discovery.style.display = "block";
+    if (videoFeed) videoFeed.style.display = "none";
+    if (returnButton) returnButton.style.display = "none";
+})();
+</script>
 </body>
 </html>

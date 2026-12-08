@@ -51,6 +51,8 @@ function deactivateScreen(screen) {
 const navItems = $$(".nav-item");
 
 const homeFeed = $(".video-feed");
+const discoveryHome = document.getElementById("vybex-discovery-home");
+const discoveryReturnButton = document.getElementById("discovery-return-button");
 const topHeader = $(".top-header");
 const feedTabs = $(".feed-tabs");
 
@@ -79,8 +81,10 @@ function showPage(page) {
         mainBottomNav.style.display = "flex";
     }
 
-    // Hide home elements
+    // Hide both Home experiences before switching screens
     if (homeFeed) homeFeed.style.display = "none";
+    if (discoveryHome) discoveryHome.style.display = "none";
+    if (discoveryReturnButton) discoveryReturnButton.style.display = "none";
     if (topHeader) topHeader.style.display = "none";
     if (feedTabs) feedTabs.style.display = "none";
 
@@ -99,9 +103,10 @@ function showPage(page) {
 
     // Display selected screen
     if (page === "home") {
-        if (homeFeed) homeFeed.style.display = "";
+        if (discoveryHome) discoveryHome.style.display = "block";
+        if (homeFeed) homeFeed.style.display = "none";
         if (topHeader) topHeader.style.display = "";
-        if (feedTabs) feedTabs.style.display = "";
+        if (feedTabs) feedTabs.style.display = "none";
     }
     else if (page === "explore") {
         activateScreen(exploreScreen);
@@ -312,6 +317,8 @@ addListener(createButton, "click", () => {
     navItems.forEach(nav => nav.classList.remove("active"));
 
     if (homeFeed) homeFeed.style.display = "none";
+    if (discoveryHome) discoveryHome.style.display = "none";
+    if (discoveryReturnButton) discoveryReturnButton.style.display = "none";
     if (topHeader) topHeader.style.display = "none";
     if (feedTabs) feedTabs.style.display = "none";
 
