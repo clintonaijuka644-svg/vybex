@@ -3992,6 +3992,17 @@ async function loadVybexComments(videoId) {
 
             const author = document.createElement("strong");
 
+
+        // CREATE COMMENT OR REPLY
+        function createCommentItem(comment, isReply = false) {
+
+            const item = document.createElement("div");
+            item.className = isReply
+                ? "vybex-comment-item vybex-reply-item"
+                : "vybex-comment-item";
+
+            const author = document.createElement("strong");
+
             author.textContent =
                 comment.user_id === currentUser?.id
                     ? "You"
@@ -4002,34 +4013,6 @@ async function loadVybexComments(videoId) {
 
             item.appendChild(author);
             item.appendChild(message);
-
-            // DELETE OWN COMMENT OR REPLY
-            if (comment.user_id === currentUser?.id) {
-
-                const deleteButton =
-                    document.createElement("button");
-
-                deleteButton.type = "button";
-                deleteButton.textContent = "Delete";
-
-                deleteButton.addEventListener("click", async () => {
-
-                    const { error } = await supabaseClient
-                        .from("vybex_comments")
-                        .delete()
-                        .eq("id", comment.id);
-
-                    if (error) {
-                        console.error(error);
-                        alert("Could not delete comment.");
-                        return;
-                    }
-
-                    await loadVybexComments(videoId);
-                });
-
-                item.appendChild(deleteButton);
-            }
 
             return item;
         }
@@ -4049,7 +4032,6 @@ async function loadVybexComments(videoId) {
 
             replyButton.type = "button";
             replyButton.textContent = "↳ Reply";
-
             item.appendChild(replyButton);
 
             // REPLY AREA
@@ -4064,7 +4046,7 @@ async function loadVybexComments(videoId) {
 
             replyInput.type = "text";
             replyInput.placeholder = "Write a reply...";
-            
+
             const sendReply =
                 document.createElement("button");
 
@@ -4086,7 +4068,9 @@ async function loadVybexComments(videoId) {
                         ? "block"
                         : "none";
 
-                replyInput.focus();
+                if (replyArea.style.display === "block") {
+                    replyInput.focus();
+                }
             });
 
             // SAVE REPLY
@@ -4120,6 +4104,70 @@ async function loadVybexComments(videoId) {
                     if (error) throw error;
 
                     await loadVybexComments(videoId);
+
+                } catch (error) {
+
+                    console.error("VYBEX reply error:", error);
+                    alert("Could not post reply: " + error.message);
+
+                } finally {
+
+                    sendReply.disabled = false;
+
+                }
+            });
+
+            item.appendChild(replyArea);
+
+            // REPLIES CONTAINER
+            const repliesContainer =
+                document.createElement("div");
+
+            repliesContainer.className = "vybex-replies-container";
+
+            // HIDE / SHOW REPLIES ARROW
+            const replies = data.filter(
+                reply => reply.parent_id === comment.id
+            );
+
+            const toggleReplies =
+                document.createElement("button");
+
+            toggleReplies.type = "button";
+            toggleReplies.className = "vybex-replies-toggle";
+            toggleReplies.textContent =
+                replies.length ? `⌄ ${replies.length} replies` : "⌄ No replies";
+
+            toggleReplies.addEventListener("click", () => {
+
+                const isHidden =
+                    repliesContainer.style.display === "none";
+
+                repliesContainer.style.display =
+                    isHidden ? "block" : "none";
+
+                toggleReplies.textContent =
+                    `${isHidden ? "⌄" : "›"} ${replies.length} replies`;
+            });
+
+            replies.forEach(reply => {
+
+                const replyItem =
+                    createCommentItem(reply, true);
+
+                repliesContainer.appendChild(replyItem);
+
+            });
+
+            repliesContainer.style.display = "none";
+
+            item.appendChild(toggleReplies);
+            item.appendChild(repliesContainer);
+
+            list.appendChild(item);
+
+        });
+
 
                 } catch (error) {
 
