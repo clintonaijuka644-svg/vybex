@@ -3441,7 +3441,7 @@ commentButton.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
 
-    alert("COMMENTS BUTTON IS WORKING!");
+
 
     openVybexComments(video.id);
 });
