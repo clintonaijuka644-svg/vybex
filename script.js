@@ -115,11 +115,15 @@ if (mainBottomNav) {
         activateScreen(inboxScreen);
     }
 
-    else if (page === "profile") {
-        activateScreen(profileScreen);
-    }
+else if (page === "profile") {
+    activateScreen(profileScreen);
 
+    // Load the signed-in member's published videos
+    if (typeof loadVybexProfileVideos === "function") {
+        loadVybexProfileVideos();
+    }
 }
+
 
 
 // Bottom navigation
