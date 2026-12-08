@@ -3982,28 +3982,92 @@ async function loadVybexComments(videoId) {
             return;
         }
 
-        
+                // LOAD COMMENT AUTHORS' PROFILES
+        const commentProfiles = {};
+
+        try {
+            const userIds = [
+                ...new Set(data.map(comment => comment.user_id).filter(Boolean))
+            ];
+
+            if (userIds.length > 0) {
+                const { data: profiles, error: profileError } =
+                    await supabaseClient
+                        .from("vybex_profiles")
+                        .select("id, username, display_name, avatar_url")
+                        .in("id", userIds);
+
+                if (!profileError && profiles) {
+                    profiles.forEach(profile => {
+                        commentProfiles[profile.id] = profile;
+                    });
+                }
+            }
+        } catch (profileError) {
+            console.warn("Could not load comment profiles:", profileError);
+        }
 
 
-        // CREATE COMMENT OR REPLY
+                // CREATE COMMENT OR REPLY
         function createCommentItem(comment, isReply = false) {
 
             const item = document.createElement("div");
+
             item.className = isReply
                 ? "vybex-comment-item vybex-reply-item"
                 : "vybex-comment-item";
 
+            const profile = commentProfiles[comment.user_id];
+
+            const authorRow = document.createElement("div");
+            authorRow.style.display = "flex";
+            authorRow.style.alignItems = "center";
+            authorRow.style.gap = "7px";
+            authorRow.style.marginBottom = "3px";
+
+            // PROFILE PHOTO
+            const avatar = document.createElement("img");
+
+            const username =
+                profile?.username ||
+                profile?.display_name ||
+                "VYBEX Member";
+
+            avatar.src = profile?.avatar_url ||
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=17243b&color=ffffff`;
+
+            avatar.alt = username;
+
+            avatar.style.width = "27px";
+            avatar.style.height = "27px";
+            avatar.style.borderRadius = "50%";
+            avatar.style.objectFit = "cover";
+            avatar.style.flexShrink = "0";
+
+            avatar.onerror = () => {
+                avatar.onerror = null;
+                avatar.src =
+                    "https://ui-avatars.com/api/?name=VYBEX&background=17243b&color=ffffff";
+            };
+
+            // USERNAME
             const author = document.createElement("strong");
 
             author.textContent =
                 comment.user_id === currentUser?.id
-                    ? "You"
-                    : "VYBEX Member";
+                    ? username + " (You)"
+                    : username;
 
+            author.style.fontSize = "12px";
+
+            authorRow.appendChild(avatar);
+            authorRow.appendChild(author);
+
+            // COMMENT TEXT
             const message = document.createElement("p");
             message.textContent = comment.content;
 
-            item.appendChild(author);
+            item.appendChild(authorRow);
             item.appendChild(message);
 
             return item;
