@@ -4010,7 +4010,7 @@ try {
 } catch (profileError) {
     console.warn("Could not load comment profiles:", profileError);
 }
-        }// CREATE COMMENT OR REPLY
+        // CREATE COMMENT OR REPLY
 function createCommentItem(comment, isReply = false) {
 
     const item = document.createElement("div");
