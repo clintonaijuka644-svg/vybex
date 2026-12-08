@@ -3944,14 +3944,10 @@ async function openVybexComments(videoId) {
     }
 
     panel.dataset.videoId = videoId;
-    panel.classList.add("open");
-   alert("Panel classes: " + panel.className);
-   console.log("VYBEX PANEL OPEN:", panel);
-console.log("PANEL CLASSES:", panel.className);
+panel.classList.add("open");
 
-    await loadVybexComments(videoId);
+await loadVybexComments(videoId);
 }
-
 
 /* LOAD COMMENTS */
 
