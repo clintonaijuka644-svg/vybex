@@ -1387,9 +1387,6 @@ function updateVybexProfilePhoto(photo) {
         "#open-photo-viewer, .profile-avatar, .creator-avatar"
     );
 
-    console.log("Applying profile photo:", photo);
-    console.log("Avatar elements found:", avatars.length);
-
     avatars.forEach(avatar => {
 
         avatar.style.setProperty(
@@ -1398,32 +1395,18 @@ function updateVybexProfilePhoto(photo) {
             "important"
         );
 
-        avatar.style.setProperty(
-            "background-size",
-            "cover",
-            "important"
-        );
-
-        avatar.style.setProperty(
-            "background-position",
-            "center center",
-            "important"
-        );
-
-        avatar.style.setProperty(
-            "background-repeat",
-            "no-repeat",
-            "important"
-        );
+        avatar.style.setProperty("background-size", "cover", "important");
+        avatar.style.setProperty("background-position", "center center", "important");
+        avatar.style.setProperty("background-repeat", "no-repeat", "important");
 
         const letter = avatar.querySelector("span");
 
-        if (letter) {
-            letter.style.display = "none";
-        }
-
+        if (letter) letter.style.display = "none";
     });
 
+    document.querySelectorAll(".video-creator-avatar").forEach(img => {
+        img.src = photo;
+    });
 }
 
 
