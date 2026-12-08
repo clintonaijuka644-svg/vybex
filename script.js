@@ -5174,3 +5174,107 @@ if (document.readyState === "complete") {
 }/* VYBEX IMMERSIVE AUTO-HIDE DISABLED */
 
 document.body.classList.remove("video-immersive");
+
+
+/* =========================================
+   27. VYBEX PROFILE VIDEO GALLERY
+========================================= */
+
+async function loadVybexProfileVideos() {
+
+    const gallery = document.getElementById("profile-video-grid");
+
+    if (!gallery) return;
+
+    gallery.innerHTML = "<p>Loading your videos...</p>";
+
+    try {
+
+        const { data: { user }, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        if (!user) {
+            gallery.innerHTML =
+                "<p>Sign in to view your videos.</p>";
+            return;
+        }
+
+        const { data: videos, error } = await supabaseClient
+            .from("vybex_videos")
+            .select("id, caption, video_path, source_type")
+            .eq("owner_id", user.id)
+            .eq("status", "published")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        gallery.replaceChildren();
+
+        if (!videos || videos.length === 0) {
+            gallery.innerHTML =
+                "<p>You haven't published any videos yet.</p>";
+            return;
+        }
+
+        videos.forEach(video => {
+
+            const card = document.createElement("div");
+            card.className = "profile-video-card";
+
+            const player = document.createElement("video");
+
+            player.src = supabaseClient.storage
+                .from("vybex-videos")
+                .getPublicUrl(video.video_path)
+                .data.publicUrl;
+
+            player.controls = true;
+            player.playsInline = true;
+            player.preload = "metadata";
+            player.muted = true;
+
+            const caption = document.createElement("p");
+
+            caption.textContent =
+                video.caption || "My VYBEX video";
+
+            card.appendChild(player);
+
+            if (video.source_type === "ai") {
+                const label = document.createElement("small");
+                label.textContent = "✨ AI GENERATED";
+                card.appendChild(label);
+            }
+
+            card.appendChild(caption);
+
+            gallery.appendChild(card);
+
+        });
+
+        console.log(
+            "VYBEX profile videos loaded:",
+            videos.length
+        );
+
+    } catch (error) {
+
+        console.error("Profile video gallery error:", error);
+
+        gallery.innerHTML =
+            "<p>Unable to load your videos. Please try again.</p>";
+
+    }
+}
+
+
+/* LOAD VIDEOS WHEN PROFILE OPENS */
+
+addListener($("#open-creator-profile"), "click", () => {
+    loadVybexProfileVideos();
+});
+
+console.log("VYBEX Profile Video Gallery Ready.");
+
