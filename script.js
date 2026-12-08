@@ -427,16 +427,484 @@ addListener($("#search-btn"), "click", () => {
 
 });
 
-
 /* =====================================================
-   9. NOTIFICATIONS
+   9. VYBEX NOTIFICATIONS SYSTEM
 ===================================================== */
 
-addListener($("#notification-btn"), "click", () => {
+const vybexNotificationsScreen =
+    document.querySelector("#vybex-notifications-screen");
 
-    alert("You're all caught up with VYBEX notifications!");
+let vybexNotificationsData = [];
+let vybexNotificationFilter = "all";
 
+// INJECT NOTIFICATION STYLES
+if (!document.querySelector("#vybex-notification-styles")) {
+
+    const notificationStyles = document.createElement("style");
+    notificationStyles.id = "vybex-notification-styles";
+
+    notificationStyles.textContent = `
+        .vybex-notifications-screen {
+            position:fixed;
+            inset:0;
+            z-index:9000;
+            display:none;
+            flex-direction:column;
+            overflow-y:auto;
+            background:#080B18;
+            color:white;
+            padding:15px;
+            box-sizing:border-box;
+        }
+
+        .notifications-header {
+            display:flex;
+            align-items:center;
+            gap:12px;
+            min-height:65px;
+            border-bottom:1px solid #202b43;
+        }
+
+        .notifications-header h2 {
+            font-size:17px;
+            margin:0;
+            letter-spacing:1px;
+        }
+
+        .notifications-header h2 span {
+            color:#00d9ff;
+        }
+
+        .notifications-header small {
+            color:#91a1bd;
+            font-size:11px;
+        }
+
+        #notifications-back,
+        #notifications-read-all {
+            border:1px solid #293957;
+            border-radius:10px;
+            padding:9px 12px;
+            background:#111b31;
+            color:white;
+        }
+
+        #notifications-read-all {
+            margin-left:auto;
+            font-size:11px;
+        }
+
+        .notifications-summary {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px;
+            margin-top:18px;
+            border:1px solid #183b60;
+            border-radius:17px;
+            background:linear-gradient(120deg,#10284a,#11152c);
+        }
+
+        .notifications-summary strong {
+            display:block;
+            font-size:27px;
+            color:#00d9ff;
+        }
+
+        .notifications-summary small {
+            color:#a6b5ce;
+        }
+
+        .notifications-summary span {
+            font-size:28px;
+            color:#00d9ff;
+        }
+
+        .notifications-tabs {
+            display:flex;
+            gap:10px;
+            margin:20px 0 12px;
+        }
+
+        .notification-filter {
+            border:1px solid #293957;
+            border-radius:20px;
+            padding:9px 20px;
+            background:#111b31;
+            color:#aebbd0;
+        }
+
+        .notification-filter.active {
+            background:#0757c9;
+            border-color:#00d9ff;
+            color:white;
+        }
+
+        .notification-item {
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:14px 10px;
+            border-bottom:1px solid #202b43;
+            cursor:pointer;
+        }
+
+        .notification-item.unread {
+            background:rgba(0,217,255,.055);
+        }
+
+        .notification-avatar {
+            width:43px;
+            height:43px;
+            min-width:43px;
+            border-radius:50%;
+            object-fit:cover;
+            background:#172b4b;
+        }
+
+        .notification-avatar-fallback {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#00d9ff;
+            font-weight:900;
+        }
+
+        .notification-content {
+            flex:1;
+            min-width:0;
+        }
+
+        .notification-content p {
+            margin:0 0 5px;
+            font-size:13px;
+            line-height:1.5;
+            overflow-wrap:anywhere;
+        }
+
+        .notification-content small {
+            color:#8394b1;
+            font-size:10px;
+        }
+
+        .notification-unread-dot {
+            width:8px;
+            height:8px;
+            min-width:8px;
+            border-radius:50%;
+            background:#00d9ff;
+        }
+
+        .notifications-empty {
+            text-align:center;
+            padding:55px 15px;
+            color:#a6b5ce;
+        }
+
+        .notifications-empty div {
+            font-size:40px;
+            color:#00d9ff;
+        }
+
+        .notifications-empty h3 {
+            color:white;
+        }
+
+        .notifications-loading {
+            text-align:center;
+            padding:30px;
+            color:#91a1bd;
+        }
+    `;
+
+    document.head.appendChild(notificationStyles);
+}
+
+
+// LOAD NOTIFICATIONS
+async function loadVybexNotifications() {
+
+    const list = $("#notifications-list");
+    const empty = $("#notifications-empty");
+    const count = $("#notifications-unread-count");
+
+    if (!list || !empty || !count) return;
+
+    list.innerHTML =
+        '<div class="notifications-loading">Loading your activity...</div>';
+
+    empty.style.display = "none";
+
+    try {
+
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        const currentUser = authData?.user;
+
+        if (!currentUser) {
+            list.textContent = "Please sign in to view your notifications.";
+            count.textContent = "0";
+            return;
+        }
+
+        const { data, error } = await supabaseClient
+            .from("vybex_notifications")
+            .select("*")
+            .eq("recipient_id", currentUser.id)
+            .order("created_at", { ascending: false })
+            .limit(100);
+
+        if (error) throw error;
+
+        vybexNotificationsData = data || [];
+
+        // GET CREATOR PROFILES
+        const actorIds = [
+            ...new Set(
+                vybexNotificationsData
+                    .map(item => item.actor_id)
+                    .filter(Boolean)
+            )
+        ];
+
+        let profileMap = new Map();
+
+        if (actorIds.length) {
+
+            const { data: profiles, error: profileError } =
+                await supabaseClient
+                    .from("vybex_profiles")
+                    .select("id, username, display_name, avatar_url")
+                    .in("id", actorIds);
+
+            if (profileError) {
+                console.warn("VYBEX notification profiles:", profileError);
+            }
+
+            (profiles || []).forEach(profile => {
+                profileMap.set(profile.id, profile);
+            });
+        }
+
+        window.vybexNotificationProfiles = profileMap;
+
+        renderVybexNotifications();
+
+    } catch (error) {
+
+        console.error("VYBEX Notifications Error:", error);
+
+        list.textContent =
+            "Unable to load notifications. Please refresh and try again.";
+    }
+}
+
+
+// RENDER NOTIFICATIONS
+function renderVybexNotifications() {
+
+    const list = $("#notifications-list");
+    const empty = $("#notifications-empty");
+    const count = $("#notifications-unread-count");
+
+    if (!list || !empty || !count) return;
+
+    const unreadCount =
+        vybexNotificationsData.filter(item => !item.is_read).length;
+
+    count.textContent = unreadCount;
+
+    const filtered = vybexNotificationsData.filter(item => {
+
+        if (vybexNotificationFilter === "unread") {
+            return !item.is_read;
+        }
+
+        return true;
+    });
+
+    list.replaceChildren();
+
+    if (!filtered.length) {
+        empty.style.display = "block";
+        list.style.display = "none";
+        return;
+    }
+
+    empty.style.display = "none";
+    list.style.display = "block";
+
+    filtered.forEach(notification => {
+
+        const profile =
+            window.vybexNotificationProfiles?.get(notification.actor_id);
+
+        const creatorName =
+            profile?.display_name ||
+            (profile?.username ? "@" + profile.username : "Someone");
+
+        const item = document.createElement("div");
+
+        item.className =
+            "notification-item" +
+            (notification.is_read ? "" : " unread");
+
+        const avatar = document.createElement("div");
+        avatar.className = "notification-avatar";
+
+        if (profile?.avatar_url) {
+
+            const image = document.createElement("img");
+            image.src = profile.avatar_url;
+            image.alt = "";
+            image.className = "notification-avatar";
+            avatar.replaceWith(image);
+
+        } else {
+
+            avatar.classList.add("notification-avatar-fallback");
+            avatar.textContent =
+                creatorName.charAt(0).toUpperCase();
+        }
+
+        const content = document.createElement("div");
+        content.className = "notification-content";
+
+        const message = document.createElement("p");
+        message.textContent =
+            creatorName + " " + notification.message;
+
+        const time = document.createElement("small");
+        time.textContent =
+            new Date(notification.created_at).toLocaleString();
+
+        content.append(message, time);
+
+        item.append(avatar, content);
+
+        if (!notification.is_read) {
+
+            const dot = document.createElement("span");
+            dot.className = "notification-unread-dot";
+            item.appendChild(dot);
+        }
+
+        item.addEventListener("click", async () => {
+
+            if (notification.is_read) return;
+
+            try {
+
+                const { error } = await supabaseClient
+                    .from("vybex_notifications")
+                    .update({ is_read: true })
+                    .eq("id", notification.id);
+
+                if (error) throw error;
+
+                notification.is_read = true;
+
+                renderVybexNotifications();
+
+            } catch (error) {
+                console.error("Mark notification read:", error);
+            }
+        });
+
+        list.appendChild(item);
+    });
+}
+
+
+// OPEN NOTIFICATIONS SCREEN
+addListener($("#notification-btn"), "click", async () => {
+
+    if (!vybexNotificationsScreen) {
+        console.error("VYBEX notifications screen not found.");
+        return;
+    }
+
+    vybexNotificationsScreen.style.display = "flex";
+
+    vybexNotificationFilter = "all";
+
+    document.querySelectorAll(".notification-filter")
+        .forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.filter === "all"
+            );
+        });
+
+    await loadVybexNotifications();
 });
+
+
+// BACK BUTTON
+addListener($("#notifications-back"), "click", () => {
+
+    if (vybexNotificationsScreen) {
+        vybexNotificationsScreen.style.display = "none";
+    }
+});
+
+
+// ALL / UNREAD FILTERS
+document.querySelectorAll(".notification-filter")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            vybexNotificationFilter = button.dataset.filter;
+
+            document.querySelectorAll(".notification-filter")
+                .forEach(tab => {
+                    tab.classList.toggle("active", tab === button);
+                });
+
+            renderVybexNotifications();
+        });
+    });
+
+
+// MARK ALL AS READ
+addListener($("#notifications-read-all"), "click", async () => {
+
+    try {
+
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        const currentUser = authData?.user;
+
+        if (!currentUser) return;
+
+        const { error } = await supabaseClient
+            .from("vybex_notifications")
+            .update({ is_read: true })
+            .eq("recipient_id", currentUser.id)
+            .eq("is_read", false);
+
+        if (error) throw error;
+
+        vybexNotificationsData.forEach(item => {
+            item.is_read = true;
+        });
+
+        renderVybexNotifications();
+
+    } catch (error) {
+
+        console.error("VYBEX mark all read error:", error);
+        alert("Unable to mark notifications as read.");
+    }
+});
+
 
 
 /* =====================================================
