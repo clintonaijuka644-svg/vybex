@@ -4668,14 +4668,8 @@ if (searchTerm.trim()) {
         "caption",
         `%${searchTerm.trim()}%`
     );
-                          }
+}
 
-            if (searchTerm.trim()) {
-                query = query.ilike(
-                    "caption",
-                    `%${searchTerm.trim()}%`
-                );
-            }
 
             const { data, error } = await query;
 
