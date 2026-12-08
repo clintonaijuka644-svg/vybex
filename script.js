@@ -1387,12 +1387,34 @@ function updateVybexProfilePhoto(photo) {
         "#open-photo-viewer, .profile-avatar, .creator-avatar"
     );
 
+    console.log("Applying profile photo:", photo);
+    console.log("Avatar elements found:", avatars.length);
+
     avatars.forEach(avatar => {
 
-        avatar.style.backgroundImage = `url("${photo}")`;
-        avatar.style.backgroundSize = "cover";
-        avatar.style.backgroundPosition = "center center";
-        avatar.style.backgroundRepeat = "no-repeat";
+        avatar.style.setProperty(
+            "background-image",
+            `url("${photo}")`,
+            "important"
+        );
+
+        avatar.style.setProperty(
+            "background-size",
+            "cover",
+            "important"
+        );
+
+        avatar.style.setProperty(
+            "background-position",
+            "center center",
+            "important"
+        );
+
+        avatar.style.setProperty(
+            "background-repeat",
+            "no-repeat",
+            "important"
+        );
 
         const letter = avatar.querySelector("span");
 
