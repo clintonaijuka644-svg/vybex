@@ -4150,36 +4150,22 @@ async function loadVybexComments(videoId) {
                     `${isHidden ? "⌄" : "›"} ${replies.length} replies`;
             });
 
+            
+            // DISPLAY REPLIES
             replies.forEach(reply => {
 
                 const replyItem =
                     createCommentItem(reply, true);
 
+                repliesContainer.appendChild(replyItem);
+
+            });
+
+            // HIDE REPLIES BY DEFAULT
             repliesContainer.style.display = "none";
 
             item.appendChild(toggleReplies);
             item.appendChild(repliesContainer);
-
-            list.appendChild(item);
-
-        });
-
-
-            item.appendChild(replyArea);
-
-            // DISPLAY EXISTING REPLIES
-            const replies = data.filter(
-                reply => reply.parent_id === comment.id
-            );
-
-            replies.forEach(reply => {
-
-                const replyItem =
-                    createCommentItem(reply, true);
-
-                item.appendChild(replyItem);
-
-            });
 
             list.appendChild(item);
 
@@ -4193,6 +4179,9 @@ async function loadVybexComments(videoId) {
 
     }
 }
+
+            
+
 
         
 /* =====================================
