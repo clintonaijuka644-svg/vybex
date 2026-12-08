@@ -69,47 +69,6 @@ const cameraStudio = $("#camera-studio");
    3. SCREEN NAVIGATION
 ===================================================== */
 
-function showPage(page) {
-// Main navigation belongs to the main app screens
-const mainBottomNav = document.getElementById("main-bottom-nav");
-
-if (mainBottomNav) {
-    mainBottomNav.style.display = "flex";
-}
-    // Hide home elements
-    if (homeFeed) homeFeed.style.display = "none";
-    if (topHeader) topHeader.style.display = "none";
-    if (feedTabs) feedTabs.style.display = "none";
-
-    // Hide all other screens
-    deactivateScreen(exploreScreen);
-    deactivateScreen(aiStudioScreen);
-    deactivateScreen(inboxScreen);
-    deactivateScreen(profileScreen);
-    deactivateScreen(createScreen);
-    deactivateScreen(cameraStudio);
-
-    // Update navigation buttons
-    navItems.forEach(item => {
-        item.classList.toggle("active", item.dataset.page === page);
-    });
-
-    // Display selected screen
-    if (page === "home") {
-
-        if (homeFeed) homeFeed.style.display = "";
-        if (topHeader) topHeader.style.display = "";
-        if (feedTabs) feedTabs.style.display = "";
-
-    }
-
-    else if (page === "explore") {
-        activateScreen(exploreScreen);
-    }
-
-    else if (page === "ai-studio") {
-        activateScreen(aiStudioScreen);
-    }
 
 function showPage(page) {
 
