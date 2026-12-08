@@ -3982,15 +3982,7 @@ async function loadVybexComments(videoId) {
             return;
         }
 
-        // CREATE COMMENT OR REPLY
-        function createCommentItem(comment, isReply = false) {
-
-            const item = document.createElement("div");
-            item.className = isReply
-                ? "vybex-comment-item vybex-reply-item"
-                : "vybex-comment-item";
-
-            const author = document.createElement("strong");
+        
 
 
         // CREATE COMMENT OR REPLY
