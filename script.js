@@ -1535,6 +1535,7 @@ addListener(profilePhotoInput, "change", () => {
 });
 
 
+
 /* =====================================================
    20. SAVE PROFILE
 ===================================================== */
@@ -1549,12 +1550,15 @@ addListener(saveProfileButton, "click", async () => {
         .replace(/\s+/g, "") || "";
 
     const bio = profileBioInput?.value.trim() || "";
-   const country = profileCountryInput?.value.trim() || "";
-   const interests = Array.from(profileInterestInputs)
-    .filter(input => input.checked)
-    .map(input => input.value);
-const discoverable =
-    document.getElementById("profile-discoverable")?.checked || false;
+    const country = profileCountryInput?.value.trim() || "";
+
+    const interests = Array.from(profileInterestInputs)
+        .filter(input => input.checked)
+        .map(input => input.value);
+
+    const discoverable =
+        document.getElementById("profile-discoverable")?.checked || false;
+
     if (!name || !username) {
         alert("Please enter your name and username.");
         return;
@@ -1562,33 +1566,102 @@ const discoverable =
 
     try {
 
-        // Check whether the person is signed in
         const { data: { user }, error: userError } =
             await supabaseClient.auth.getUser();
 
         if (userError) throw userError;
 
-        // Save profile details to Supabase for members
+        let photoUrl = "";
+
+        // GET EXISTING PROFILE PHOTO
         if (user) {
+
+            const { data: existingProfile, error: profileError } =
+                await supabaseClient
+                    .from("vybex_profiles")
+                    .select("avatar_url, profile_photo")
+                    .eq("id", user.id)
+                    .maybeSingle();
+
+            if (profileError) throw profileError;
+
+            photoUrl =
+                existingProfile?.avatar_url ||
+                existingProfile?.profile_photo ||
+                "";
+        }
+
+        // UPLOAD NEW PROFILE PHOTO
+        const photoFile = profilePhotoInput?.files?.[0];
+
+        if (user && photoFile) {
+
+            if (!photoFile.type.startsWith("image/")) {
+                throw new Error("Please select a valid image.");
+            }
+
+            if (photoFile.size > 2 * 1024 * 1024) {
+                throw new Error("Profile photo must not exceed 2 MB.");
+            }
+
+            const extension =
+                photoFile.type === "image/jpeg" ? "jpg" :
+                photoFile.type === "image/png" ? "png" :
+                photoFile.type === "image/webp" ? "webp" :
+                photoFile.type === "image/gif" ? "gif" : "";
+
+            if (!extension) {
+                throw new Error("Please use JPG, PNG, WEBP or GIF.");
+            }
+
+            const filePath =
+                `${user.id}/avatar-${Date.now()}.${extension}`;
+
+            const { error: uploadError } =
+                await supabaseClient.storage
+                    .from("vybex-profile-photos")
+                    .upload(filePath, photoFile, {
+                        cacheControl: "3600",
+                        contentType: photoFile.type,
+                        upsert: false
+                    });
+
+            if (uploadError) throw uploadError;
+
+            const { data: publicData } =
+                supabaseClient.storage
+                    .from("vybex-profile-photos")
+                    .getPublicUrl(filePath);
+
+            photoUrl = publicData.publicUrl;
+        }
+
+        // SAVE PROFILE TO SUPABASE
+        if (user) {
+
+            const profileUpdate = {
+                id: user.id,
+                display_name: name,
+                username: username,
+                bio: bio,
+                country: country,
+                interests: interests,
+                is_discoverable: discoverable,
+                updated_at: new Date().toISOString()
+            };
+
+            if (photoUrl) {
+                profileUpdate.avatar_url = photoUrl;
+            }
 
             const { error: saveError } = await supabaseClient
                 .from("vybex_profiles")
-                .upsert({
-                    id: user.id,
-                    display_name: name,
-                    username: username,
-bio: bio,
-country: country,
-interests: interests,
-is_discoverable: discoverable,
-updated_at: new Date().toISOString()
-                }, { onConflict: "id" });
+                .upsert(profileUpdate, { onConflict: "id" });
 
             if (saveError) throw saveError;
-
         }
 
-        // Update the profile displayed in VYBEX
+        // UPDATE PROFILE DISPLAY
         if (profileNameDisplay) {
             profileNameDisplay.textContent = name;
         }
@@ -1602,30 +1675,31 @@ updated_at: new Date().toISOString()
             profileBioDisplay.style.whiteSpace = "pre-line";
         }
 
+        if (photoUrl) {
+            selectedProfilePhoto = photoUrl;
+            updateVybexProfilePhoto(photoUrl);
+        }
+
         const profileData = {
             name,
             username,
             bio,
-           country,
-            photo: selectedProfilePhoto
+            country,
+            photo: photoUrl || selectedProfilePhoto
         };
 
-        if (selectedProfilePhoto) {
-            updateVybexProfilePhoto(selectedProfilePhoto);
-        }
-
-        // Keep local saving for guests and this device
+        // SAVE LOCALLY
         localStorage.setItem(
-    "vybexProfile",
-    JSON.stringify(profileData)
-);
+            "vybexProfile",
+            JSON.stringify(profileData)
+        );
 
-if (!user) {
-    localStorage.setItem(
-        "vybexGuestProfile",
-        JSON.stringify(profileData)
-    );
-}
+        if (!user) {
+            localStorage.setItem(
+                "vybexGuestProfile",
+                JSON.stringify(profileData)
+            );
+        }
 
         deactivateScreen(editProfileScreen);
 
@@ -1644,7 +1718,7 @@ if (!user) {
     }
 
 });
-                   
+
 /* =====================================================
    21. LOAD SAVED PROFILE
 ===================================================== */
