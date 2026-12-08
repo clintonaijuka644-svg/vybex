@@ -684,6 +684,131 @@
     line-height: 1 !important;
 }
         
+/* ==========================================
+   VYBEX DISCOVERY UNIVERSE
+   DIRECT HTML STYLING
+========================================== */
+
+#vybex-discovery-home {
+    display: block;
+    width: 100%;
+    min-height: 100%;
+    padding: 22px 15px 110px;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at 90% 5%, rgba(0,217,255,.16), transparent 30%),
+        radial-gradient(circle at 5% 35%, rgba(135,59,255,.13), transparent 35%),
+        #080b18;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+#vybex-discovery-home * {
+    box-sizing: border-box;
+}
+
+#vybex-discovery-home h1 {
+    font-size: 29px;
+    line-height: 1.2;
+    font-weight: 900;
+    margin: 8px 0 10px;
+    color: #fff;
+}
+
+#vybex-discovery-home h2 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #fff;
+}
+
+#vybex-discovery-home h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+}
+
+#vybex-discovery-home p {
+    color: #aebbd4;
+    line-height: 1.5;
+}
+
+#vybex-discovery-home button {
+    border: 0;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#vybex-discovery-home .discovery-card,
+#vybex-discovery-home .bento-card {
+    position: relative;
+    padding: 19px;
+    min-height: 130px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,217,255,.2);
+    background: linear-gradient(145deg,#17284a,#10162b 70%);
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    overflow: hidden;
+}
+
+#vybex-discovery-home .discovery-grid,
+#vybex-discovery-home .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+#vybex-discovery-home .discovery-card:active,
+#vybex-discovery-home .bento-card:active {
+    transform: scale(.98);
+}
+
+#vybex-discovery-home .featured-card {
+    min-height: 210px;
+    padding: 23px;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 85% 20%,rgba(0,217,255,.35),transparent 40%),
+        linear-gradient(135deg,#153b70,#29134c);
+    border: 1px solid rgba(0,217,255,.35);
+    margin: 18px 0;
+}
+
+#vybex-discovery-home .discovery-button {
+    padding: 13px 20px;
+    border-radius: 13px;
+    background: linear-gradient(100deg,#087bff,#00c9e8);
+    box-shadow: 0 5px 20px rgba(0,190,255,.2);
+}
+
+#vybex-discovery-home .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 0 13px;
+}
+
+#vybex-discovery-home .discovery-label {
+    display: inline-block;
+    color: #00d9ff;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@media(max-width:380px) {
+    #vybex-discovery-home {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    #vybex-discovery-home h1 {
+        font-size: 25px;
+    }
+    }
+    
+        
 </style>
 
 
