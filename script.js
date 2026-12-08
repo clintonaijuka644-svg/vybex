@@ -4910,24 +4910,14 @@ document.addEventListener("DOMContentLoaded", updateActiveVideo);
 
         try {
 
+
 let query = supabaseClient
     .from("vybex_videos")
-    .select(`
-        id,
-        caption,
-        video_path,
-        source_type,
-        owner_id,
-        vybex_profiles (
-            display_name,
-            username,
-            avatar_url,
-            profile_photo
-        )
-    `)
+    .select("id, caption, video_path, source_type, owner_id")
     .eq("status", "published")
     .order("created_at", { ascending: false })
     .limit(24);
+
 
 
 if (searchTerm.trim()) {
