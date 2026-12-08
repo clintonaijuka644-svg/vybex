@@ -3644,6 +3644,7 @@ avatar.className = "video-creator-avatar";
 
 avatar.src =
     videoCreator.avatar_url ||
+    videoCreator.profile_photo ||
     "https://ui-avatars.com/api/?name=VYBEX&background=17233D&color=20D9F5";
 
 avatar.alt = "Creator profile";
