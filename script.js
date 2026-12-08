@@ -5269,12 +5269,32 @@ async function loadVybexProfileVideos() {
     }
 }
 
-
 /* LOAD VIDEOS WHEN PROFILE OPENS */
 
-addListener($("#open-creator-profile"), "click", () => {
-    loadVybexProfileVideos();
-});
+const profileScreen = document.getElementById("profile-screen");
+
+if (profileScreen) {
+
+    const profileObserver = new MutationObserver(() => {
+
+        if (
+            profileScreen.classList.contains("active") ||
+            profileScreen.style.display === "block"
+        ) {
+            loadVybexProfileVideos();
+        }
+
+    });
+
+    profileObserver.observe(profileScreen, {
+        attributes: true,
+        attributeFilter: ["class", "style"]
+    });
+
+}
+
+// Initial gallery load
+loadVybexProfileVideos();
 
 console.log("VYBEX Profile Video Gallery Ready.");
 
