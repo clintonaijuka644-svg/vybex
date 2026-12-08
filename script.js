@@ -2833,14 +2833,22 @@ const vybexAccountButton =
     document.getElementById("open-vybex-account");
 
 
+
 function updateVybexMember(session) {
 
-    if (!vybexUserStatus || !vybexAccountButton) return;
+    if (!vybexUserStatus || !vybexAccountButton) {
+        console.error("VYBEX identity elements not found.");
+        return;
+    }
 
-    if (!session || !session.user) {
+    const signedIn = Boolean(session?.user);
 
-        vybexUserStatus.style.display = "none";
-        vybexAccountButton.style.display = "block";
+    if (!signedIn) {
+
+        vybexUserStatus.style.setProperty("display", "none", "important");
+        vybexAccountButton.style.setProperty("display", "block", "important");
+
+        console.log("VYBEX identity: GUEST");
 
         return;
     }
@@ -2853,13 +2861,15 @@ function updateVybexMember(session) {
         "VYBEX Member";
 
     if (vybexMemberName) {
-        vybexMemberName.textContent =
-            "Welcome, " + username;
+        vybexMemberName.textContent = "Welcome, " + username;
     }
 
-    vybexUserStatus.style.display = "block";
-    vybexAccountButton.style.display = "none";
+    vybexUserStatus.style.setProperty("display", "block", "important");
+    vybexAccountButton.style.setProperty("display", "none", "important");
+
+    console.log("VYBEX identity: SIGNED IN", user.id);
 }
+
 
 
 /* CHECK CURRENT LOGIN SESSION */
