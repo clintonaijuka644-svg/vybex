@@ -355,8 +355,107 @@
     }
 }
 
+/* =================================
+   VYBEX COMMENTS PANEL
+================================= */
+
+#vybex-comments-panel {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 600px !important;
+    height: 65% !important;
+    background: #10182B !important;
+    border: 1px solid #263754;
+    border-radius: 22px 22px 0 0;
+    z-index: 999999 !important;
+    display: flex !important;
+    flex-direction: column;
+    padding: 16px;
+    box-sizing: border-box;
+    transform: translate(-50%, 100%) !important;
+    transition: transform 0.3s ease;
+    visibility: visible;
+    pointer-events: none;
+}
+
+#vybex-comments-panel.open {
+    transform: translate(-50%, 0) !important;
+    pointer-events: auto;
+}
+
+#vybex-comments-panel .comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+#vybex-comments-panel .comments-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#vybex-comments-panel .comments-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 15px 0;
+    color: #DCE6F7;
+}
+
+#vybex-comments-panel .vybex-comment-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #19243A;
+    border-radius: 12px;
+}
+
+#vybex-comments-panel .vybex-comment-item strong {
+    color: #20D9F5;
+    font-size: 13px;
+}
+
+#vybex-comments-panel .vybex-comment-item p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#vybex-comments-panel .comments-form {
+    display: flex;
+    gap: 8px;
+    padding-top: 12px;
+    flex-shrink: 0;
+}
+
+#vybex-comments-panel .comments-form textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    height: 45px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #080D1C;
+    border: 1px solid #34425F;
+    color: white;
+}
+
+#vybex-comments-panel .comments-form button {
+    border: none;
+    border-radius: 10px;
+    padding: 0 16px;
+    background: linear-gradient(135deg, #20D9F5, #386BFF);
+    color: #07101F;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
     
-    </style>
 </head>
 
 <body>
