@@ -1535,7 +1535,6 @@ addListener(profilePhotoInput, "change", () => {
 });
 
 
-
 /* =====================================================
    20. SAVE PROFILE
 ===================================================== */
@@ -1591,24 +1590,45 @@ addListener(saveProfileButton, "click", async () => {
                 "";
         }
 
-        // UPLOAD NEW PROFILE PHOTO
+        // GET SELECTED PHOTO
         const photoFile = profilePhotoInput?.files?.[0];
 
-        if (user && photoFile) {
+        let photoBlob = null;
 
-            if (!photoFile.type.startsWith("image/")) {
-                throw new Error("Please select a valid image.");
+        // USE CROPPED/PREVIEW IMAGE WHEN AVAILABLE
+        if (
+            selectedProfilePhoto &&
+            selectedProfilePhoto.startsWith("data:image/")
+        ) {
+
+            const response = await fetch(selectedProfilePhoto);
+
+            if (!response.ok) {
+                throw new Error("Could not process the selected photo.");
             }
 
-            if (photoFile.size > 2 * 1024 * 1024) {
+            photoBlob = await response.blob();
+
+        } else if (photoFile) {
+
+            photoBlob = photoFile;
+
+        }
+
+        // UPLOAD PHOTO TO SUPABASE
+        if (user && photoBlob) {
+
+            if (photoBlob.size > 2 * 1024 * 1024) {
                 throw new Error("Profile photo must not exceed 2 MB.");
             }
 
+            const mimeType = photoBlob.type;
+
             const extension =
-                photoFile.type === "image/jpeg" ? "jpg" :
-                photoFile.type === "image/png" ? "png" :
-                photoFile.type === "image/webp" ? "webp" :
-                photoFile.type === "image/gif" ? "gif" : "";
+                mimeType === "image/jpeg" ? "jpg" :
+                mimeType === "image/png" ? "png" :
+                mimeType === "image/webp" ? "webp" :
+                mimeType === "image/gif" ? "gif" : "";
 
             if (!extension) {
                 throw new Error("Please use JPG, PNG, WEBP or GIF.");
@@ -1617,12 +1637,14 @@ addListener(saveProfileButton, "click", async () => {
             const filePath =
                 `${user.id}/avatar-${Date.now()}.${extension}`;
 
-            const { error: uploadError } =
+            console.log("Uploading VYBEX profile photo:", filePath);
+
+            const { data: uploadedFile, error: uploadError } =
                 await supabaseClient.storage
                     .from("vybex-profile-photos")
-                    .upload(filePath, photoFile, {
+                    .upload(filePath, photoBlob, {
                         cacheControl: "3600",
-                        contentType: photoFile.type,
+                        contentType: mimeType,
                         upsert: false
                     });
 
@@ -1631,9 +1653,15 @@ addListener(saveProfileButton, "click", async () => {
             const { data: publicData } =
                 supabaseClient.storage
                     .from("vybex-profile-photos")
-                    .getPublicUrl(filePath);
+                    .getPublicUrl(uploadedFile.path);
 
             photoUrl = publicData.publicUrl;
+
+            if (!photoUrl) {
+                throw new Error("Could not generate the profile photo URL.");
+            }
+
+            console.log("Profile photo uploaded successfully:", photoUrl);
         }
 
         // SAVE PROFILE TO SUPABASE
@@ -1718,6 +1746,7 @@ addListener(saveProfileButton, "click", async () => {
     }
 
 });
+
 
 /* =====================================================
    21. LOAD SAVED PROFILE
