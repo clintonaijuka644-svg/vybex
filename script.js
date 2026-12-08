@@ -1748,64 +1748,124 @@ addListener(saveProfileButton, "click", async () => {
 });
 
 
+
 /* =====================================================
    21. LOAD SAVED PROFILE
 ===================================================== */
 
-function loadVybexProfile() {
+async function loadVybexProfile() {
 
-    const savedProfile = localStorage.getItem("vybexProfile");
+    let profileData = {};
 
-    if (!savedProfile) return;
-
+    // Load locally saved profile first
     try {
 
-        const profileData = JSON.parse(savedProfile);
+        const savedProfile = localStorage.getItem("vybexProfile");
+
+        if (savedProfile) {
+            profileData = JSON.parse(savedProfile);
+        }
+
+    } catch (error) {
+
+        console.error("Local profile loading error:", error);
+
+    }
+
+    // Display locally saved details
+    function displayProfile(data) {
 
         if (profileNameDisplay) {
-            profileNameDisplay.textContent = profileData.name || "";
+            profileNameDisplay.textContent = data.name || "";
         }
 
         if (profileHandleDisplay) {
             profileHandleDisplay.textContent =
-                "@" + (profileData.username || "");
+                "@" + (data.username || "");
         }
 
         if (profileBioDisplay) {
-
-            profileBioDisplay.textContent = profileData.bio || "";
+            profileBioDisplay.textContent = data.bio || "";
             profileBioDisplay.style.whiteSpace = "pre-line";
-
         }
 
-        if (profileData.photo) {
+        const photo = data.photo || data.avatar_url || data.profile_photo;
 
-            selectedProfilePhoto = profileData.photo;
+        if (photo) {
 
-            updateVybexProfilePhoto(profileData.photo);
+            selectedProfilePhoto = photo;
+
+            updateVybexProfilePhoto(photo);
 
             if (editAvatarPreview) {
-
                 editAvatarPreview.style.backgroundImage =
-                    `url("${profileData.photo}")`;
+                    `url("${photo}")`;
 
                 editAvatarPreview.textContent = "";
-
             }
 
         }
 
     }
 
-    catch (error) {
+    displayProfile(profileData);
 
-        console.error("Profile loading error:", error);
+    // Fetch the latest profile from Supabase
+    try {
+
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+
+        const user = authData?.user;
+
+        if (!user) return;
+
+        const { data, error } = await supabaseClient
+            .from("vybex_profiles")
+            .select("display_name, username, bio, avatar_url, profile_photo")
+            .eq("id", user.id)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) return;
+
+        // Supabase profile details
+        profileData.name = data.display_name || profileData.name || "";
+        profileData.username = data.username || profileData.username || "";
+        profileData.bio = data.bio || profileData.bio || "";
+
+        // Prefer the uploaded Supabase photo
+        profileData.photo =
+            data.avatar_url ||
+            data.profile_photo ||
+            profileData.photo ||
+            "";
+
+        profileData.avatar_url = data.avatar_url || "";
+        profileData.profile_photo = data.profile_photo || "";
+
+        localStorage.setItem(
+            "vybexProfile",
+            JSON.stringify(profileData)
+        );
+
+        displayProfile(profileData);
+
+        console.log("VYBEX profile loaded from Supabase.");
+
+    } catch (error) {
+
+        console.error("Supabase profile loading error:", error);
 
     }
 
 }
 
 loadVybexProfile();
+
 
 
 /* =====================================================
