@@ -5169,15 +5169,19 @@ async function loadVybexProfileVideos() {
 
         console.log("Gallery loader started.");
 
-        const { data: { user }, error: authError } =
-            await supabaseClient.auth.getUser();
+        const {
+    data: { session },
+    error: authError
+} = await supabaseClient.auth.getSession();
 
-        if (authError) throw authError;
+if (authError) throw authError;
 
-        if (!user) {
-            gallery.textContent = "Please sign in to view your videos.";
-            return;
-        }
+const user = session?.user;
+
+if (!user) {
+    gallery.textContent = "Please sign in to view your videos.";
+    return;
+}
 
         gallery.textContent = "Fetching your published videos...";
 
